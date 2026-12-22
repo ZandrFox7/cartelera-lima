@@ -124,12 +124,28 @@ for t,d in est.items():
     E.append(dict(t=t,f=f,g='Concierto' if t.startswith(('BTS','TWICE')) else GEN.get(i.get('genero'),i.get('genero')) or '',m=i.get('min') or 0,c=rat(t),s=' '.join((i.get('sin') or '').split()),ch=ch,n=note))
 E.sort(key=lambda e:(e['f'],-len(e['ch']),e['t']))
 up={e['t'] for e in E}
+IMG=defaultdict(list)
+def afiche(t,u):
+    if u and (u:=u.replace('http://','https://')) not in IMG[canon(t)]: IMG[canon(t)].append(u)
+for p in L('cinemark')['peliculas']: afiche(p['titulo'],p.get('img'))
+for c in L('cinemark')['cines']:
+    for d in c['dias']:
+        for m in d['movies']: afiche(m['t'],m.get('img'))
+for p in L('cineplanet')['peliculas']: afiche(p['titulo'],p.get('img'))
+for c in L('cinepolis')['cartelera']['Cinemas']:
+    for d in c['Dates']:
+        for m in d['Movies']: afiche(m['Title'],m.get('Poster'))
+for t,u in L('cinepolis').get('img',{}).items(): afiche(t,u)
+for n in ('movietime','cinestar'):
+    for p in L(n)['pelis']:
+        afiche(p['titulo'],p.get('img')); IMG['Ópera: '+re.sub(r'\s*\((R|DIFERIDO)\)','',p['titulo']).title()]=[p['img']] if p.get('img') else []
+for e in E: e['i']=IMG[e['t']][:4]
 keep=[r for r in rows if HOY<=r[3]<=(AHORA.date()+D.timedelta(10)).isoformat() and not (r[3]==HOY and r[4]<AHORA.strftime('%H:%M') and r[0]!='Cinerama')]
 films=[t for t,_ in Counter(r[2] for r in keep).most_common()]
 C=sorted({(r[0],r[1]) for r in keep},key=lambda x:(['Cineplanet','Cinemark','Cinépolis','Cinestar','Movie Time','Cinerama'].index(x[0]),x[1]))
 G=defaultdict(list)
 for r in keep: G[films.index(r[2]),r[3],C.index((r[0],r[1])),r[5],r[6]].append(r[4])
-data=dict(films=[dict(t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '') for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines[a,b]] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
+data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '') for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines[a,b]] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
 def main():
     from openpyxl import Workbook
     from openpyxl.styles import Font,PatternFill,Alignment

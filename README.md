@@ -16,6 +16,10 @@ python script/generar.py
 
 `extraer.py` avisa qué cadenas respondieron. Si una web rechaza la conexión, esa cadena queda fuera y la página lo indica. No sigas si falla una cadena que te importa: `generar.py` reemplaza la página anterior.
 
+## Afiches
+
+Los afiches se cargan desde las webs de los cines; no se guardan copias aquí. Si una cadena los retira o bloquea, se prueba con otra y, si no hay, sale "Sin afiche".
+
 ## Límites conocidos
 
 - La página no se actualiza sola.

@@ -28,7 +28,7 @@ def cineplanet():
               for c in m["cinemas"] if c["cinemaId"] in lima for d in c["dates"] for i in d["sessions"] if i in ses]
         pelis.append(dict(titulo=m["title"], estreno=(m["OpeningDate"] or "")[:10], proximamente=m["isComingSoon"],
                           preventa=m["isPreSale"], genero=m["genre"], clasif=m["ratingDescription"], min=m["runTime"],
-                          sinopsis=m["synopsis"], funciones=fs))
+                          sinopsis=m["synopsis"], img=m["posterUrl"] + "&width=379" if m.get("posterUrl") else None, funciones=fs))
     return dict(cines=[dict(id=c["ID"], nombre=c["name"], direccion=c["address"], distrito=c["secondAddress"])
                        for c in lima.values()], peliculas=pelis)
 
@@ -57,7 +57,7 @@ def cinemark():
         a = t.index('"selectedTheater":') + 18
         th = dec.raw_decode(t, a)[0]
         d = dec.raw_decode(t, t.index('"initialData":', a) + 14)[0]
-        dias = [dict(date=x["date"], movies=[dict(t=m["movieName"], r=m["rating"], f=[
+        dias = [dict(date=x["date"], movies=[dict(t=m["movieName"], r=m["rating"], img=m.get("src"), f=[
                     [z["sessionDateTime"][:16], z["language"]["name"], "+".join(f["name"] for f in z["formats"])]
                     for c in m["categories"] for z in c["sessions"]]) for m in x["movies"]])
                 for v in d.values() if isinstance(v, list) for x in v]
@@ -66,15 +66,17 @@ def cinemark():
     for m in re.finditer(r'\{"id":"[0-9a-f-]{36}","rating"', t):
         o = dec.raw_decode(t, m.start())[0]
         if o.get("openingDate"):
-            pelis[o["slug"]] = dict(titulo=o["title"], estado=o["status"], fecha=o["openingDate"], dur=o["duration"], clasif=o["rating"])
+            pelis[o["slug"]] = dict(titulo=o["title"], estado=o["status"], fecha=o["openingDate"], dur=o["duration"], clasif=o["rating"], img=o.get("src"))
     return dict(cines=cines, peliculas=list(pelis.values()))
 
 
 def cinepolis():
     b = "https://cinepolis.com.pe"
     d = get(b + "/Cartelera.aspx/GetNowPlayingByCity", method="POST", json=dict(claveCiudad="lima-peru", esVIP=False)).json()["d"]
-    t = re.sub(r"(?s)<(script|style).*?</\1>", "", get(b + "/proximos-estrenos").text)
-    return dict(cartelera=d, proxTexto=re.sub(r"\s*\n\s*", "", html.unescape(re.sub(r"<[^>]+>", "", t))))
+    h = get(b + "/proximos-estrenos").text
+    img = {html.unescape(a): u for u, a in re.findall(r"<img src='(https://static[^']+)' alt='(.*?)'>", h)}
+    t = re.sub(r"(?s)<(script|style).*?</\1>", "", h)
+    return dict(cartelera=d, img=img, proxTexto=re.sub(r"\s*\n\s*", "", html.unescape(re.sub(r"<[^>]+>", "", t))))
 
 
 def devalue(a):
@@ -111,6 +113,7 @@ def grupostar(base):
         p = devalue(nodos[-1]["data"]).get("presentation")
         if p:
             pelis.append(dict(titulo=p["name"], desde=p["from"], dur=p["duration"], clasif=(p["rating"] or {}).get("code"),
+                              img=base + p["urlImage"] if p.get("urlImage") else None,
                               f=[[t["branchName"], t["date"], t["time"][:5]] for t in p["showTimes"] or [] if t["date"] >= hoy]))
     return dict(pelis=pelis)
 
