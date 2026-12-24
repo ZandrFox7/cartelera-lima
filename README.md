@@ -1,9 +1,9 @@
-# Cartelera de Lima
+# Cartelera de cines del Perú
 
-Películas en cartelera, horarios y próximos estrenos de los cines de Lima y Callao: Cineplanet, Cinemark, Cinépolis, Cinestar, Movie Time y Cinerama.
+Películas en cartelera, horarios y próximos estrenos de los cines del Perú: Cineplanet, Cinemark, Cinépolis, Cinestar, Movie Time y Cinerama.
 
-- `index.html`: la página con filtros. Es estática, no necesita servidor.
-- `cartelera-lima.xlsx`: los mismos datos en Excel.
+- `index.html`: la página con filtros por ciudad, día, película, cadena, cine, idioma y hora. Es estática, no necesita servidor.
+- `cartelera-peru.xlsx`: los mismos datos en Excel.
 - `script/`: vuelve a obtener los datos y genera ambos archivos.
 
 ## Actualizar los datos

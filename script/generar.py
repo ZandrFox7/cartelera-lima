@@ -1,4 +1,4 @@
-"""Une los datos de extraer.py y genera index.html y cartelera-lima.xlsx."""
+"""Une los datos de extraer.py y genera index.html y cartelera-peru.xlsx."""
 import datetime as D,json,pathlib,re,unicodedata
 from collections import Counter,defaultdict
 AQUI=pathlib.Path(__file__).parent
@@ -19,7 +19,7 @@ def key(t):
 ALIAS=[(r'^avengers doomsday','Avengers: Doomsday'),(r'^dun[ae] parte (3|tres)','Duna: Parte tres'),(r'^spider ?man','Spider-Man: Un nuevo (nuevo) día'),
 (r'^bts world tour','BTS World Tour «Arirang» in Jakarta: Live Viewing'),(r'^angry birds 3','Angry Birds 3: La película'),(r'^(kraken)','Kraken: Terror en lo profundo'),
 (r'^jumanji','Jumanji: En el mundo real'),(r'^beekeeper 2','Beekeeper 2: Sin piedad'),(r'^grin','Grin: El juego de la ouija'),(r'^la era del hielo','La era del hielo: Mundo de lava'),
-(r'^witch on','Witch on the Holy Night'),(r'^rio nadie','Río: Nadie escuchará tus gritos'),(r'^los juegos del hambre','Los Juegos del Hambre: Amanecer en la cosecha'),
+(r'^witch on','Witch on the Holy Night'),(r'^rio nadie','Río: Nadie escuchará tus gritos'),(r'^(los )?juegos del hambre','Los Juegos del Hambre: Amanecer en la cosecha'),
 (r'^la gran sangre','La gran sangre: Ojo x ojo'),(r'^noche sin paz 2','Noche sin paz 2'),(r'^sanguine','Sanguine: Sangre maldita'),(r'^exrocismo|^exorcismo en','Exorcismo en el tren'),
 (r'^el angel guard','El ángel guardián'),(r'^el conjuro de la novia','El conjuro de la novia'),(r'^hechizo','Hechizo: Bienvenidos a Hexe'),(r'^el exorcista','El exorcista: Mártires'),
 (r'^narnia','Narnia: El sobrino del mago'),(r'^heidi','Heidi: El rescate del lince'),(r'^la psicopata','La psicópata'),(r'^el hombre de mis','El hombre de mis fantasías'),
@@ -40,8 +40,11 @@ def inf(t,**k):
 _M='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 MES={m:f"{AHORA.year+(i<AHORA.month-1)}-{i+1:02d}" for i,m in enumerate(_M)}
 o=L('cineplanet'); CN={c['id']:c for c in o['cines']}
-cines={}
-for c in o['cines']: cines[('Cineplanet',c['nombre'].replace('CP ',''))]=(c['direccion']+', '+re.sub(r' (Lima|Callao)( Lima)?$','',c['distrito'])).strip(' ,')
+cines={}; ciudad={}
+LIM='Lima y Callao'
+def cd(x): return {'Lima':LIM,'Callao':LIM,'':'Otras ciudades','Huanuco':'Huánuco','Jaen':'Jaén'}.get(x,x)
+for c in o['cines']:
+    ciudad['Cineplanet',c['nombre'].replace('CP ','')]=cd(c['ciudad']); cines[('Cineplanet',c['nombre'].replace('CP ',''))]=(c['direccion']+', '+re.sub(r' (Lima|Callao)( Lima)?$','',c['distrito'])).strip(' ,')
 for m in o['peliculas']:
     t=canon(m['titulo']); inf(t,genero=m['genero'],min=m['min'],clasif=m['clasif'],sin=(m['sinopsis'] or '').strip(),estreno=m['estreno'])
     if m['proximamente'] or m['preventa']: est[t]['Cineplanet']=m['estreno']
@@ -51,7 +54,7 @@ for m in o['peliculas']:
         rows.add(('Cineplanet',CN[ci]['nombre'].replace('CP ',''),t,dt[:10],dt[11:],'Doblada' if l.startswith('DOB') else 'Subtitulada' if l else '',' '.join(fs)))
 o=L('cinemark')
 for c in o['cines']:
-    n=c['nombre'].replace('Cinemark ',''); cines[('Cinemark',n)]=c['direccion']
+    n=c['nombre'].replace('Cinemark ',''); cines[('Cinemark',n)]=c['direccion']; ciudad['Cinemark',n]='Asia (Cañete)' if n=='Asia' else cd(c['ciudad'])
     for d in c['dias']:
         for m in d['movies']:
             for dt,l,f in m['f']: rows.add(('Cinemark',n,canon(m['t']),dt[:10],dt[11:],l,f.replace('REAL 3D','3D').replace('INFINITY VISION','IV').replace('+',' ').title().replace('3d','3D').replace('2d','2D').replace('4d','4D').replace('Xd','XD').replace('Dbox','D-BOX').replace('Iv','IV')))
@@ -61,7 +64,7 @@ for p in o['peliculas']:
 o=L('cinepolis')
 AD={'Cinépolis Larcomar':'C.C. Larcomar, Miraflores','Cinépolis Plaza Norte':'C.C. Plaza Norte, Independencia','Cinépolis Santa Anita':'Mall Aventura Santa Anita'}
 for c in o['cartelera']['Cinemas']:
-    n=c['Name'].replace('Cinépolis ',''); cines[('Cinépolis',n)]=AD.get(c['Name'],'')
+    n=c['Name'].replace('Cinépolis ',''); cines[('Cinépolis',n)]=AD.get(c['Name'],''); ciudad['Cinépolis',n]=cd(c['CityName'].split(',')[0])
     for d in c['Dates']:
         dd,me=d['ShowtimeDate'].split(); dt=f"{MES[me]}-{int(dd):02d}"
         for m in d['Movies']:
@@ -74,10 +77,28 @@ tx=o['proxTexto'].split('PRÓXIMOS ESTRENOS')[-1].split('CATÁLOGO')[0]
 for t,d,me in re.findall(r"(.+?)(\d{1,2}) de ("+'|'.join(_M)+")",tx): est[canon(t)]['Cinépolis']=f"{MES[me]}-{int(d):02d}"
 LC={'SUR':'Sur (San Juan de Miraflores)','PORTEÑO':'Porteño (Callao)','EXCELSIOR':'Excelsior (Centro de Lima)','COMAS':'Comas','SAN JUAN DE LURIGANCHO':'San Juan de Lurigancho','CHORRILLOS SP':'Chorrillos SP','UNI':'UNI (Rímac)','CHOSICA':'Chosica'}
 LM={'MOVIE TIME PREMIUM BASADRE':'Premium Basadre (San Isidro)','VES1':'Villa El Salvador (Megaplaza)','VES-UNICACHI':'Villa El Salvador (Unicachi)','CHORRILLOS':'Chorrillos'}
+PROV={'TINGO MARÍA':('Tingo María','Tingo María','Cajamarca 901'),'TARAPOTO':('Tarapoto','Tarapoto','Av. Perú 594'),'SULLANA':('Sullana','Sullana','Marcelino Champagnat 1112'),
+'CHIMBOTE':('Chimbote','Chimbote','Av. Francisco Bolognesi 277'),'AYACUCHO':('Ayacucho','Ayacucho','Jr. Grau 279'),'ILO':('Ilo','Ilo','Av. La Costanera 12'),'MOQUEGUA':('Moquegua','Moquegua','Av. Circunvalación 1A-1'),
+'MOVIETIME IQUITOS':('Iquitos','Iquitos','Ramón Castilla 610'),'MOVIETIME PREMIUM IQUITOS':('Premium Iquitos','Iquitos','Mall Aventura Iquitos'),'JAEN':('Jaén','Jaén','Av. Mesones Muro 2003'),
+'CAJAMARCA':('Cajamarca','Cajamarca','Av. Vía de Evitamiento s/n, Open Plaza'),'CHINCHA':('Chincha','Chincha','Prol. Benavides 1224, Mega Plaza'),'CAÑETE':('Cañete','Cañete','Av. Mariscal Benavides 1000, Mega Plaza'),
+'PISCO':('Pisco','Pisco','Av. Las Américas 2883, Mega Plaza'),'BARRANCA':('Barranca','Barranca','Jr. Zavala 164-180, Mega Plaza'),'HUARAL':('Huaral','Huaral','Av. Chancay km 35, Mega Plaza')}
+class Sedes(dict):
+    def __init__(s,cad,lima): super().__init__(lima); s.cad=cad
+    def __missing__(s,b):
+        n,c,a=PROV.get(b,(b.title(),'Otras ciudades','')); s[b]=n; ciudad[s.cad,n]=c; cines[s.cad,n]=a; return n
+LC=Sedes('Cinestar',LC); LM=Sedes('Movie Time',LM)
+for m in (LC,LM):
+    for n in m.values(): ciudad[m.cad,n]=LIM
+CR={'CINERAMA MINKA':('Minka (Callao)',LIM,''),'CINERAMA PACIFICO':('Pacífico (Miraflores)',LIM,''),'CINERAMA CHIMBOTE':('Chimbote','Chimbote','Av. Haya de la Torre, Mega Plaza'),'CINERAMA PIURA':('Piura','Piura','Av. Grau 1460, C.C. Plaza del Sol'),
+'CINERAMA TARAPOTO':('Tarapoto','Tarapoto','Av. Alfonso Ugarte 1360'),'CINERAMA CAJAMARCA':('Cajamarca','Cajamarca','Jr. Sor Manuela Gil 151, C.C. Megaplaza'),'CINERAMA SOL':('Sol','Ica','Av. San Martín 727, C.C. Plaza del Sol'),
+'CINERAMA HUACHO':('Huacho','Huacho','Colón 601, C.C. Plaza del Sol'),'CINERAMA MOYOBAMBA':('Moyobamba','Moyobamba','Jr. Manuel del Águila 542'),'CINERAMA CUSCO':('Cusco','Cusco','Ca. Cruz Verde 347, C.C. Imperial Plaza')}
+def cinerama(x):
+    k=next((k for k in CR if x.startswith(k)),None); n,c,a=CR[k] if k else (x.replace('CINERAMA ','').title(),'Otras ciudades','')
+    ciudad['Cinerama',n]=c; cines['Cinerama',n]=a; return n
 for n,cad,mp in(('cinestar','Cinestar',LC),('movietime','Movie Time',LM)):
     for p in L(n)['pelis']:
         t=canon(p['titulo']); op=cad=='Movie Time' and p['dur']==180 and '(R)' in p['titulo']
-        fs=[x for x in p['f'] if x[0] in mp]
+        fs=p['f']
         if op:
             t='Ópera: '+re.sub(r'\s*\((R|DIFERIDO)\)','',p['titulo']).title()
             if fs and 'DIFERIDO' not in p['titulo'] or (fs and 'Tosca' in t): est[t][cad]=p['desde']; inf(t,genero='Ópera',min=180)
@@ -91,9 +112,9 @@ for p in L('cinerama')['pelis']:
     for c in p['cines']:
         for h in c['h']:
             a,b,l=h.split()[:3]; H,M=map(int,a.split(':')); H=H%12+(12 if b=='PM' else 0)
-            rows.add(('Cinerama',{'CINERAMA MINKA':'Minka (Callao)','CINERAMA PACIFICO':'Pacífico (Miraflores)'}[c['cine']],t,cuando('cinerama').date().isoformat(),f'{H:02d}:{M:02d}',{'DOB':'Doblada','SUB':'Subtitulada'}.get(l,l),'2D'))
+            rows.add(('Cinerama',cinerama(c['cine']),t,cuando('cinerama').date().isoformat(),f'{H:02d}:{M:02d}',{'DOB':'Doblada','SUB':'Subtitulada'}.get(l,l),'2D'))
 rows=sorted(rows,key=lambda r:(r[3],r[2],r[0],r[1],r[4]))
-AD2={('Cinestar','Sur (San Juan de Miraflores)'):'Av. los Héroes 240',('Cinestar','Porteño (Callao)'):'Av. Sáenz Peña 342, Callao',('Cinestar','Excelsior (Centro de Lima)'):'Jr. de la Unión 780',('Cinestar','Comas'):'Av. Túpac Amaru cdra. 39',('Cinestar','San Juan de Lurigancho'):'Av. Próceres de la Independencia 1632',('Cinestar','Chorrillos SP'):'Av. Guardia Civil 390',('Cinestar','UNI (Rímac)'):'Av. Gerardo Unger cdra. 16',
+AD2={('Cinestar','Chosica'):'Potrero Sauce Grande, Lurigancho-Chosica',('Cinestar','Sur (San Juan de Miraflores)'):'Av. los Héroes 240',('Cinestar','Porteño (Callao)'):'Av. Sáenz Peña 342, Callao',('Cinestar','Excelsior (Centro de Lima)'):'Jr. de la Unión 780',('Cinestar','Comas'):'Av. Túpac Amaru cdra. 39',('Cinestar','San Juan de Lurigancho'):'Av. Próceres de la Independencia 1632',('Cinestar','Chorrillos SP'):'Av. Guardia Civil 390',('Cinestar','UNI (Rímac)'):'Av. Gerardo Unger cdra. 16',
 ('Movie Time','Premium Basadre (San Isidro)'):'Ca. Las Palmeras 343, Orrantia',('Movie Time','Villa El Salvador (Megaplaza)'):'Av. Lima 2500',('Movie Time','Villa El Salvador (Unicachi)'):'Av. 1ro de Mayo 20',('Movie Time','Chorrillos'):'Alameda Sur con Av. San Marcos',
 ('Cinerama','Minka (Callao)'):'Av. Argentina 3093, C.C. Minka',('Cinerama','Pacífico (Miraflores)'):'Av. José Pardo 121'}
 cines.update(AD2)
@@ -118,7 +139,7 @@ for t,d in est.items():
     f=date_of(d); i=info.get(t,{}); fx=first.get(t)
     note='Conciertos en vivo, función única' if t.startswith('BTS') else ''
     if fx and fx<f: note=f'Preestrenos con funciones desde el {int(fx[8:])} de {_M[int(fx[5:7])-1]}'
-    elif fx and not note: note='Función en '+next(r[0]+' '+r[1] for r in rows if r[2]==t)
+    elif fx and t.startswith('Ópera'): note='Función en '+next(r[0]+' '+r[1] for r in rows if r[2]==t)
     if t.startswith('BTS'): note='Transmisión de concierto, entradas en preventa'
     ch=sorted(d) 
     E.append(dict(t=t,f=f,g='Concierto' if t.startswith(('BTS','TWICE')) else GEN.get(i.get('genero'),i.get('genero')) or '',m=i.get('min') or 0,c=rat(t),s=' '.join((i.get('sin') or '').split()),ch=ch,n=note))
@@ -145,7 +166,7 @@ films=[t for t,_ in Counter(r[2] for r in keep).most_common()]
 C=sorted({(r[0],r[1]) for r in keep},key=lambda x:(['Cineplanet','Cinemark','Cinépolis','Cinestar','Movie Time','Cinerama'].index(x[0]),x[1]))
 G=defaultdict(list)
 for r in keep: G[films.index(r[2]),r[3],C.index((r[0],r[1])),r[5],r[6]].append(r[4])
-data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '') for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines[a,b]] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
+data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '') for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
 def main():
     from openpyxl import Workbook
     from openpyxl.styles import Font,PatternFill,Alignment
@@ -163,17 +184,17 @@ def main():
                 elif isinstance(c.value,D.time): c.number_format='hh:mm'
         return s
     dd=D.date.fromisoformat; ncin=lambda r:data['cines'][C.index((r[0],r[1]))]
-    sh('Funciones',['Fecha','Hora','Película','Cadena','Cine','Dirección','Idioma','Formato'],[[dd(r[3]),D.time.fromisoformat(r[4]),r[2],*ncin(r),r[5],r[6]] for r in keep],[12,8,46,13,32,48,16,22])
+    sh('Funciones',['Fecha','Hora','Película','Cadena','Cine','Dirección','Ciudad','Idioma','Formato'],[[dd(r[3]),D.time.fromisoformat(r[4]),r[2],*ncin(r),r[5],r[6]] for r in keep],[12,8,46,13,32,48,18,16,22])
     now=[t for t in films if t not in up]
     sh('En cartelera',['Película','Género','Minutos','Clasificación','Estreno','Funciones','Cines','Cadenas'],[[t,data['films'][films.index(t)]['g'],info[t].get('min'),rat(t),dd(info[t]['estreno']) if info[t].get('estreno') else None,sum(r[2]==t for r in keep),len({(r[0],r[1]) for r in keep if r[2]==t}),', '.join(dict.fromkeys(a for a,b in C if any(r[0]==a and r[2]==t for r in keep)))] for t in now],[46,16,10,26,12,11,8,60])
     s=sh('Próximos estrenos',['Fecha','Película','Género','Minutos','Clasificación','Cadenas que lo anuncian','Nota','Sinopsis'],[[dd(e['f']),e['t'],e['g'],e['m'] or None,e['c'],', '.join(e['ch']),e['n'],e['s']] for e in E],[12,42,18,10,16,40,44,90])
     for r in s.iter_rows(min_row=2):
         for c in r: c.alignment=Alignment(vertical='top',wrap_text=c.column>5)
-    sh('Cines',['Cadena','Cine','Dirección'],data['cines'],[14,34,60])
-    wb.save(AQUI.parent/'cartelera-lima.xlsx')
+    sh('Cines',['Cadena','Cine','Dirección','Ciudad'],data['cines'],[14,34,60,20])
+    wb.save(AQUI.parent/'cartelera-peru.xlsx')
     falta=[NOMBRES[n] for n in NOMBRES if n not in capt]+['UVK']
     dias=_D='lunes martes miércoles jueves viernes sábado domingo'.split()
-    txt=dict(RES=f"{len(now)} películas en salas, {len(C)} cines y {len(E)} estrenos y eventos por venir",
+    txt=dict(RES=f"{len(now)} películas en salas, {len(C)} cines de {len({ciudad[c] for c in C})} ciudades y {len(E)} estrenos y eventos por venir",
       CAP=f"{_D[AHORA.weekday()]} {AHORA.day} de {_M[AHORA.month-1]} de {AHORA.year} a las {AHORA:%H:%M}",
       FALTA='Sin datos en esta lectura: '+', '.join(falta)+'.')
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')

@@ -1,4 +1,4 @@
-"""Descarga la cartelera de los cines de Lima y Callao. Uso: python extraer.py && python generar.py
+"""Descarga la cartelera de los cines del Perú. Uso: python extraer.py && python generar.py
 Una cadena que falla se omite y se informa; las demás siguen."""
 import datetime as dt, html, json, pathlib, re, time
 import requests
@@ -21,16 +21,16 @@ def cineplanet():
     b = "https://www.cineplanet.com.pe/api/v1-web/cache/"
     C, M, F = (get(b + p).json() for p in ("cinemascache", "moviescache", "sessioncache"))
     ses = {s["id"]: s for s in F["sessions"]}
-    lima = {c["ID"]: c for c in C["cinemas"] if c["city"] == "Lima"}
+    cines = {c["ID"]: c for c in C["cinemas"]}
     pelis = []
     for m in M["movies"]:
         fs = [[c["cinemaId"], ses[i]["showtime"][:16], "/".join(ses[i]["languages"]), "+".join(ses[i]["formats"])]
-              for c in m["cinemas"] if c["cinemaId"] in lima for d in c["dates"] for i in d["sessions"] if i in ses]
+              for c in m["cinemas"] if c["cinemaId"] in cines for d in c["dates"] for i in d["sessions"] if i in ses]
         pelis.append(dict(titulo=m["title"], estreno=(m["OpeningDate"] or "")[:10], proximamente=m["isComingSoon"],
                           preventa=m["isPreSale"], genero=m["genre"], clasif=m["ratingDescription"], min=m["runTime"],
                           sinopsis=m["synopsis"], img=m["posterUrl"] + "&width=379" if m.get("posterUrl") else None, funciones=fs))
-    return dict(cines=[dict(id=c["ID"], nombre=c["name"], direccion=c["address"], distrito=c["secondAddress"])
-                       for c in lima.values()], peliculas=pelis)
+    return dict(cines=[dict(id=c["ID"], nombre=c["name"], direccion=c["address"], distrito=c["secondAddress"], ciudad=c["city"])
+                       for c in cines.values()], peliculas=pelis)
 
 
 def next_texto(url):
@@ -50,7 +50,9 @@ def cinemark():
     b, dec = "https://www.cinemark-peru.com", json.JSONDecoder()
     slugs = ["cinemark-asia", "Cinemark-Chorrillos-Cenco-Lima-Sur", "cinemark-gamarra", "cinemark-jockey-plaza",
              "cinemark-mallplaza-angamos", "cinemark-mallplaza-bellavista", "cinemark-mallplaza-comas",
-             "cinemark-megaplaza", "cinemark-san-miguel"]
+             "cinemark-megaplaza", "cinemark-san-miguel", "cinemark-mall-aventura-arequipa",
+             "cinemark-outlet-arauco-arequipa", "cinemark-mallplaza-huancayo", "cinemark-mallplaza-piura",
+             "cinemark-mallplaza-trujillo", "cinemark-open-plaza-huanuco"]
     cines = []
     for s in slugs:
         t = next_texto(f"{b}/cartelera/{s}")
@@ -61,7 +63,7 @@ def cinemark():
                     [z["sessionDateTime"][:16], z["language"]["name"], "+".join(f["name"] for f in z["formats"])]
                     for c in m["categories"] for z in c["sessions"]]) for m in x["movies"]])
                 for v in d.values() if isinstance(v, list) for x in v]
-        cines.append(dict(nombre=th["name"], direccion=th["address"], dias=dias))
+        cines.append(dict(nombre=th["name"], direccion=th["address"], ciudad=th["city"], dias=dias))
     t, pelis = next_texto(b + "/"), {}
     for m in re.finditer(r'\{"id":"[0-9a-f-]{36}","rating"', t):
         o = dec.raw_decode(t, m.start())[0]
@@ -72,7 +74,10 @@ def cinemark():
 
 def cinepolis():
     b = "https://cinepolis.com.pe"
-    d = get(b + "/Cartelera.aspx/GetNowPlayingByCity", method="POST", json=dict(claveCiudad="lima-peru", esVIP=False)).json()["d"]
+    d = dict(Cinemas=[])
+    for ciudad in ("lima-peru", "arequipa-peru", "pucallpa-peru"):
+        r = get(b + "/Cartelera.aspx/GetNowPlayingByCity", method="POST", json=dict(claveCiudad=ciudad, esVIP=False))
+        d["Cinemas"] += r.json()["d"]["Cinemas"]
     h = get(b + "/proximos-estrenos").text
     img = {html.unescape(a): u for u, a in re.findall(r"<img src='(https://static[^']+)' alt='(.*?)'>", h)}
     t = re.sub(r"(?s)<(script|style).*?</\1>", "", h)
@@ -125,9 +130,8 @@ def cinerama():
         for k in t.split('class="cine-card')[1:]:
             n = re.sub(r"<[^>]+>|\s+", " ", re.search(r"(?s)<h3.*?</h3>", k)[0])
             n = " ".join(n.split())
-            if re.search("PACIFICO|MINKA", n):
-                cines.append(dict(cine=n, h=[" ".join(x) for x in re.findall(
-                    r'(?s)showtime-chip.*?<span>([^<]+)</span>\s*<span[^>]*>([^<]*)</span>', k)]))
+            cines.append(dict(cine=n, h=[" ".join(x) for x in re.findall(
+                r'(?s)showtime-chip.*?<span>([^<]+)</span>\s*<span[^>]*>([^<]*)</span>', k)]))
         out.append(dict(titulo=c["nombre"], estreno=c["fecha_estreno"], genero=c["genero"], dur=c["duracion"], cines=cines))
     return dict(pelis=out)
 
