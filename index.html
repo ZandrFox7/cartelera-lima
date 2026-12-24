@@ -102,13 +102,19 @@ body[data-p=peliculas] .hero h1{font-size:clamp(34px,4.35vw,63px);line-height:1}
 .sec{margin-top:88px}.t{font-size:clamp(32px,3.9vw,54px);line-height:.98;letter-spacing:-.03em}.t:focus{outline:0}
 .cabs{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px}
 #hoy{margin-top:56px}#hoy .barra{margin-top:12px}
-.cifras{display:grid;grid-template-columns:1.25fr 2fr;gap:32px;align-items:center}
-.cifras dl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
-.cifras dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding:20px 22px;border-radius:16px;background:var(--butaca2)}
-.cifras dd{margin:0;font:800 clamp(30px,3.6vw,50px)/1 Archivo,system-ui;letter-spacing:-.04em;color:var(--vivo)}.cifras dt{font-weight:550;margin-top:6px}
+.cifras{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
+.marco{position:relative;isolation:isolate}.marco::before{content:"";position:absolute;z-index:-1;width:62%;aspect-ratio:1;right:-9%;bottom:-11%;border-radius:50%;background:var(--vivo)}
+.marco>div{position:relative;isolation:isolate;overflow:clip;height:clamp(420px,44vw,620px);border-radius:28px}.cifras .t{font-size:clamp(34px,4.6vw,66px)}
+.cifras dl{margin:34px 0 0}
+.cifras dl div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:16px;padding:14px 0;border-top:1px solid var(--linea);font-size:19px}
+.cifras dd{margin:0;font:italic 800 clamp(44px,5vw,72px)/1 Archivo,system-ui;letter-spacing:-.05em;color:var(--vivo)}.cifras dt{font-weight:550}
 .negro{position:relative;isolation:isolate;overflow:clip;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 64px;align-items:center;border-radius:24px;padding:52px 48px}
 .negro::before{content:"";position:absolute;z-index:-1;width:420px;aspect-ratio:1;left:-170px;bottom:-318px;border-radius:50%;background:var(--vivo)}
 .negro p{margin:14px 0 0;color:var(--texto2);max-width:38ch}.negro .elige{margin:0;grid-template-columns:1fr 1fr}.negro .enl{margin-top:8px}
+/* Pantalla completa: la foto llena el ancho y se abre al llegar */
+.plena{align-content:end;min-height:min(100vh,860px);margin-inline:calc(var(--lado)*-1);padding:120px var(--lado) 72px;border-radius:0}.plena .t{font-size:clamp(38px,6vw,88px)}.plena::before{width:560px;left:-210px;bottom:-505px}
+.plena.pausa{grid-template-columns:1fr;min-height:min(78vh,680px)}.pausa .cta{margin-top:26px;background:#fff;color:#14100e}.pausa p{font-size:18px}
+.prox li:nth-child(n+6){display:none}
 .prox{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;list-style:none;padding:0;margin:26px 0 0}
 .prox a{display:block;text-decoration:none}.prox .hueco{margin-bottom:14px}.prox .vacia{padding-top:78px;justify-content:start}.prox h3{font-size:17px;line-height:1.25;font-weight:650;transition:color .2s}.prox p{font-size:15px;color:var(--texto2);margin-top:3px}
 .cuando{position:absolute;z-index:2;left:10px;top:10px;padding:8px 11px 7px;border-radius:10px;background:var(--fuego);color:#fff;font:600 13px/1.1 Onest,system-ui;text-align:center}.cuando b{display:block;font:italic 800 26px/.95 Archivo,system-ui;letter-spacing:-.04em}
@@ -204,9 +210,12 @@ body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea)}
 .cinta p{display:flex;gap:.5em;width:max-content;font:800 clamp(34px,5.4vw,78px)/1.05 Archivo,system-ui;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}.cinta em{font-style:italic;color:var(--vivo)}
 /* Fotos opcionales de la carpeta imagenes/: si falta una, su espacio no existe */
 .foto{position:absolute;z-index:-3;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
+.falta{background:repeating-linear-gradient(135deg,#e6d8cd 0 22px,#efe4db 22px 44px)}:is(.negro,footer)>.falta{background:repeating-linear-gradient(135deg,#1b1411 0 22px,#261c17 22px 44px)}
+.pon{position:absolute;z-index:2;right:22px;top:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 13px;border:2px dashed var(--vivo);border-radius:12px;background:#fff;color:#14100e;font-size:14px;line-height:1.3;text-align:left}.pon b{display:block;font-size:16px;font-weight:650}.pon svg{color:var(--luz)}:is(.negro,footer) .pon svg{color:#c03600}footer .pon{top:auto;bottom:40px}
 .con-foto::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#120e0ceb 25%,#120e0c9e)}footer.con-foto::after{background:linear-gradient(90deg,#120e0ceb 40%,#120e0cad)}.con-foto .enl{color:#fff}
-.foto-r{position:relative;overflow:clip;border-radius:50%;width:min(380px,96%);aspect-ratio:1;z-index:0}.foto-r .foto,.foto-c .foto{z-index:0}.hc .escena .marq{z-index:1}
-.foto-c{position:relative;overflow:clip;height:clamp(180px,26vw,340px);margin-top:26px;border-radius:20px}
+.foto-r{position:relative;isolation:isolate;overflow:clip;border-radius:50%;width:min(380px,96%);aspect-ratio:1;z-index:0}.foto-r .foto,.foto-c .foto{z-index:0}.hc .escena .marq{z-index:1}
+.foto-r .pon{inset:14px auto auto 50%;translate:-50% 0;padding:7px 12px}
+.foto-c{position:relative;isolation:isolate;overflow:clip;height:clamp(180px,26vw,340px);margin-top:26px;border-radius:20px}
 
 /* Cines: la marquesina da las cifras del día; cada tarjeta, lo que se puede ver ahí */
 .hero.hc{min-height:400px;margin-bottom:12px}.hc .escena{height:400px}.hc .escena::before{width:380px}
@@ -295,7 +304,8 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .elec{padding:14px 0 14px;border-radius:0;margin-inline:calc(var(--lado)*-1)}.elec>div{grid-template-columns:minmax(0,1fr);gap:4px}.elec h2{padding-inline:var(--lado)}.elec .zonas{margin:0}
  .zc{margin:34px 0 14px;justify-content:space-between}.zc h2{font-size:23px}.salas{gap:10px}.salas li{padding:16px 14px 14px 16px}.salas h3{font-size:19px}.dan{margin-top:12px;padding-top:12px}
  .cinta{margin-top:48px}.con-foto::after,footer.con-foto::after{background:#120e0cc7}.hc .foto-r{display:none}
- .sec{margin-top:56px}#hoy{margin-top:22px}.cifras{grid-template-columns:1fr;gap:18px}.cifras dl{gap:8px}.cifras dl div{padding:14px 12px;border-radius:12px}.cifras dt{font-size:14px}
+ .sec{margin-top:56px}#hoy{margin-top:22px}.cifras{grid-template-columns:1fr;gap:52px}.cifras dl{margin-top:20px}.cifras dl div{padding:10px 0}
+ .marco>div{height:88vw}.cifras .t{font-size:clamp(26px,8.3vw,40px)}.plena{min-height:0;padding-block:96px 44px!important}.plena.pausa{min-height:62vh;margin-top:44px}.pon{right:14px;top:14px;padding:7px 12px 7px 10px;font-size:12.5px}.pon b{font-size:14px}footer .pon{bottom:16px}footer:has(.falta){padding-bottom:92px}.prox li:nth-child(n+6){display:block}
  .negro{grid-template-columns:1fr;gap:22px;margin-inline:calc(var(--lado)*-1);border-radius:0;padding:40px var(--lado)}.he{padding-top:0}.he .escena{height:auto;align-self:start}.he .escena::before{width:142%}.he .escena .hueco{width:92%}.he .escena .atras{display:none}.he h1{font-size:clamp(26px,9.2vw,46px)}.he .sin,.he .h-acc .enl{display:none}
  .hoja{width:70px;margin:0 0 8px -14px;border-radius:11px}.hoja span{font-size:12px;padding:5px 3px}.hoja b{font-size:36px;padding-top:7px}.hoja small{font-size:11px;padding:2px 2px 7px}
  .negro::before{width:200px;left:auto;right:-84px;top:-112px;bottom:auto}.negro p{max-width:30ch}
@@ -331,6 +341,10 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .mes{padding-top:30px}.est{grid-template-columns:1fr;gap:24px;margin-top:16px}.est article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}.est .af{margin:0}.est .cuando{left:7px;top:7px;padding:6px 8px 5px}.est .cuando b{font-size:22px}
 }
 @media(min-width:821px){body[data-v=peli] .dias{gap:6px}body[data-v=peli] .dias button{padding-inline:11px}.ficha>.sin,.hor{grid-column:2}.ficha{grid-template-rows:auto auto 1fr}.lado{grid-row:1/4}body[data-sel] .lado .hueco{width:44%}}
+/* En pantallas anchas la cabecera se queda quieta y el contenido sube por encima, como una hoja */
+@media(min-width:821px){body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]){background:#f5ece5}
+ body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) main{--sala:#fff;position:relative;z-index:1;margin-top:26px;padding-top:52px;border-radius:44px 44px 0 0;background:#fff;box-shadow:0 -22px 50px -30px #3a1c0c66}
+ #hoy{margin-top:0}footer{z-index:1}.elec{background:#f5ece5}}
 /* Profundidad al bajar: solo adorno, atado al scroll y sin JavaScript. Sin soporte o con "reducir movimiento", todo queda quieto */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  .escena::before{animation:amanece .9s var(--sale),p-disco linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 680px}
@@ -338,6 +352,9 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .escena .hueco{--y:-46px}.hoja{--y:-120px}.marq{--y:-60px;--g:6deg}.foto-r{--y:90px}
  .escena .atras{--x:-54px;--y:34px;--g:-9deg}.escena .atras+.atras{--x:54px;--g:9deg}
  .lado .hueco::before{--y:110px;animation:amanece .9s var(--sale),p-sube linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 680px}
+ .pared a{animation:p-llega linear both;animation-timeline:--c;animation-range:entry 0% entry 100%;--d:70px}.pared li:nth-child(even) a{--d:150px}
+ .marco>div,.marco{view-timeline:--n block}.marco>div>.foto{animation:p-fondo linear both;animation-timeline:--n}.marco::before{animation:p-sol linear both;animation-timeline:--n}
+ .plena{animation:p-abre linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
  .sec .t em,.mes h2 em{display:inline-block;animation:p-entra linear both;animation-timeline:view();animation-range:entry 0% cover 24%}
  .pared li,.est article{view-timeline:--c block}
  .pared .fig img,.est .fig img{animation:p-dentro linear both;animation-timeline:--c}
@@ -352,7 +369,18 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 @keyframes p-sube{to{transform:translate(var(--x,0px),calc(var(--y,0px)*var(--c,1))) rotate(var(--g,0deg))}}
 @keyframes p-entra{from{transform:translateX(var(--e,min(9vw,90px)))}}
 @keyframes p-dentro{from{transform:scale(1.13) translateY(-5.5%)}to{transform:scale(1.13) translateY(5.5%)}}
-@keyframes p-llega{from{transform:translateY(56px)}}
+@keyframes p-llega{from{transform:translateY(var(--d,70px))}}
+@keyframes p-abre{from{clip-path:inset(0 7% 0 7% round 44px)}to{clip-path:inset(0 0 0 0 round 0px)}}
+@keyframes p-hero{to{transform:scale(.93) translateY(-30px);opacity:.35}}
+@keyframes p-riel{to{transform:translateX(calc(100cqi - 100%))}}
+/* Los próximos estrenos pasan de lado mientras bajas */
+@media(min-width:821px) and (min-height:640px) and (prefers-reduced-motion:no-preference){
+ body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) .cab{position:sticky;top:0;z-index:0}
+ @supports(animation-timeline:view()){
+ .hero{animation:p-hero linear both;animation-timeline:scroll(root);animation-range:120px 760px}
+ .riel{height:calc(100vh + 1300px);view-timeline:--r block 0px}.riel>div{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;container-type:inline-size}
+ .riel .prox{display:flex;gap:26px;width:max-content;animation:p-riel linear both;animation-timeline:--r;animation-range:contain 0% contain 100%}.riel .prox li,.riel .prox li:nth-child(n+6){display:block;width:clamp(210px,38vh,290px)}
+}}
 @keyframes p-cruza{from{transform:translateX(4vw)}to{transform:translateX(-46vw)}}
 @keyframes p-sol{from{transform:translateY(130px) scale(.8)}to{transform:translateY(-70px) scale(1.15)}}
 @keyframes p-fondo{from{transform:translateY(-10%)}to{transform:translateY(10%)}}
@@ -416,7 +444,8 @@ const lugar=()=>ciudad||'todo el Perú',ncin=n=>n+(n===1?' cine':' cines');
 
 const afiche=(x,extra='')=>`<span class="hueco">${x.i.length?`<span class="fig" ${extra}><img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(' '))}" data-t="${h(x.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:vacia(x.t,extra)}</span>`;
 // Fotos de imagenes/ que generar.py encontró, por nombre
-const foto=k=>D.img?.[k]?`<img class="foto" src="${h(D.img[k])}" alt="" loading="lazy">`:'',cf=k=>D.img?.[k]?' con-foto':'';
+// Si falta una, su espacio queda marcado con el nombre y el tamaño que lleva
+const MED={sala:'1920 x 1080',interior:'1200 x 1200',estrenos:'1920 x 1080',cines:'1000 x 1000',pie:'1920 x 1080'},foto=k=>D.img?.[k]?`<img class="foto" src="${h(D.img[k])}" alt="" loading="lazy">`:`<span class="foto falta" aria-hidden="true"></span><span class="pon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="10" r="1.500"/><path d="M21 16l-5-5-8 8"/></svg><span><b>Tu foto: ${k}.jpg</b>${MED[k]||'1600 x 700'}</span></span>`,cf=k=>D.img?.[k]?' con-foto':'';
 const vacia=(t,e='')=>`<span class="fig vacia" ${e} aria-hidden="true"><b>${h(t)}</b></span>`;
 addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;if(g.classList.contains('foto')){g.closest('.con-foto')?.classList.remove('con-foto');return g.closest('.foto-r,.foto-c')?.remove()??g.remove()}const r=(g.dataset.r||'').split(' ').filter(Boolean);if(r.length){g.dataset.r=r.slice(1).join(' ');g.src=r[0]}else g.parentNode.outerHTML=vacia(g.dataset.t)},true);
 const flecha='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',dere='<span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>',atras='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -456,12 +485,12 @@ peliculas(){
  const cs=D.cines.filter(enC),nf=todo.filter(r=>r.d===dia).reduce((n,r)=>n+r.t.length,0),mil=n=>n.toLocaleString('es-PE'),bot=(at,a,b)=>`<li><button ${at}><span><b>${h(a)}</b><small>${b}</small></span>${dere}</button></li>`,cuenta=(k,v)=>ncin(D.cines.filter(c=>c[k]===v).length);
  // Atajos a un cine: por zona en Lima, por ciudad en todo el país; en una ciudad sola, sus cines
  const zs=NZ.filter(z=>cs.some(c=>c.zona===z)),ataj=ciudad===LIM?zs.map(z=>bot(`data-irz="${z}"`,z,cuenta('zona',z))):ciudad?[...cs].sort(orden).slice(0,6).map(c=>bot(`data-ir="#cine/${c.k}"`,c.cad+' '+c.nom,dire(c))):ciudades.map(c=>[c,D.cines.filter(x=>x.ciu===c).length]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([c])=>bot(`data-ciu="${h(c)}" data-ir="#cines"`,c,cuenta('ciu',c)));
- const pr=D.est.filter(e=>e.f>hoy).slice(0,5);
+ const pr=D.est.filter(e=>e.f>hoy).slice(0,10);
  $('main').innerHTML=(l.length?`<section id="hoy"><h2 class="t" tabindex="-1">Qué ver <em>${nomDia(dia)}</em></h2>`:'<section>')+tira(con)+avisoAtr()+parcial()+(l.length?`<ul class="pared">${l.map(([f,x],n)=>{const p=D.films[f],t=x.t.sort()[0];return`<li style="--n:${Math.min(n,9)}"><a href="#pelicula/${p.k}">${afiche(p)}<div class="txt"><h2>${h(p.t)}</h2><p>${datos(p)}</p><p><strong>${ncin(x.c.size)}</strong>, ${cuando(t,x.t.at(-1))}</p>${dere}</div></a></li>`}).join('')}</ul>`:(D.rows.some(r=>vivas(r).length)?nada(`No quedan funciones publicadas en ${h(lugar())}. Prueba con otra ciudad.`,'<button data-ciu="">Ver todo el Perú</button>'):nada('Todos los horarios guardados ya pasaron y aún no hay una lectura nueva. Consulta la web de tu cine.')))+'</section>'
  +(l.length>2?`<div class="cinta" aria-hidden="true"><div><p>${[...l,...l,...l].slice(0,Math.max(8,l.length)).map(([f],n)=>n%2?`<em>${h(D.films[f].t)}</em>`:`<span>${h(D.films[f].t)}</span>`).join('')}</p></div></div>`:'')
- +(l.length?`<section class="sec cifras"><h2 class="t">${May(nomDia(dia))} en <em>${h(lugar())}</em></h2><dl>${[['película','películas',l.length],['función','funciones',nf],['cadena','cadenas',uq(todo.filter(r=>r.d===dia).map(r=>D.cines[r.c].cad)).length]].map(([a,b,n])=>`<div><dt>${n===1?a:b}</dt><dd>${mil(n)}</dd></div>`).join('')}</dl></section>`:'')
- +`<section class="sec negro${cf('sala')}">${foto('sala')}<div><h2 class="t">Un cine <em>cerca de ti</em></h2><p>${ciudad===LIM?'Elige tu zona y mira qué dan en cada sala.':ciudad?'Mira todo lo que da cada sala.':'Elige tu ciudad y mira qué dan en cada sala.'}</p></div><div><ul class="elige">${ataj.join('')}</ul><a class="enl" href="#cines">Ver ${cs.length===1?'el cine':`los ${ncin(cs.length)}`}</a></div></section>`
- +(pr.length?`<section class="sec"><div class="cabs"><h2 class="t">Lo que <em>se viene</em></h2><a class="enl" href="#estrenos">Ver todos los estrenos</a></div><ul class="prox">${pr.map(e=>`<li><a href="#estrenos/${slug(e.t)}">${afiche(e).replace(/<\/span>$/,`<span class="cuando"><b>${+e.f.slice(8)}</b>${fm(e.f,{month:'short'}).replace('.','')}</span></span>`)}<h3>${h(e.t)}</h3><p>${datos(e)}</p></a></li>`).join('')}</ul></section>`:'');
+ +(l.length?`<section class="sec cifras"><div class="marco"><div>${foto('interior')}</div></div><div><h2 class="t">${May(nomDia(dia))} en <em>${h(lugar())}</em></h2><dl>${[['película','películas',l.length],['función','funciones',nf],['cadena','cadenas',uq(todo.filter(r=>r.d===dia).map(r=>D.cines[r.c].cad)).length]].map(([a,b,n])=>`<div><dt>${n===1?a:b}</dt><dd>${mil(n)}</dd></div>`).join('')}</dl></div></section>`:'')
+ +`<section class="sec negro plena${cf('sala')}">${foto('sala')}<div><h2 class="t">Un cine <em>cerca de ti</em></h2><p>${ciudad===LIM?'Elige tu zona y mira qué dan en cada sala.':ciudad?'Mira todo lo que da cada sala.':'Elige tu ciudad y mira qué dan en cada sala.'}</p></div><div><ul class="elige">${ataj.join('')}</ul><a class="enl" href="#cines">Ver ${cs.length===1?'el cine':`los ${ncin(cs.length)}`}</a></div></section>`
+ +(pr.length?`<section class="sec riel"><div><div class="cabs"><h2 class="t">Lo que <em>se viene</em></h2><a class="enl" href="#estrenos">Ver todos los estrenos</a></div><ul class="prox">${pr.map(e=>`<li><a href="#estrenos/${slug(e.t)}">${afiche(e).replace(/<\/span>$/,`<span class="cuando"><b>${+e.f.slice(8)}</b>${fm(e.f,{month:'short'}).replace('.','')}</span></span>`)}<h3>${h(e.t)}</h3><p>${datos(e)}</p></a></li>`).join('')}</ul></div></section>`:'');
 },
 pelicula(k){
  const p=D.films.find(f=>f.k===k);if(!p)return V.nohay();
@@ -509,7 +538,7 @@ cines(){
  const da=new Map();todo.filter(r=>r.d===dia).forEach(r=>{const x=da.get(r.c)||{f:new Set,t:[]};x.f.add(r.f);x.t.push(...r.t);da.set(r.c,x)});
  const pop=new Map();da.forEach(x=>x.f.forEach(f=>pop.set(f,(pop.get(f)||0)+1)));
  const mios=D.cines.filter(enC),nf=[...da.values()].reduce((n,x)=>n+x.t.length,0),marq=[May(nomDia(dia).replace(/^el /,'')),`${pop.size} ${pop.size===1?'película':'películas'}`,`${nf.toLocaleString('es-PE')} ${nf===1?'función':'funciones'}`];
- $('cuerpo').innerHTML=`<div class="hero hc"><div><h1 tabindex="-1">Elige tu cine en<br>${selCiudad()}</h1><label class="busca-c">Cine o distrito<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" data-q="q" value="${h(Q.q)}" placeholder="Por ejemplo, ${ciudad&&ciudad!==LIM?h(mios[0].nom):'Miraflores'}" autocomplete="off"></label></div>${nf?`<div class="escena" aria-hidden="true">${foto('cines')&&`<div class="foto-r">${foto('cines')}</div>`}<div class="marq">${marq.map(x=>`<span${x.length>14?' class="larga"':''}>${x}</span>`).join('')}</div></div>`:''}</div>`;
+ $('cuerpo').innerHTML=`<div class="hero hc"><div><h1 tabindex="-1">Elige tu cine en<br>${selCiudad()}</h1><label class="busca-c">Cine o distrito<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" data-q="q" value="${h(Q.q)}" placeholder="Por ejemplo, ${ciudad&&ciudad!==LIM?h(mios[0].nom):'Miraflores'}" autocomplete="off"></label></div>${nf?`<div class="escena" aria-hidden="true"><div class="foto-r">${foto('cines')}</div><div class="marq">${marq.map(x=>`<span${x.length>14?' class="larga"':''}>${x}</span>`).join('')}</div></div>`:''}</div>`;
  const bz=botZ(mios,Q),bc=cs.length>1?`<div class="zonas" role="group" aria-label="Cadena">${['',...cs.sort()].map(x=>`<button data-cad="${x}" aria-pressed="${x===Q.cad}">${x||'Todas'}${x?`<small>${mios.filter(c=>c.cad===x).length}</small>`:''}</button>`).join('')}</div>`:'';
  $('main').innerHTML=`${bz||bc?`<div class="elec">${bz?`<div><h2>Zona</h2>${bz}</div>`:''}${bc?`<div><h2>Cadena</h2>${bc}</div>`:''}</div>`:''}<div id="res"></div>`;
  const tarj=c=>{const x=da.get(c.n),fs=x?[...x.f].sort((a,b)=>pop.get(b)-pop.get(a)):[];return`<li><div class="quien"><div><a href="#cine/${c.k}"><span class="de">${h(c.cad)}</span><h3>${h(c.nom)}</h3></a><p class="dir">${dire(c)}</p></div>${estrella(c)}</div><div class="dan">${x?`<span class="minis" aria-hidden="true">${fs.slice(0,3).map(f=>afiche(D.films[f])).join('')}</span><p><b>${fs.length} ${fs.length===1?'película':'películas'} ${nomDia(dia)}</b>${dia===hoy?'Próxima función':'Desde las'} ${hora(x.t.sort()[0])}</p>`:`<p>Sin funciones publicadas ${h(nomDia(dia).replace(/^el /,'para el '))}</p>`}${dere}</div></li>`};
@@ -520,7 +549,7 @@ cines(){
 cine(k){
  const c=D.cines.find(c=>c.k===k);if(!c)return V.nohay();
  const todo=fun({c:c.n}),con=new Set(todo.map(r=>r.d));ajusta(con);
- $('cuerpo').innerHTML=`<a class="volver" href="#cines">${atras}<span>Todos los cines</span></a><div class="quien"><h1 tabindex="-1">${h(c.cad+' '+c.nom)}</h1>${estrella(c)}</div><p class="dat">${h(uq([c.dir,c.ciu]).filter(Boolean).join(', '))}</p>${viejo(c)}${web(c)}${foto(slug(c.cad))&&`<div class="foto-c">${foto(slug(c.cad))}</div>`}${enC(c)?'':`<p class="nota">Este cine está en ${h(c.ciu)}. Tu ciudad sigue siendo ${h(ciudad)}.</p>`}`;const va=r=>`#pelicula/${D.films[r.f].k}/${dia}/${slug(c.ciu)}`;V.res=null;
+ $('cuerpo').innerHTML=`<a class="volver" href="#cines">${atras}<span>Todos los cines</span></a><div class="quien"><h1 tabindex="-1">${h(c.cad+' '+c.nom)}</h1>${estrella(c)}</div><p class="dat">${h(uq([c.dir,c.ciu]).filter(Boolean).join(', '))}</p>${viejo(c)}${web(c)}<div class="foto-c">${foto(slug(c.cad))}</div>${enC(c)?'':`<p class="nota">Este cine está en ${h(c.ciu)}. Tu ciudad sigue siendo ${h(ciudad)}.</p>`}`;const va=r=>`#pelicula/${D.films[r.f].k}/${dia}/${slug(c.ciu)}`;V.res=null;
  const g=new Map();todo.filter(r=>r.d===dia).forEach(r=>g.set(r.f,[...(g.get(r.f)||[]),r]));
  $('main').innerHTML=(con.size?tira(con):'')+(g.size?`<p class="cuenta">${g.size} ${g.size===1?'película':'películas'} ${nomDia(dia)}</p><ul class="lista">${[...g].sort((a,b)=>D.films[a[0]].t.localeCompare(D.films[b[0]].t,'es')).map(([f,rs],n)=>{const p=D.films[f];return`<li class="fila conafiche"><a class="enafi" href="${va(rs[0])}" tabindex="-1" aria-hidden="true">${afiche(p)}</a><div><h2><a href="${va(rs[0])}">${h(p.t)}</a></h2><small>${datos(p)}</small></div>${versiones(rs,va)}</li>`}).join('')}</ul>`:nada(c.cad==='Cinerama'?'Cinerama solo publica el día en curso y ya no quedan funciones en este cine. Vuelve a mirar mañana.':'Este cine no tiene más funciones publicadas por ahora.',`<button data-ciu="${h(c.ciu)}" data-ir="#cines">Ver otros cines en ${h(c.ciu)}</button>`));
 },
@@ -531,7 +560,7 @@ estrenos(){
  $('cuerpo').innerHTML=`<div class="hero he"><div class="h-t"><h1 tabindex="-1">Lo que se viene<br><em>al cine</em></h1>${e?`<div class="h-i"><p class="h-l">El próximo estreno</p><h2>${h(e.t)}</h2><p class="h-d">${datos(e)}</p><p class="h-d"><b>${falta(e.f)}</b>, ${largo(e.f)}</p>${e.s?`<div class="sin"><p>${h(e.s)}</p></div>`:''}<div class="h-acc">${pe?`<a class="cta" href="#pelicula/${pe.k}">Ver horarios${dere}</a>`:''}</div></div>`:''}</div>${e?`<div class="escena" aria-hidden="true">${l.slice(1,3).map(x=>afiche(x).replace('hueco','hueco atras')).join('')}${afiche(e)}<div class="hoja"><span>${May(fm(e.f,{month:'long'}))}</span><b>${+e.f.slice(8)}</b><small>${May(fm(e.f,{weekday:'long'}))}</small></div></div>`:''}</div>`;
  $('main').innerHTML=`<div class="filtros">${opc('g','Género','Todos',uq(l.map(e=>e.g)).filter(Boolean).sort(),E.g)}${opc('cad','Cadena','Todas',uq(l.flatMap(e=>e.ch)),E.cad)}</div><p class="nota">Fechas anunciadas por las cadenas. Pueden cambiar.</p><div id="res"></div>`;$('main').querySelectorAll('[data-f]').forEach(s=>{s.dataset.e=s.dataset.f;delete s.dataset.f});
  V.res=()=>{const m=new Map();l.filter(e=>(!E.cad||e.ch.includes(E.cad))&&(!E.g||e.g===E.g)).forEach(e=>{const k=e.f.slice(0,7);m.set(k,[...(m.get(k)||[]),e])});
-  $('res').innerHTML=(m.size>1?`<div class="barra"><div class="dias meses" role="group" aria-label="Ir a un mes">${[...m].map(([k,es])=>`<button data-mes="${k}">${nm(k+'-01')}<small>${es.length} ${es.length===1?'título':'títulos'}</small></button>`).join('')}</div></div>`:'')+[...m].map(([k,es])=>`<section class="mes" data-f0="${k}"><h2 tabindex="-1">${nm(k+'-01').replace(/ (de .*)/,' <em>$1</em>')}</h2><div class="est">${es.map(e=>{const p=peli(e),a=`${afiche(e)}<span class="cuando"><b>${+e.f.slice(8)}</b>${corto(e.f,{weekday:'short'})}</span>`;return`<article id="e-${slug(e.t)}">${p?`<a class="af" href="#pelicula/${p.k}" tabindex="-1" aria-hidden="true">${a}</a>`:`<span class="af" aria-hidden="true">${a}</span>`}<div><h3>${h(e.t)}</h3><p><span class="vh">${largo(e.f)}. </span>${datos(e)}</p><p>En ${h(new Intl.ListFormat('es').format(e.ch))}</p>${e.n?`<p class="av">${h(e.n)}</p>`:''}${e.s?sin(e.s):''}${p?`<a class="cta" href="#pelicula/${p.k}">Ver horarios${dere}</a>`:''}</div></article>`}).join('')}</div></section>`).join('')||nada('No hay estrenos con esos filtros.','<button data-limpia>Quitar filtros</button>');recorta();vigila()};
+  $('res').innerHTML=(m.size>1?`<div class="barra"><div class="dias meses" role="group" aria-label="Ir a un mes">${[...m].map(([k,es])=>`<button data-mes="${k}">${nm(k+'-01')}<small>${es.length} ${es.length===1?'título':'títulos'}</small></button>`).join('')}</div></div>`:'')+[...m].map(([k,es],n)=>`${n===1?`<section class="negro plena pausa${cf('estrenos')}">${foto('estrenos')}<div><h2 class="t">${[...m.values()].flat().length} títulos <em>${fm([...m.keys()][0]+'-01',{month:'long'})} a ${fm([...m.keys()].at(-1)+'-01',{month:'long'})}</em></h2><p>¿Buscas algo para ver ya?</p><a class="cta" href="#peliculas">Ver la cartelera${dere}</a></div></section>`:''}<section class="mes" data-f0="${k}"><h2 tabindex="-1">${nm(k+'-01').replace(/ (de .*)/,' <em>$1</em>')}</h2><div class="est">${es.map(e=>{const p=peli(e),a=`${afiche(e)}<span class="cuando"><b>${+e.f.slice(8)}</b>${corto(e.f,{weekday:'short'})}</span>`;return`<article id="e-${slug(e.t)}">${p?`<a class="af" href="#pelicula/${p.k}" tabindex="-1" aria-hidden="true">${a}</a>`:`<span class="af" aria-hidden="true">${a}</span>`}<div><h3>${h(e.t)}</h3><p><span class="vh">${largo(e.f)}. </span>${datos(e)}</p><p>En ${h(new Intl.ListFormat('es').format(e.ch))}</p>${e.n?`<p class="av">${h(e.n)}</p>`:''}${e.s?sin(e.s):''}${p?`<a class="cta" href="#pelicula/${p.k}">Ver horarios${dere}</a>`:''}</div></article>`}).join('')}</div></section>`).join('')||nada('No hay estrenos con esos filtros.','<button data-limpia>Quitar filtros</button>');recorta();vigila()};
  V.res();
 },
 nohay(){$('cuerpo').innerHTML='<h1 tabindex="-1">Ya no está en cartelera</h1>';$('main').innerHTML=nada('Los cines ya no publican horarios para lo que buscas.','<button data-ir="#peliculas">Ver películas en cartelera</button>')}
@@ -577,7 +606,18 @@ function navega(){
  const t=document.startViewTransition(()=>{cambia();if(kp(a)){const g=$('grande');if(g)g.style.viewTransitionName='afiche'}else marca(k)});
  t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.querySelectorAll('.fig').forEach(f=>f.style.viewTransitionName=''));
 }
-if(D.img?.pie){const f=document.querySelector('footer');f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}
+{const f=document.querySelector('footer');if(D.img?.pie)f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}
+// Rueda del mouse con inercia. El panel táctil, el teclado y el dedo usan el desplazamiento del sistema
+{const quieto=matchMedia('(prefers-reduced-motion:reduce)');let y=0,meta=0,id=0,antes=0;const para=()=>{cancelAnimationFrame(id);id=0};
+const paso=t=>{const dt=Math.min(50,t-antes);antes=t;if(Math.abs(scrollY-y)>3)return para();y+=(meta-y)*(1-Math.exp(-dt/125));if(Math.abs(meta-y)<.6){scrollTo(0,meta);return para()}scrollTo(0,y);y=Math.abs(scrollY-y)>1?scrollY:y;id=requestAnimationFrame(paso)};
+const propio=e=>{for(let n=e.target;n&&n!==document.body&&n.nodeType===1;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return true};
+addEventListener('wheel',e=>{const rueda=e.deltaMode===1||Math.abs(e.wheelDeltaY)>=120&&e.wheelDeltaY%120===0;if(!rueda)return para();if(quieto.matches||e.ctrlKey||e.shiftKey||e.deltaX||propio(e))return;e.preventDefault();
+ const max=document.documentElement.scrollHeight-innerHeight;if(!id)y=meta=scrollY;meta=Math.max(0,Math.min(max,meta+(e.deltaMode===1?e.deltaY*36:e.deltaY)*1.15));if(!id){antes=performance.now();id=requestAnimationFrame(paso)}},{passive:false});
+['keydown','pointerdown','touchstart','hashchange'].forEach(v=>addEventListener(v,para,{passive:true}))}
+// Con Tab, lo que recibe el foco se trae a la vista aunque esté bajo la hoja o al final del riel
+let tab=false;addEventListener('keydown',e=>{tab=e.key==='Tab'});addEventListener('pointerdown',()=>tab=false);
+addEventListener('focusin',e=>{if(!tab)return;if(e.target.closest('.cab')&&ancha.matches)return scrollTo(0,0);const li=e.target.closest('.riel .prox li');if(!li)return;const s=li.closest('.riel'),n=[...li.parentNode.children],x=s.offsetHeight-innerHeight;if(x>200)scrollTo(0,s.getBoundingClientRect().top+scrollY+x*n.indexOf(li)/(n.length-1))});
+const suave=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
 history.scrollRestoration='manual';
 addEventListener('scroll',()=>{vigila();if(!moviendo)alto[antes]=scrollY},{passive:true});addEventListener('hashchange',navega);
 const repinta=sel=>{const y=scrollY;pinta();scrollTo(0,y);document.querySelector(sel)?.focus({preventScroll:true})};
@@ -585,7 +625,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('.gz>summary');if
  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){boton=b.classList.contains('volver');return}
  if(d.d){dia=d.d;auto=false;sel='';repinta(`[data-d="${dia}"]`)}
- else if('hoy'in d){const x=$('hoy');x.scrollIntoView();x.firstChild.focus({preventScroll:true})}
+ else if('hoy'in d){const x=$('hoy');x.scrollIntoView({behavior:suave()});x.firstChild.focus({preventScroll:true})}
  else if(d.irz){Q.zona=d.irz;location.hash='#cines'}
  else if('z'in d){Q.zona=d.z;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
  else if('cad'in d){Q.cad=d.cad;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
@@ -596,7 +636,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('.gz>summary');if
  else if(d.modo){modo=d.modo;guardar('modo',modo);b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));tope=60;V.res()}
  else if('tope'in d){const n=tope;tope+=60;V.res();document.querySelectorAll('.hr')[n]?.focus({preventScroll:true})}
  else if(d.quita){F[d.quita]='';repinta('.plega summary')}
- else if(d.mes){const x=document.querySelector(`[data-f0="${d.mes}"]`);x.scrollIntoView();x.querySelector('h2').focus({preventScroll:true})}
+ else if(d.mes){const x=document.querySelector(`[data-f0="${d.mes}"]`);x.scrollIntoView({behavior:suave()});x.querySelector('h2').focus({preventScroll:true})}
  else if('salta'in d){const x=document.querySelector('.donde')||$('main');x.tabIndex=-1;x.scrollIntoView();x.focus({preventScroll:true})}
  else if('ver'in d){b.closest('.plega').open=false;const c=document.querySelector('.cuenta');c.tabIndex=-1;c.scrollIntoView({block:'start'});c.focus({preventScroll:true})}
  else if(d.fija){fijos.has(d.fija)?fijos.delete(d.fija):fijos.add(d.fija);guardar('cines',[...fijos].join(' '));V.res?.();document.querySelector(`[data-fija="${d.fija}"]`)?.focus({preventScroll:true})}
