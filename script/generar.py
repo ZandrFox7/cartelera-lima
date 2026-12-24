@@ -1,5 +1,5 @@
 """Une los datos de extraer.py y genera index.html y cartelera-peru.xlsx."""
-import datetime as D,json,pathlib,re,unicodedata
+import base64,datetime as D,json,pathlib,re,unicodedata
 from collections import Counter,defaultdict
 AQUI=pathlib.Path(__file__).parent
 LIMA=D.timezone(D.timedelta(hours=-5))
@@ -168,7 +168,7 @@ films=[t for t,_ in Counter(r[2] for r in keep).most_common()]
 C=sorted({(r[0],r[1]) for r in keep},key=lambda x:(['Cineplanet','Cinemark','Cinépolis','Cinestar','Movie Time','Cinerama'].index(x[0]),x[1]))
 G=defaultdict(list)
 for r in keep: G[films.index(r[2]),r[3],C.index((r[0],r[1])),r[5],r[6]].append(r[4])
-data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '') for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
+data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '',s=' '.join((info[t].get('sin') or '').split())) for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
 def main():
     from openpyxl import Workbook
     from openpyxl.styles import Font,PatternFill,Alignment
@@ -198,8 +198,11 @@ def main():
     dias=_D='lunes martes miércoles jueves viernes sábado domingo'.split()
     txt=dict(RES=f"{len(now)} películas en salas, {len(C)} cines de {len({ciudad[c] for c in C})} ciudades y {len(E)} estrenos y eventos por venir",
       CAP=f"{_D[AHORA.weekday()]} {AHORA.day} de {_M[AHORA.month-1]} de {AHORA.year} a las {AHORA:%H:%M}",
-      FALTA='Sin datos: '+', '.join(falta)+'.'+''.join(f" {NOMBRES[n]} no respondió en la última lectura: sus horarios son del {c.day} de {_M[c.month-1]} y pueden haber cambiado." for n,c in capt.items() if AHORA-c>D.timedelta(hours=3)))
+      FALTA='Sin datos: '+', '.join(falta)+'.')
+    # cadenas con una lectura anterior a la más reciente; la página lo avisa arriba y en cada cine
+    data['atr']={NOMBRES[n]:f"{_D[c.weekday()]} {c.day} de {_M[c.month-1]} a las {c:%H:%M}" for n,c in capt.items() if AHORA-c>D.timedelta(hours=3)}
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
+    for f in ('anybody','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     (AQUI.parent/'index.html').write_text(h,encoding='utf-8')

@@ -1,102 +1,376 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cartelera de cines del Perú</title>
-<meta name="claude:search" content="Cartelera de cines del Perú con horarios por película, cine, fecha, idioma y formato, y el calendario de próximos estrenos. Se filtra por ciudad, día, cadena, cine, idioma y hora. Diseño simple y neutro. También: horarios de cine, funciones, estrenos.">
+<meta name="description" content="Elige una película y mira en qué cines del Perú la dan y a qué hora. Horarios de varias cadenas y próximos estrenos en una sola página.">
+<meta name="theme-color" content="#07161a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2307161a'/%3E%3Crect x='9' y='5' width='15' height='22' rx='2' fill='%23ffe0b0' transform='rotate(7 16 16)'/%3E%3Crect x='11' y='7' width='11' height='18' fill='%23ff9147' transform='rotate(7 16 16)'/%3E%3C/svg%3E">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#1a1a1a,#eee);--mut:light-dark(#5f5f5f,#b0b0b0);--line:light-dark(#ddd,#3a3a3a);--red:light-dark(#1f5fbf,#2b63b5);--chip:light-dark(#f4f4f4,#242424);--acc:light-dark(#1f5fbf,#8ab6ff)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@font-face{font-family:Anybody;src:url(data:font/woff2;base64,{{F_anybody}}) format("woff2");font-weight:800;font-display:block}
+@font-face{font-family:Onest;src:url(data:font/woff2;base64,{{F_onest}}) format("woff2");font-weight:100 900;font-display:block}
+/* La sala: petróleo casi negro, luz cálida de proyector y ámbar para lo próximo */
+:root{color-scheme:dark;
+ --sala:#07161a;--butaca:#0f272d;--butaca2:#183a42;--linea:#21434b;--borde-c:#55808a;
+ --texto:#f3f1ea;--texto2:#a9c1c6;--luz:#ffe0b0;--ambar:#ff9147;--tinta:#0b1a1e;
+ --sale:cubic-bezier(.16,1,.3,1);--ancho:1240px;--lado:max(18px,calc((100vw - var(--ancho))/2))}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-x:clip}
-header,main,footer{padding-inline:max(16px,calc((100vw - 1160px)/2))}
-header{border-bottom:1px solid var(--line);padding-block:28px 0}
-h1,h2,h3{line-height:1.05;margin:0}
-h1{font-size:32px}
-.sign p{margin:6px 0 0}
-header>p{margin:14px 0;max-width:72ch;font-size:15px}
-nav{display:flex;gap:4px}
-nav button{font:600 16px system-ui,sans-serif;min-height:50px;padding:0 18px;border:0;background:var(--chip);color:var(--ink);cursor:pointer}
-nav button[aria-pressed=true]{background:var(--red);color:#fff}
-main{padding-block:22px 48px}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:8px}
-.f label{font-size:14px;color:var(--mut);display:grid;gap:3px}
-select{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);min-height:44px;padding:0 10px;width:100%}
-.d{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.d button,.r{font:600 16px system-ui,sans-serif;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
-.d button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#n{color:var(--mut);margin:10px 0}
-details{border-top:1px solid var(--line)}
-summary{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:14px 0;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-summary h2{font-size:20px;flex:1 1 300px}
-summary h2::before{content:"+";display:inline-block;width:24px;color:var(--acc)}
-details[open] summary h2::before{content:"–"}
-summary span{color:var(--mut);font-size:15px}
-.c{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
-.c b{display:block;font-weight:600}.c small{color:var(--mut);font-size:14px}
-.v{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:6px}
-.v i{font-style:normal;font-size:14px;color:var(--mut);flex:0 0 170px}
-.v div{flex:1 1 220px;display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:600;font-variant-numeric:tabular-nums}
-#P{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;margin:12px 0 24px}
-#P button{font:inherit;text-align:left;color:inherit;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:4px}
-#P b{line-height:1.25}#P small{color:var(--mut);font-size:14px}#P button[aria-pressed=true] .a{outline:4px solid var(--acc)}
-.a{display:grid;place-items:center;aspect-ratio:2/3;width:100%;background:var(--chip);border:1px solid var(--line);overflow:hidden;text-align:center;font-size:14px;color:var(--mut)}
-.a img{width:100%;height:100%;object-fit:cover}
-article{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}
-.e{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 22px;border-top:1px solid var(--line);padding:16px 0}
-.e>time{font:700 20px/1.3 system-ui,sans-serif;color:var(--acc)}
-.e article+article{margin-top:18px}.e h3{font-size:18px}.e p{margin:3px 0;max-width:75ch}.e small{font-size:15px;color:var(--mut)}.e strong{color:var(--acc);font-weight:600}
-footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:15px;color:var(--mut)}footer p{max-width:80ch;margin:0 0 8px}footer a{color:var(--acc)}
+html{-webkit-text-size-adjust:100%;background:var(--sala);scrollbar-color:var(--borde-c) var(--sala)}
+body{margin:0;color:var(--texto);font:400 16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column;caret-color:var(--ambar)}
+::selection{background:var(--ambar);color:var(--tinta)}
+h1,h2,h3,p{margin:0}
+h1,h2,.marca,.dia-n{font-family:Anybody,system-ui,sans-serif;font-weight:800;text-wrap:balance}
+a{color:inherit}button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
 [hidden]{display:none!important}
-@media(max-width:640px){.c{grid-template-columns:1fr}.v i{flex-basis:100%}.e{grid-template-columns:1fr}}
-</style></head><body>
-<header><div class="sign"><h1>Cartelera de cines del Perú</h1><p>{{RES}}</p></div>
-<p>Horarios publicados por las cadenas, leídos el {{CAP}}. Los cines pueden cambiarlos: confirma antes de salir.</p>
-<nav><button id="ta" aria-pressed="true">En cartelera</button><button id="tb" aria-pressed="false">Próximos estrenos</button></nav></header>
-<main><section id="A"><div class="f"><label>Ciudad<select id="ciu"></select></label></div><div class="d" id="dias"></div>
-<div class="f"><label>Película<select id="peli"></select></label><label>Cadena<select id="cad"></select></label><label>Cine<select id="cine"></select></label><label>Idioma<select id="idi"></select></label><label>Desde las<select id="hora"></select></label></div>
-<p id="n" role="status"></p><div id="P"></div><button class="r" id="todas" hidden>Ver todas las películas</button><div id="L"></div></section>
-<section id="B" hidden><div class="f"><label>Cadena<select id="ecad"></select></label><label>Género<select id="egen"></select></label></div><div id="EL"></div></section></main>
-<footer><p>Fuentes: <a href="https://www.cineplanet.com.pe/peliculas">Cineplanet</a>, <a href="https://www.cinemark-peru.com/">Cinemark</a>, <a href="https://cinepolis.com.pe/cartelera/lima-peru">Cinépolis</a>, <a href="https://www.cinestar.com.pe/peliculas">Cinestar</a>, <a href="https://www.movietime.com.pe/peliculas">Movie Time</a> y <a href="https://www.cinerama.com.pe/cartelera">Cinerama</a>.</p>
-<p>Las cadenas publican los días siguientes por partes, así que los más lejanos salen incompletos. Cinerama solo publica el día en curso. {{FALTA}}</p>
-<p>IV es Infinity Vision. Cineplanet indica que su hora corresponde al inicio de la publicidad.</p></footer>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* El resplandor de la pantalla: la sala se tiñe con el afiche que miras */
+.luz{position:absolute;inset:0 0 auto;height:min(940px,120vh);overflow:hidden;z-index:-1;pointer-events:none;mask:linear-gradient(#000 25%,transparent);background:linear-gradient(#123c46,var(--sala) 60%)}
+.luz img{position:absolute;left:-15%;top:-30%;width:130%;height:150%;object-fit:cover;filter:blur(64px) saturate(1.6) brightness(.3);opacity:0;transition:opacity .9s var(--sale)}
+.luz img.on{opacity:.8}
+
+.cab{padding:0 var(--lado)}
+.sup{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:20px}
+.marca{font-size:17px;line-height:1.08;text-decoration:none;max-width:12em;transition:color .2s}
+.marca:hover{color:var(--luz)}
+.nav{display:flex;gap:4px;background:#07161ab8;padding:5px;border-radius:14px}
+.nav a{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--texto2);transition:color .2s,background-color .2s}
+.nav a svg{transition:translate .3s var(--sale)}
+.nav a[aria-current]{background:var(--luz);color:var(--tinta)}
+#cuerpo{padding-block:26px 0}
+h1{font-size:46px;line-height:1.08;letter-spacing:-.015em}
+h1:focus{outline:0}
+.ciudad{position:relative;display:inline-block;max-width:100%;line-height:1.12;cursor:pointer;padding-right:1.05em;color:var(--luz);background:linear-gradient(var(--luz),var(--luz)) 0 100%/100% 3px no-repeat;transition:background-size .35s var(--sale),color .2s}
+.ciudad svg.i{position:absolute;right:.1em;top:.3em;width:.68em;height:.68em;stroke-width:3.4;transition:translate .3s var(--sale)}
+.ciudad select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.ciudad:has(select:focus-visible){outline:3px solid var(--ambar);outline-offset:5px;border-radius:4px}
+select option{background:var(--butaca);color:var(--texto);font:400 16px system-ui}
+.nota{margin-top:14px;font-size:15px;max-width:68ch;color:var(--texto2)}
+main{flex:1;padding:0 var(--lado) 80px}
+
+/* Días: siempre a mano */
+.barra{position:sticky;top:0;z-index:4;margin:18px calc(var(--lado)*-1) 0;padding:8px var(--lado);transition:background-color .25s}
+.barra.fija-arriba{background:var(--sala);box-shadow:0 1px 0 var(--linea)}
+.dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 -4px}
+.dias button,.dias .lug{flex:none;min-height:54px;padding:6px 16px;border:1px solid transparent;border-radius:12px;background:var(--butaca);text-align:left;line-height:1.22;font-weight:650;cursor:pointer;transition:background-color .2s,color .2s,translate .3s var(--sale),scale .15s}
+.dias small{display:block;font-size:13px;font-weight:450;color:var(--texto2);transition:color .2s}
+.dias button[aria-pressed=true]{background:var(--luz);color:var(--tinta)}.dias button[aria-pressed=true] small{color:#4a3d28}
+.dias button:disabled{background:none;border-color:var(--linea);color:#86a0a6;cursor:default}.dias button:disabled small{color:#86a0a6}
+.dias .lug{position:relative;padding-right:40px;border-color:var(--borde-c)}
+.dias .lug svg{position:absolute;right:13px;top:17px;width:17px}.dias .lug select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.dias .lug:has(select:focus-visible){outline:3px solid var(--ambar);outline-offset:2px}
+
+/* Afiches */
+.hueco{display:block;position:relative;container-type:inline-size;perspective:900px}
+.fig{position:relative;display:block;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--butaca);box-shadow:0 14px 30px -12px #000c;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .45s var(--sale),translate .45s var(--sale),box-shadow .45s}
+.fig img{display:block;width:100%;height:100%;object-fit:cover;transition:scale .6s var(--sale)}
+.fig::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff1f;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),#ffe9c74d,transparent 55%);opacity:0;transition:opacity .35s}
+.fig.vacia{display:flex;flex-direction:column;justify-content:space-between;padding:9%;background:linear-gradient(160deg,var(--butaca2),var(--butaca))}
+.fig.vacia b{font:800 clamp(12px,9cqi,34px)/1.1 Anybody,system-ui;overflow-wrap:break-word;color:var(--luz)}
+.fig.vacia span{font-size:13px;line-height:1.3;color:var(--texto2)}
+.conafiche .vacia span{display:none}.conafiche .vacia b{font-size:11px}
+.pared{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:36px 26px;list-style:none;padding:0;margin:22px 0 0}
+.pared li{transition:opacity .35s;animation:entra .55s var(--sale) backwards;animation-delay:calc(var(--n)*35ms)}
+@keyframes entra{from{opacity:0;translate:0 18px}}
+.pared a{display:block;text-decoration:none}
+.pared h2{font:650 18px/1.24 Onest,system-ui;margin-top:15px;transition:color .2s}
+.pared p{font-size:15px;line-height:1.42;color:var(--texto2);margin-top:4px}
+.pared strong{color:var(--ambar);font-weight:650}
+.pared .doble{grid-column:span 2;grid-row:span 2}
+.doble h2{font:800 32px/1.06 Anybody,system-ui;margin-top:20px}.doble p{font-size:17px}.doble .res{margin-top:12px;font-size:15px;max-width:54ch;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.ir{position:absolute;z-index:1;inset:auto 10px 10px;display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:9px;background:var(--luz);color:var(--tinta);font-weight:650;font-size:15px;opacity:0;translate:0 12px;transition:opacity .25s,translate .4s var(--sale)}
+
+/* Una película */
+.volver{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;color:var(--texto2);transition:color .2s}
+.volver svg{transition:translate .3s var(--sale)}
+.ficha{display:grid;grid-template-columns:290px minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 52px;align-items:start}
+.lado{grid-row:1/3;position:sticky;top:28px;margin-top:8px}
+.dat{font-weight:550;margin-top:14px;font-size:17px;color:var(--texto2)}
+.sin{margin-top:14px;max-width:62ch}
+.sin p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.sin.todo p{display:block}
+.mas,.enl{border:0;background:none;padding:0;min-height:44px;display:inline-flex;align-items:center;font-weight:600;color:var(--luz);text-decoration:underline 1.5px;text-underline-offset:4px;cursor:pointer;transition:color .2s,text-underline-offset .25s var(--sale)}
+body[data-v=peli] .barra{margin-inline:0;padding-inline:0}
+body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea),-30px 0 0 #07161a00}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-block:16px 6px}
+.filtros label{display:grid;gap:6px;font-size:14px;font-weight:550;color:var(--texto2);flex:1 1 140px;max-width:220px}
+.filtros .busca{flex:2 1 220px;max-width:360px}
+.filtros select,.filtros input{width:100%;min-height:48px;border:1px solid var(--borde-c);background-color:var(--butaca);color:var(--texto);border-radius:10px;padding:0 13px;font-weight:450;font-size:16px;transition:background-color .2s,border-color .2s}
+.filtros select{appearance:none;padding-right:36px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--luz) 50%),linear-gradient(-45deg,transparent 50%,var(--luz) 50%);background-size:6px 6px;background-position:right 19px center,right 13px center;background-repeat:no-repeat;text-overflow:ellipsis}
+.filtros ::placeholder{color:var(--texto2);opacity:1}
+.plega summary{display:none}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.zonas button{min-height:44px;padding:0 15px;border:1px solid var(--borde-c);border-radius:99px;background:none;font-weight:550;font-size:15px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .15s}
+.zonas button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
+.cuenta{color:var(--texto2);padding-block:14px 0}
+.zona{font-size:22px;line-height:1.15;margin:34px 0 12px}
+.lista{list-style:none;margin:12px 0 0;padding:0}
+.fila{display:grid;grid-template-columns:minmax(220px,5fr) 7fr;gap:10px 28px;padding:18px 16px;margin-inline:-16px;border-radius:14px;position:relative;transition:background-color .25s}
+.fila+.fila::before{content:"";position:absolute;inset:0 16px auto;border-top:1px solid var(--linea)}
+.fila h3{font-size:18px;line-height:1.28;font-weight:650}.fila h3 a{text-decoration:underline 1.5px transparent;text-underline-offset:4px;transition:color .2s,text-decoration-color .2s}
+.fila small{display:block;font-size:14.5px;line-height:1.42;color:var(--texto2);margin-top:3px}
+.quien{display:flex;gap:4px;align-items:start;justify-content:space-between}
+.quien .enl{font-size:14.5px;min-height:36px;font-weight:500;color:var(--texto2)}
+.fija{border:0;background:none;width:44px;height:44px;margin:-10px -8px -8px 0;display:grid;place-items:center;cursor:pointer;color:var(--texto2);border-radius:10px;flex:none;transition:color .2s,background-color .2s}
+.fija svg{transition:scale .35s var(--sale),rotate .35s var(--sale)}
+.fija[aria-pressed=true]{color:var(--ambar)}.fija[aria-pressed=true] svg{fill:currentColor;scale:1.12;rotate:72deg}
+.ver+.ver{margin-top:13px}
+.ver span{font-size:14.5px;color:var(--texto2)}
+.ver ul{display:flex;flex-wrap:wrap;gap:1px 20px;list-style:none;margin:1px 0 0;padding:0;font-weight:600;font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ver .sig{color:var(--ambar)}
+.fila.conafiche{grid-template-columns:92px minmax(180px,4fr) 7fr;gap:10px 24px}
+.sincosas{padding:36px 0;max-width:56ch;font-size:18px}
+.sincosas button{display:inline-block;margin:16px 8px 0 0;min-height:48px;padding:0 20px;border-radius:11px;border:0;background:var(--luz);color:var(--tinta);font-weight:650;font-size:16px;cursor:pointer;transition:background-color .2s,scale .15s}
+
+/* Cines */
+.salas{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:4px 24px;list-style:none;padding:0;margin:0 -16px}
+.salas li{display:flex;justify-content:space-between;gap:8px;padding:14px 16px;border-radius:14px;position:relative;transition:background-color .25s}
+.salas a{text-decoration:none;flex:1}.salas a::after{content:"";position:absolute;inset:0;border-radius:14px}.salas b{display:block;font-size:18px;line-height:1.28;font-weight:650;transition:color .2s}
+.salas small{display:block;font-size:14.5px;line-height:1.42;color:var(--texto2);margin-top:3px}
+.salas .fija{position:relative;z-index:1;margin-top:-8px}
+
+/* Estrenos */
+.fecha{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 40px;padding-block:38px;border-top:1px solid var(--linea)}
+.fecha:first-child{border:0;padding-top:24px}
+.fecha h2{font-size:19px;line-height:1.2;align-self:start;position:sticky;top:28px}
+.dia-n{font-size:68px;line-height:.9;display:block;color:var(--luz);margin-bottom:8px}
+.fecha h2 span{font:500 15px/1.4 Onest,system-ui;display:block;margin-top:4px;color:var(--texto2)}
+.est{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:34px 38px}
+.est article{display:grid;grid-template-columns:140px minmax(0,1fr);gap:20px;align-items:start}
+.est h3{font-size:19px;line-height:1.22;font-weight:650}
+.est p{font-size:15px;line-height:1.45;margin-top:5px;color:var(--texto2)}
+.fila .viejo,.viejo{color:var(--ambar)}
+.est .av{font-weight:600;color:var(--ambar)}
+.est .sin{margin-top:0}.est .mas,.est .enl{font-size:15px;margin-right:18px}
+
+footer{background:#040f12;color:var(--texto2);padding:36px var(--lado) 48px;font-size:15px}
+footer p{max-width:76ch}footer p+p{margin-top:10px}footer a{color:var(--texto);text-underline-offset:3px;transition:color .2s}
+
+@media(hover:hover){
+ .nav a:not([aria-current]):hover{color:var(--texto);background:var(--butaca2)}.nav a:hover svg{translate:0 -2px}
+ .ciudad:hover{background-size:calc(100% - 1.05em) 3px}.ciudad:hover svg{translate:0 4px}
+ .dias button:enabled:not([aria-pressed=true]):hover,.dias .lug:hover{background:var(--butaca2);translate:0 -2px}
+ .zonas button:not([aria-pressed=true]):hover{background:var(--butaca2);border-color:var(--luz)}
+ .pared:has(a:hover) li:not(:hover){opacity:.42}
+ .pared a:hover .fig,.est article:hover .fig{translate:0 -6px;box-shadow:0 34px 50px -20px #000}
+ .pared a:hover .fig::after,.est article:hover .fig::after,.lado:hover .fig::after{opacity:1}
+ .pared a:hover .fig img,.est article:hover .fig img,.conafiche:hover .fig img{scale:1.05}
+ .pared a:hover .ir{opacity:1;translate:0}
+ .pared a:hover h2,.fila h3 a:hover,.salas li:hover b{color:var(--luz)}.fila h3 a:hover{text-decoration-color:currentColor}
+ .volver:hover{color:var(--luz)}.volver:hover svg{translate:-5px}
+ .mas:hover,.enl:hover,.quien .enl:hover,footer a:hover{color:var(--ambar);text-underline-offset:6px}
+ .filtros select:hover,.filtros input:hover{background-color:var(--butaca2);border-color:var(--luz)}
+ .fila:hover,.salas li:hover{background:#12303780}
+ .fija:hover{color:var(--ambar);background:var(--butaca2)}.fija:hover svg{scale:1.2}
+ .sincosas button:hover{background:#fff}
+}
+.pared a:focus-visible .ir{opacity:1;translate:0}
+button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{transition:scale .2s}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s}
+::view-transition-group(afiche){animation-duration:.5s;animation-timing-function:cubic-bezier(.16,1,.3,1);z-index:5}
+
+@media(max-width:820px){
+ body{padding-bottom:calc(66px + env(safe-area-inset-bottom));background:none}
+ .nav{position:fixed;z-index:9;inset:auto 0 0;gap:4px;border-radius:0;background:#040f12;box-shadow:0 -1px 0 var(--linea);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+ .nav a{flex:1;flex-direction:column;justify-content:center;gap:2px;height:54px;padding:0;font-size:13px}
+ .sup{padding-block:16px 0}.marca{max-width:none;font-size:15px}
+ #cuerpo{padding-block:20px 0}h1{font-size:30px}
+ .barra{margin-top:12px}
+ .dias{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado);scroll-padding-inline:var(--lado)}
+ body[data-v=peli] .barra{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}
+ main{padding-bottom:52px}
+ .pared{grid-template-columns:1fr 1fr;gap:28px 16px;margin-top:14px}
+ .pared h2{font-size:16px;margin-top:12px}.pared p{font-size:14px}
+ .pared .doble{grid-row:auto}.doble a{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;align-items:end}
+ .doble h2{font-size:clamp(17px,4.9vw,26px);margin-top:0}.doble .res{display:none!important}.doble p{font-size:15px}
+ .ficha{grid-template-columns:116px minmax(0,1fr);grid-template-rows:none;gap:0 18px}
+ .lado{grid-row:1;position:static;margin:4px 0 0}
+ .ficha h1{font-size:24px}.dat{font-size:15px;margin-top:9px}.sin{font-size:15px}
+ .ficha>.sin,.hor{grid-column:1/-1}
+ .filtros{display:grid;grid-template-columns:1fr 1fr}.filtros label{max-width:none}.filtros .busca{grid-column:1/-1;max-width:none}
+ .zonas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--lado)*-1);padding:4px var(--lado)}.zonas button{flex:none}
+ .plega summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:12px;padding:0 14px;border:1px solid var(--borde-c);border-radius:10px;background:var(--butaca);font-weight:550;cursor:pointer;list-style:none}.plega summary::-webkit-details-marker{display:none}.plega summary svg{transition:rotate .3s var(--sale)}.plega[open] summary svg{rotate:180deg}
+ .fila{grid-template-columns:1fr}
+ .fila.conafiche{grid-template-columns:76px minmax(0,1fr);gap:8px 16px}.conafiche>.hueco{grid-row:1/3}
+ .fecha{grid-template-columns:1fr;padding-block:28px}.fecha h2{position:static;display:flex;align-items:end;gap:12px}.dia-n{font-size:54px;margin:0}
+ .est{grid-template-columns:1fr}.est article{grid-template-columns:112px minmax(0,1fr);gap:16px}
+}
+@media(min-width:821px){.ficha>.sin{grid-column:2}.ficha{grid-template-rows:auto auto 1fr}.lado{grid-row:1/4}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style></head><body data-p="peliculas"><div class="luz" id="luz" aria-hidden="true"></div>
+<header class="cab" id="cab">
+<div class="sup"><a class="marca" href="#peliculas">Cartelera de cines del Perú</a>
+<nav class="nav" id="nav" aria-label="Secciones">
+<a href="#peliculas" data-n="peliculas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>Películas</a>
+<a href="#cines" data-n="cines"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.300"/></svg>Cines</a>
+<a href="#estrenos" data-n="estrenos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 2.800V7M16 2.800V7"/></svg>Estrenos</a></nav></div>
+<div id="cuerpo"></div></header>
+<main id="main"></main>
+<footer><p>Horarios publicados por las cadenas y leídos el {{CAP}}. Los cines pueden cambiarlos: confirma antes de salir. {{FALTA}}</p>
+<p>Las cadenas publican los días siguientes por partes, así que los más lejanos salen incompletos. Cinerama solo publica el día en curso. Cineplanet indica que su hora corresponde al inicio de la publicidad.</p>
+<p>Fuentes: <a href="https://www.cineplanet.com.pe/peliculas">Cineplanet</a>, <a href="https://www.cinemark-peru.com/">Cinemark</a>, <a href="https://cinepolis.com.pe/cartelera/lima-peru">Cinépolis</a>, <a href="https://www.cinestar.com.pe/peliculas">Cinestar</a>, <a href="https://www.movietime.com.pe/peliculas">Movie Time</a> y <a href="https://www.cinerama.com.pe/cartelera">Cinerama</a>.</p></footer>
 <script>{
 const D=/*DATA*/;
-const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
-const dt=s=>new Date(s+'T12:00'),fm=(s,o)=>dt(s).toLocaleDateString('es-PE',o);
-const p2=n=>String(n).padStart(2,'0'),now=new Date(),hoy=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate()),ya=p2(now.getHours())+':'+p2(now.getMinutes());
-const dias=[...new Set(D.rows.map(r=>r[1]))].sort();
-let dia=dias.find(d=>d>hoy||d===hoy&&ya<'22:00')||dias.at(-1);
-const uq=a=>[...new Set(a)],op=(id,all,a)=>$(id).innerHTML=`<option value="">${all}</option>`+a.map(x=>Array.isArray(x)?`<option value="${x[0]}">${h(x[1])}</option>`:`<option>${h(x)}</option>`).join('');
-const cads=uq(D.cines.map(c=>c[0])),dur=m=>m?(m>=60?Math.floor(m/60)+' h ':'')+(m%60?m%60+' min':''):'';
-const LIM='Lima y Callao',ciudades=uq(D.cines.map(c=>c[3])).sort((a,b)=>(b===LIM)-(a===LIM)||a.localeCompare(b,'es'));
-op('ciu','Todo el Perú',ciudades);let c0=LIM;try{c0=localStorage.getItem('ciudad')??LIM}catch{}$('ciu').value=c0===''||ciudades.includes(c0)?c0:ciudades[0];
-const enCiu=c=>!$('ciu').value||c[3]===$('ciu').value;
-op('peli','Todas',D.films.map((f,i)=>[i,f.t]));const cadC=()=>{const o=$('cad').value;op('cad','Todas',uq(D.cines.filter(enCiu).map(c=>c[0])));$('cad').value=o;if($('cad').selectedIndex<0)$('cad').value=''};cadC();op('idi','Todos',uq(D.rows.map(r=>r[3])).filter(Boolean));
-op('hora','Cualquier hora',['12:00','14:00','16:00','18:00','19:00','20:00','21:00','22:00']);
-const cin=()=>op('cine','Todos',D.cines.map((c,i)=>[i,c[0]+' '+c[1],c[0],c[3]]).filter(c=>enCiu(c)&&(!$('cad').value||c[2]===$('cad').value)));cin();
-op('ecad','Todas',uq(D.est.flatMap(e=>e.ch)));op('egen','Todos',uq(D.est.map(e=>e.g)).filter(Boolean).sort());
-const af=(x)=>`<span class="a">${x.i.length?`<img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(" "))}" alt="Afiche de ${h(x.t)}" loading="lazy" referrerpolicy="no-referrer">`:"Sin afiche"}</span>`;
-addEventListener("error",e=>{const g=e.target;if(g.tagName!=="IMG")return;const r=(g.dataset.r||"").split(" ").filter(Boolean);if(r.length){g.dataset.r=r.slice(1).join(" ");g.src=r[0]}else g.replaceWith("Sin afiche")},true);
-const vacio=()=>{const ds=uq(D.rows.filter(r=>enCiu(D.cines[r[2]])).map(r=>r[1])).sort();
- return ds.includes(dia)?'No hay funciones con estos filtros. Prueba otro día, otra hora u otra ciudad.':`No hay funciones publicadas en ${$('ciu').value} para este día. Sí hay datos para: ${ds.map(d=>fm(d,{weekday:'long',day:'numeric',month:'short'})).join('; ')}`};
-function draw(){
- $('dias').innerHTML=dias.map(d=>`<button data-d="${d}" aria-pressed="${d===dia}">${fm(d,{weekday:'short',day:'numeric',month:'short'})}</button>`).join('');
- const v=i=>$(i).value,t0=[v('hora'),dia===hoy?ya:''].sort().pop(),m=new Map();let n=0;const cs=new Set();
- for(const[f,d,c,i,x,t]of D.rows){if(d!==dia||!enCiu(D.cines[c])||v('peli')&&f!=v('peli')||v('cad')&&D.cines[c][0]!==v('cad')||v('cine')&&c!=v('cine')||v('idi')&&i!==v('idi'))continue;
-  const ts=t.split(' ').filter(z=>z>=t0);if(!ts.length)continue;n+=ts.length;cs.add(c);
-  if(!m.has(f))m.set(f,new Map());const g=m.get(f);if(!g.has(c))g.set(c,[]);g.get(c).push([i,x,ts])}
- $('n').textContent=n?`${n} funciones en ${cs.size} ${cs.size===1?'cine':'cines'}${dia===hoy?', desde ahora':''}`:vacio();
- const all=v('peli');$('todas').hidden=!all;const ord=[...m].sort((a,b)=>b[1].size-a[1].size);
- $('P').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<button data-f="${f}" aria-pressed="${v('peli')==f&&v('peli')!==''}">${af(F)}<b>${h(F.t)}</b><small>${[F.g,dur(F.m)].filter(Boolean).map(h).join(', ')}</small></button>`}).join('');
- $('L').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<details ${all?'open':''}><summary><h2>${h(F.t)}</h2><span>${[F.g,dur(F.m),F.c,g.size+(g.size===1?' cine':' cines')].filter(Boolean).map(h).join(', ')}</span></summary>${[...g].sort((a,b)=>a[0]-b[0]).map(([c,vs])=>`<div class="c"><div><b>${h(D.cines[c][0]+' '+D.cines[c][1])}</b><small>${h([D.cines[c][2],$('ciu').value?'':D.cines[c][3]].filter(Boolean).join(', '))}</small></div><div>${vs.map(([i,x,ts])=>`<div class="v"><i>${h([i,x].filter(Boolean).join(', '))}</i><div>${ts.map(z=>`<span>${z}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</details>`}).join('')}
-function est(){const a=$('ecad').value,g=$('egen').value,m=new Map();
- D.est.filter(e=>(!a||e.ch.includes(a))&&(!g||e.g===g)).forEach(e=>m.set(e.f,[...(m.get(e.f)||[]),e]));
- $('EL').innerHTML=[...m].map(([f,es])=>`<div class="e"><time datetime="${f}">${fm(f,{day:'numeric',month:'short'})}</time><div>${es.map(e=>`<article>${af(e)}<div><h3>${h(e.t)}</h3><small>${[e.g,dur(e.m),e.c].filter(Boolean).map(h).join(', ')}. ${h(e.ch.join(', '))}</small>${e.n?`<p><strong>${h(e.n)}</strong></p>`:''}${e.s?`<p>${h(e.s)}</p>`:''}</div></article>`).join('')}</div></div>`).join('')||'<p>No hay estrenos con estos filtros.</p>'}
-$('dias').onclick=e=>{const b=e.target.closest('button');if(b){dia=b.dataset.d;draw();document.querySelector(`[data-d="${dia}"]`).focus()}};
-$('P').onclick=e=>{const b=e.target.closest('button');if(b){$('peli').value=b.dataset.f;draw();$('n').scrollIntoView()}};$('todas').onclick=()=>{$('peli').value='';draw();$('n').scrollIntoView()};
-$('ciu').onchange=()=>{try{localStorage.setItem('ciudad',$('ciu').value)}catch{}cadC();cin();draw()};$('cad').onchange=()=>{cin();draw()};['peli','cine','idi','hora'].forEach(i=>$(i).onchange=draw);['ecad','egen'].forEach(i=>$(i).onchange=est);
-const tab=b=>{$('A').hidden=b;$('B').hidden=!b;$('ta').setAttribute('aria-pressed',!b);$('tb').setAttribute('aria-pressed',b)};
-const go=()=>tab(location.hash==='#estrenos');$('ta').onclick=()=>{location.hash='cartelera';tab(false)};$('tb').onclick=()=>{location.hash='estrenos';tab(true)};addEventListener('hashchange',go);
-draw();est();go();
+const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),uq=a=>[...new Set(a)];
+const plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),slug=s=>plano(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const leer=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},guardar=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+// La hora que manda es la del Perú, no la del aparato
+const reloj=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Lima',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts().map(x=>[x.type,x.value]));return[`${p.year}-${p.month}-${p.day}`,`${p.hour}:${p.minute}`]};
+let[hoy,ya]=reloj();
+const suma=(s,n)=>{const d=new Date(s+'T12:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const fm=(s,o)=>new Date(s+'T12:00Z').toLocaleDateString('es-PE',{timeZone:'UTC',...o});
+const nomDia=d=>d===hoy?'hoy':d===suma(hoy,1)?'mañana':'el '+fm(d,{weekday:'long',day:'numeric'});
+const May=s=>s[0].toUpperCase()+s.slice(1);
+const hora=t=>{const[a,b]=t.split(':');return`${a%12||12}:${b}\u00a0${a<12?'am':'pm'}`};
+const dur=m=>m?[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' '):'';
+const edad=c=>c.replace(/\bAPT\b/,'Apta para todos').replace('+14 DNI','+14 con DNI');
+const datos=f=>[f.g,dur(f.m),edad(f.c)].filter(Boolean).map(h).join(', ');
+// "3D IV Xtreme" e "IV 3D Xtreme" son lo mismo: se ordena y se escribe completo
+const formato=x=>{const v=/\bIV\b/.test(x),r=x.replace(/\bIV\b/,'').replace(/\b[23]D\b/,m=>'').trim().split(/\s+/).filter(Boolean).join(' '),d=(x.match(/\b[23]D\b/)||[''])[0];return[d,r,v?'Infinity Vision':''].filter(Boolean).join(' ')};
+// Distrito y zona de cada cine de Lima, leídos de su nombre y dirección
+const ZONAS={'Lima Centro':[['Breña','brena'],['Cercado de Lima','cercado|centro de lima|centro civico|jr de la union'],['La Victoria','la victoria'],['Rímac','rimac']],
+'Lima Moderna':[['Miraflores','miraflores(?! lima)'],['San Isidro','san isidro'],['Jesús María','jesus maria'],['Lince','lince'],['San Borja','san borja'],['San Miguel','san miguel'],['Surquillo','surquillo'],['Surco','surco']],
+'Lima Norte':[['Comas','comas'],['Independencia','independencia(?! 1632)'],['Los Olivos','los olivos'],['San Martín de Porres','san martin de porres']],
+'Lima Este':[['San Juan de Lurigancho','san juan de lurigancho'],['Lurigancho-Chosica','chosica'],['Santa Anita','santa anita'],['La Molina','la molina'],['Ate','ate ?vitarte|atelima|, ate']],
+'Lima Sur':[['San Juan de Miraflores','san juan de miraflores'],['Chorrillos','chorrillos'],['Villa El Salvador','villa el salvador'],['Villa María del Triunfo','villa maria'],['Lurín','lurin\\b']],
+'Callao':[['Bellavista','bellavista'],['Ventanilla','ventanilla'],['Callao','callao']]};
+const NZ=[...Object.keys(ZONAS),'Otras zonas'],PRIMERO=['Lima Sur','Lima Este','Callao','Lima Norte','Lima Centro','Lima Moderna'];
+const limpia=d=>d.replace(/\s+,/g,',').replace(/\s{2,}/g,' ').replace(/[\s\-,]+$/,'').replace(/^av\.? /i,'Av. ').replace(/[A-ZÁÉÍÓÚÑ]{4,}/g,w=>w[0]+w.slice(1).toLowerCase());
+const lugarDe=(nom,dir,ciu)=>{const d={dir:limpia(dir),dis:'',zona:''};if(ciu!=='Lima y Callao')return d;const t=plano(nom+' , '+dir);for(const z of PRIMERO)for(const[n,re]of ZONAS[z])if(new RegExp(re).test(t))return{...d,dis:n,zona:z};return{...d,zona:'Otras zonas'}};
+const WEB={Cineplanet:'https://www.cineplanet.com.pe/peliculas',Cinemark:'https://www.cinemark-peru.com/','Cinépolis':'https://cinepolis.com.pe/',Cinestar:'https://www.cinestar.com.pe/peliculas','Movie Time':'https://www.movietime.com.pe/peliculas',Cinerama:'https://www.cinerama.com.pe/cartelera'};
+D.films.forEach((f,i)=>{f.k=slug(f.t);f.n=i});D.cines=D.cines.map(([cad,nom,dir,ciu],n)=>({cad,nom,ciu,n,k:slug(cad+' '+nom),...lugarDe(nom,dir,ciu)})).map(c=>({...c,q:plano([c.cad,c.nom,c.dir,c.dis,c.zona,c.ciu].join(' '))}));
+D.rows=D.rows.map(([f,d,c,i,x,t])=>({f,d,c,i,x:formato(x),t:t.split(' ')}));
+const LIM='Lima y Callao',ciudades=uq(D.cines.map(c=>c.ciu)).sort((a,b)=>(b===LIM)-(a===LIM)||(a==='Otras ciudades')-(b==='Otras ciudades')||a.localeCompare(b,'es'));
+const ancha=matchMedia('(min-width:821px)');
+let ciudad=leer('ciudad',LIM);if(ciudad&&!ciudades.includes(ciudad))ciudad=ciudades[0];
+let fijos=new Set(leer('cines','').split(' ').filter(Boolean)),dia='',F,E,Q,auto=false;const vacios=()=>{F={hora:'',idi:'',form:'',cad:'',q:'',zona:''};E={cad:'',g:''};Q={cad:'',q:'',zona:''}};vacios();
+const enC=c=>!ciudad||c.ciu===ciudad,vivas=r=>r.d>hoy?r.t:r.d<hoy?[]:r.t.filter(t=>t>=ya);
+// Funciones que aún no empiezan, según lo que se pida
+const fun=o=>D.rows.flatMap(r=>{const c=D.cines[r.c];if(!enC(c)||o.d&&r.d!==o.d||o.f!=null&&r.f!==o.f||o.c!=null&&r.c!==o.c)return[];const t=vivas(r);return t.length?[{...r,t}]:[]});
+const dias=()=>uq(D.rows.map(r=>r.d)).filter(d=>d>=hoy).sort();
+const lugar=()=>ciudad||'todo el Perú',ncin=n=>n+(n===1?' cine':' cines');
+
+const afiche=(x,extra='')=>`<span class="hueco">${x.i.length?`<span class="fig" ${extra}><img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(' '))}" data-t="${h(x.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:vacia(x.t,extra)}</span>`;
+const vacia=(t,e='')=>`<span class="fig vacia" ${e} aria-hidden="true"><b>${h(t)}</b><span>Aún sin afiche</span></span>`;
+addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG'||g.closest('.luz'))return;const r=(g.dataset.r||'').split(' ').filter(Boolean);if(r.length){g.dataset.r=r.slice(1).join(' ');g.src=r[0]}else g.parentNode.outerHTML=vacia(g.dataset.t)},true);
+const flecha='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',atras='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+const selCiudad=()=>`<label class="ciudad"><span class="vh">Ciudad: </span>${h(May(lugar()))}${flecha}<select id="ciu" aria-label="Ciudad">${elige()}</select></label>`;
+const elige=()=>`<option value="">Todo el Perú</option>${ciudades.map(c=>`<option${c===ciudad?' selected':''}>${h(c)}</option>`).join('')}`;
+const tira=(con,lug)=>`<div class="barra"><div class="dias" role="group" aria-label="Ciudad y día">${lug?`<label class="lug">${h(May(lugar()))}<small>Cambiar ciudad</small>${flecha}<select id="ciu" aria-label="Ciudad">${elige()}</select></label>`:''}${dias().map(d=>`<button data-d="${d}" aria-pressed="${d===dia}"${con.has(d)?'':' disabled'}>${d===hoy?'Hoy':d===suma(hoy,1)?'Mañana':May(fm(d,{weekday:'long'}))}<small>${fm(d,{day:'numeric',month:'long'})}</small></button>`).join('')}</div></div>`;
+const ajusta=con=>{if(con.has(dia))return;const l=[...con].sort();auto=l[0]===hoy&&ya>='22:00'&&l.length>1;dia=(auto?l[1]:l[0])||dias()[0]||hoy};
+const parcial=()=>{if(auto&&dia!==hoy)return`<p class="nota">Hoy ya quedan pocas funciones, así que ves ${nomDia(dia)}. Puedes volver a hoy arriba.</p>`;if(dia===hoy)return'';const t=D.cines.filter(enC).length,n=new Set(D.rows.filter(r=>r.d===dia&&enC(D.cines[r.c])).map(r=>r.c)).size;return n&&n<t*.7?`<p class="nota">Para ${nomDia(dia)} solo ${n} de ${ncin(t)} ${n===1?'ha':'han'} publicado horarios. Puede haber más funciones.</p>`:''};
+const dire=c=>h([c.dir,c.dis&&!plano(c.dir+' '+c.nom).includes(plano(c.dis).split(' de ')[0])?c.dis:'',ciudad?'':c.ciu].filter(Boolean).join(', '));
+const web=c=>`<a class="enl" href="${WEB[c.cad]}" target="_blank" rel="noopener">Confirmar en ${h(c.cad)}</a>`;
+// Los cines que marcaste van primero; en Lima, el resto va por zona
+const zonas=(l,cl,pinta)=>{const g=new Map();[...l].sort((a,b)=>orden(cl(a),cl(b))).forEach(x=>{const c=cl(x),z=fijos.has(c.k)?'Tus cines':c.zona||'';g.set(z,[...(g.get(z)||[]),x])});const o=['Tus cines',...NZ,''];const k=[...g].sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]));return k.map(([z,xs])=>(z||k.length>1?`<h2 class="zona">${z||'Más cines'}</h2>`:'')+pinta(xs)).join('')};
+const botZ=(cs,o)=>{const z=NZ.filter(z=>cs.some(c=>c.zona===z));if(!z.includes(o.zona))o.zona='';return z.length>1?`<div class="zonas" role="group" aria-label="Zona">${['',...z].map(x=>`<button data-z="${x}" aria-pressed="${x===o.zona}">${x||'Todas las zonas'}</button>`).join('')}</div>`:''};
+const atr=D.atr||{},viejo=c=>atr[c.cad]?`<small class="viejo">Horarios leídos el ${h(atr[c.cad])}. Pueden haber cambiado.</small>`:'';
+const avisoAtr=()=>{const k=Object.keys(atr).filter(x=>D.cines.some(c=>c.cad===x&&enC(c)));return k.length?`<p class="nota">${k.map(x=>`${h(x)} no respondió en la última lectura: sus horarios son del ${h(atr[x])}`).join('. ')}. Pueden haber cambiado.</p>`:''};
+const estrella=c=>`<button class="fija" data-fija="${c.k}" aria-pressed="${fijos.has(c.k)}" aria-label="Poner ${h(c.cad+' '+c.nom)} primero en las listas" title="Poner primero en las listas"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900L3.500 9.700l5.900-.8z"/></svg></button>`;
+const orden=(a,b)=>fijos.has(b.k)-fijos.has(a.k)||a.nom.localeCompare(b.nom,'es')||a.cad.localeCompare(b.cad);
+const versiones=rs=>{const m=new Map(),pr=dia===hoy?rs.flatMap(r=>r.t).sort()[0]:'';rs.forEach(r=>{const k=[r.i,r.x].filter(Boolean).join(', ');m.set(k,[...(m.get(k)||[]),...r.t])});return`<div class="vers">${[...m].map(([k,t])=>`<div class="ver"><span>${h(k)}</span><ul>${uq(t).sort().map(z=>`<li${z===pr?' class="sig" title="Próxima función"':''}><time datetime="${z}">${hora(z)}</time></li>`).join('')}</ul></div>`).join('')}</div>`};
+const opc=(id,et,todo,vals,v)=>`<label>${et}<select data-f="${id}"><option value="">${todo}</option>${vals.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x];return`<option value="${h(a)}"${a===v?' selected':''}>${h(b)}</option>`}).join('')}</select></label>`;
+const nada=(txt,btn='')=>`<div class="sincosas"><p>${txt}</p>${btn}</div>`;
+
+const V={
+peliculas(){
+ const todo=fun({}),con=new Set(todo.map(r=>r.d));ajusta(con);
+ $('cuerpo').innerHTML=`<h1 tabindex="-1">En los cines de<br>${selCiudad()}</h1>`;
+ const m=new Map();todo.filter(r=>r.d===dia).forEach(r=>{const x=m.get(r.f)||{c:new Set,t:[]};x.c.add(r.c);x.t.push(...r.t);m.set(r.f,x)});
+ const l=[...m].sort((a,b)=>b[1].c.size-a[1].c.size||b[1].t.length-a[1].t.length);
+ luz(l.length?D.films[l[0][0]]:null);$('main').innerHTML=tira(con)+avisoAtr()+parcial()+(l.length?`<ul class="pared">${l.map(([f,x],n)=>{const p=D.films[f],t=x.t.sort()[0];return`<li style="--n:${Math.min(n,9)}"${n||l.length<5?'':' class="doble"'}><a href="#pelicula/${p.k}" data-luz="${f}">${afiche(p).replace(/<\/span>$/,'<span class="ir" aria-hidden="true">Ver horarios</span></span>')}<div><h2>${h(p.t)}</h2><p>${datos(p)}</p><p><strong>${ncin(x.c.size)}</strong>, ${dia===hoy?'próxima función':'desde las'} ${hora(t)}</p>${n||l.length<5||!p.s?'':`<p class="res">${h(p.s)}</p>`}</div></a></li>`}).join('')}</ul>`:(D.rows.some(r=>vivas(r).length)?nada(`No quedan funciones publicadas en ${h(lugar())}. Prueba con otra ciudad.`,'<button data-ciu="">Ver todo el Perú</button>'):nada('Todos los horarios guardados ya pasaron y aún no hay una lectura nueva. Consulta la web de tu cine.')));
+},
+pelicula(k){
+ const p=D.films.find(f=>f.k===k);if(!p)return V.nohay();
+ const todo=fun({f:p.n}),con=new Set(todo.map(r=>r.d));ajusta(con);
+ luz(p);
+ $('cuerpo').innerHTML=`<a class="volver" href="#peliculas">${atras}<span>Todas las películas</span></a>`;
+ const hs=todo.filter(r=>r.d===dia),ids=uq(hs.map(r=>r.i)).filter(Boolean),fs=uq(hs.map(r=>r.x)).filter(Boolean).sort(),cs=uq(hs.map(r=>D.cines[r.c].cad));
+ if(!ids.includes(F.idi))F.idi='';if(!fs.includes(F.form))F.form='';if(!cs.includes(F.cad))F.cad='';
+ $('main').innerHTML=`<div class="ficha"><div class="lado" data-incl>${afiche(p,'id="grande"')}</div><div class="cabt"><h1 tabindex="-1">${h(p.t)}</h1><p class="dat">${datos(p)}</p></div>${p.s?sin(p.s):''}<div class="hor">${tira(con,true)}${con.size?parcial()+botZ(uq(hs.map(r=>D.cines[r.c])),F)+`<details class="plega"${ancha.matches||F.hora||F.idi||F.form||F.cad||F.q?' open':''}><summary>Filtrar por hora, idioma o cine${flecha}</summary><div class="filtros">`+opc('hora','Desde las','Cualquier hora',['12:00','14:00','16:00','18:00','19:00','20:00','21:00','22:00'].map(t=>[t,hora(t)]),F.hora)+(ids.length>1?opc('idi','Idioma','Todos',ids,F.idi):'')+(fs.length>1?opc('form','Formato','Todos',fs,F.form):'')+(cs.length>1?opc('cad','Cadena','Todas',cs,F.cad):'')+`<label class="busca">Cine o distrito<input type="search" data-f="q" value="${h(F.q)}" placeholder="Por ejemplo, Miraflores" autocomplete="off"></label></div></details>`:''}<div id="res"></div></div></div>`;
+ V.res=()=>{const g=new Map();hs.forEach(r=>{const c=D.cines[r.c];if(F.idi&&r.i!==F.idi||F.form&&r.x!==F.form||F.cad&&c.cad!==F.cad||F.zona&&c.zona!==F.zona||F.q&&!plano(F.q).split(/\s+/).every(w=>c.q.includes(w)))return;const t=r.t.filter(z=>z>=F.hora);if(t.length)g.set(c,[...(g.get(c)||[]),{...r,t}])});
+  $('res').innerHTML=!con.size?nada(`${h(p.t)} no tiene funciones publicadas en ${h(lugar())}. ${ciudad?'Elige otra ciudad o mira todo el país.':''}`,ciudad?'<button data-ciu="">Ver en todo el Perú</button>':''):g.size?`<p class="cuenta" role="status">${ncin(g.size)} en ${h(lugar())}, ${nomDia(dia)}</p>${zonas([...g],x=>x[0],xs=>`<ul class="lista">${xs.map(([c,rs])=>`<li class="fila"><div class="quien"><div><h3><a href="#cine/${c.k}">${h(c.cad+' '+c.nom)}</a></h3><small>${dire(c)}</small>${viejo(c)}${web(c)}</div>${estrella(c)}</div>${versiones(rs)}</li>`).join('')}</ul>`)}`:nada('Ningún cine coincide con esos filtros.','<button data-limpia>Quitar filtros</button>')};
+ V.res();
+},
+cines(){
+ const todo=fun({}),con=new Set(todo.map(r=>r.d));ajusta(con);const cs=uq(D.cines.filter(enC).map(c=>c.cad));if(!cs.includes(Q.cad))Q.cad='';
+ $('cuerpo').innerHTML=`<h1 tabindex="-1">Elige tu cine en<br>${selCiudad()}</h1>`;luz();
+ $('main').innerHTML=`${botZ(D.cines.filter(enC),Q)}<div class="filtros"><label class="busca">Cine o distrito<input type="search" data-q="q" value="${h(Q.q)}" placeholder="Por ejemplo, Miraflores" autocomplete="off"></label>${cs.length>1?opc('cad','Cadena','Todas',cs,Q.cad).replace('data-f','data-q'):''}</div><div id="res"></div>`;
+ V.res=()=>{const l=D.cines.filter(c=>enC(c)&&(!Q.cad||c.cad===Q.cad)&&(!Q.zona||c.zona===Q.zona)&&(!Q.q||plano(Q.q).split(/\s+/).every(w=>c.q.includes(w)))).sort(orden);
+  $('res').innerHTML=l.length?`<p class="cuenta" role="status">${ncin(l.length)}. Marca la estrella y tu cine saldrá primero en todas las listas.</p>${zonas(l,c=>c,xs=>`<ul class="salas">${xs.map(c=>`<li><a href="#cine/${c.k}"><b>${h(c.cad+' '+c.nom)}</b><small>${dire(c)}</small></a>${estrella(c)}</li>`).join('')}</ul>`)}`:nada('Ningún cine coincide con tu búsqueda.','<button data-limpia>Quitar filtros</button>')};
+ V.res();
+},
+cine(k){
+ const c=D.cines.find(c=>c.k===k);if(!c)return V.nohay();
+ if(!enC(c)){ciudad=c.ciu;guardar('ciudad',ciudad)}
+ const todo=fun({c:c.n}),con=new Set(todo.map(r=>r.d));ajusta(con);
+ $('cuerpo').innerHTML=`<a class="volver" href="#cines">${atras}<span>Todos los cines</span></a><h1 tabindex="-1">${h(c.cad+' '+c.nom)}</h1><p class="dat">${h(uq([c.dir,c.ciu]).filter(Boolean).join(', '))}</p>${viejo(c)}${web(c)}`;
+ const g=new Map();todo.filter(r=>r.d===dia).forEach(r=>g.set(r.f,[...(g.get(r.f)||[]),r]));
+ luz(g.size?D.films[[...g.keys()][0]]:null);$('main').innerHTML=(con.size?tira(con):'')+(g.size?`<p class="cuenta">${g.size} ${g.size===1?'película':'películas'} ${nomDia(dia)}</p><ul class="lista">${[...g].sort((a,b)=>D.films[a[0]].t.localeCompare(D.films[b[0]].t,'es')).map(([f,rs],n)=>{const p=D.films[f];return`<li class="fila conafiche" data-luz="${f}">${afiche(p)}<div><h3><a href="#pelicula/${p.k}">${h(p.t)}</a></h3><small>${datos(p)}</small></div>${versiones(rs)}</li>`}).join('')}</ul>`:nada('Este cine no tiene más funciones publicadas por ahora.'));
+},
+estrenos(){
+ const l=D.est.filter(e=>e.f>=hoy);luz(l[0]);
+ $('cuerpo').innerHTML=`<h1 tabindex="-1">Lo que se viene<br>al cine</h1><p class="nota">Fechas anunciadas por las cadenas. Pueden cambiar.</p>`;
+ $('main').innerHTML=`<div class="filtros">${opc('g','Género','Todos',uq(l.map(e=>e.g)).filter(Boolean).sort(),E.g)}${opc('cad','Cadena','Todas',uq(l.flatMap(e=>e.ch)),E.cad)}</div><div id="res"></div>`;$('main').querySelectorAll('[data-f]').forEach(s=>{s.dataset.e=s.dataset.f;delete s.dataset.f});
+ V.res=()=>{const m=new Map();l.filter(e=>(!E.cad||e.ch.includes(E.cad))&&(!E.g||e.g===E.g)).forEach(e=>m.set(e.f,[...(m.get(e.f)||[]),e]));
+  $('res').innerHTML=[...m].map(([f,es])=>`<section class="fecha"><h2><b class="dia-n">${+f.slice(8)}</b> <div>${fm(f,{month:'long'})}<span>${f===hoy?'Hoy':f===suma(hoy,1)?'Mañana':May(fm(f,{weekday:'long'}))}${f.slice(0,4)!==hoy.slice(0,4)?' de '+f.slice(0,4):''}</span></div></h2><div class="est">${es.map(e=>{const p=D.films.find(x=>x.t===e.t),hay=p&&D.rows.some(r=>r.f===p.n&&vivas(r).length);return`<article data-est="${D.est.indexOf(e)}">${afiche(e)}<div><h3>${h(e.t)}</h3><p>${datos(e)}</p><p>En ${h(new Intl.ListFormat('es').format(e.ch))}</p>${e.n?`<p class="av">${h(e.n)}</p>`:''}${e.s?sin(e.s):''}${hay?`<a class="enl" href="#pelicula/${p.k}">Ver horarios</a>`:''}</div></article>`}).join('')}</div></section>`).join('')||nada('No hay estrenos con esos filtros.','<button data-limpia>Quitar filtros</button>');recorta()};
+ V.res();
+},
+nohay(){luz();$('cuerpo').innerHTML='<h1 tabindex="-1">Ya no está en cartelera</h1>';$('main').innerHTML=nada('Los cines ya no publican horarios para lo que buscas.','<button data-ir="#peliculas">Ver películas en cartelera</button>')}
+};
+// La luz de la sala sigue al afiche
+let luzU='';
+const luz=x=>{const u=x?.i?.[0]||'',c=$('luz');if(u===luzU)return;luzU=u;c.querySelectorAll('img').forEach(i=>{i.className='';setTimeout(()=>i.remove(),950)});if(!u)return;
+ const g=new Image,o=x.i.slice(1);g.alt='';g.referrerPolicy='no-referrer';g.onload=()=>{if(luzU===u)requestAnimationFrame(()=>requestAnimationFrame(()=>g.className='on'))};g.onerror=e=>{e.stopPropagation?.();o.length?g.src=o.shift():g.remove()};c.append(g);g.src=u};
+const sin=s=>`<div class="sin"><p>${h(s)}</p><button class="mas" aria-expanded="false">Leer más</button></div>`;
+const recorta=()=>document.querySelectorAll('.sin:not(.todo)').forEach(s=>{const p=s.firstChild;s.lastChild.hidden=p.scrollHeight<=p.clientHeight+2});
+
+const ruta=()=>{const[v,k,d,c]=decodeURIComponent(location.hash.slice(1)).split('/');return['pelicula','cine','cines','estrenos'].includes(v)?[v,k,d,c]:['peliculas']};
+const alto={},clave=()=>location.hash||'#peliculas';let antes='',boton=false,moviendo=false;
+const vigila=()=>{const b=document.querySelector('.barra');if(b)b.classList.toggle('fija-arriba',scrollY>10&&b.getBoundingClientRect().top<=0)};
+function pinta(lee){
+ [hoy,ya]=reloj();const[v,k,d0,c0]=ruta();if(lee&&d0){dia=d0;auto=false}if(lee&&c0){const c=c0==='peru'?'':ciudades.find(c=>slug(c)===c0);if(c!=null)ciudad=c}
+ const b=document.body,s=v[0]==='p'?'peliculas':v==='estrenos'?v:'cines';
+ b.dataset.p=s;b.dataset.v=v==='pelicula'?'peli':v;
+ V[v](k);if(v==='pelicula'||v==='cine'){history.replaceState({},'',`#${v}/${k}/${dia}`+(v==='pelicula'?'/'+(ciudad?slug(ciudad):'peru'):''))}else history.replaceState({},'');antes=clave();
+ document.querySelectorAll('.nav a').forEach(a=>a.dataset.n===s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const t=document.querySelector('h1');document.title=(v==='pelicula'||v==='cine'?t.textContent+' | ':v==='estrenos'?'Próximos estrenos | ':'')+'Cartelera de cines del Perú';
+ recorta();const d=document.querySelector('.dias [aria-pressed=true]');if(d&&d.offsetLeft+d.offsetWidth>d.parentNode.clientWidth)d.parentNode.scrollLeft=d.offsetLeft+d.offsetWidth-d.parentNode.clientWidth+18;vigila()
+}
+// El afiche viaja de la lista a su página y de vuelta
+const marca=k=>{const a=k&&document.querySelector(`.pared a[href="#pelicula/${k}"] .fig, .conafiche:has(a[href="#pelicula/${k}"]) .fig, article:has(a[href="#pelicula/${k}"]) .fig`)||$('grande')||null;if(a)a.style.viewTransitionName='afiche';return a};
+const kp=x=>x.startsWith('#pelicula/')?x.split('/')[1]:'';
+function navega(){
+ const de=antes,a=clave(),vuelve=history.state!==null||boton;boton=false;moviendo=true;const k=kp(a)||kp(de);
+ const cambia=()=>{pinta(true);scrollTo(0,vuelve&&alto[a]||0);moviendo=false;document.querySelector('h1')?.focus({preventScroll:true})};
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!k)return cambia();
+ if(kp(a))marca(kp(a));else marca('');
+ const t=document.startViewTransition(()=>{cambia();if(kp(a)){const g=$('grande');if(g)g.style.viewTransitionName='afiche'}else marca(k)});
+ t.finished.finally(()=>document.querySelectorAll('.fig').forEach(f=>f.style.viewTransitionName=''));
+}
+history.scrollRestoration='manual';
+addEventListener('scroll',()=>{vigila();if(!moviendo)alto[antes]=scrollY},{passive:true});addEventListener('hashchange',navega);
+const repinta=sel=>{const y=scrollY;pinta();scrollTo(0,y);document.querySelector(sel)?.focus({preventScroll:true})};
+document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(b.tagName==='A'){boton=b.classList.contains('volver');return}
+ if(d.d){dia=d.d;auto=false;repinta(`[data-d="${dia}"]`)}
+ else if('z'in d){(b.closest('.ficha')?F:Q).zona=d.z;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
+ else if(d.fija){fijos.has(d.fija)?fijos.delete(d.fija):fijos.add(d.fija);guardar('cines',[...fijos].join(' '));V.res?.();document.querySelector(`[data-fija="${d.fija}"]`)?.focus({preventScroll:true})}
+ else if('limpia'in d){vacios();repinta('.filtros select,.filtros input')}
+ else if('ciu'in d){ciudad=d.ciu;guardar('ciudad',ciudad);repinta('#ciu')}
+ else if(d.ir)location.hash=d.ir;
+ else if(b.classList.contains('mas')){const s=b.parentNode,a=s.classList.toggle('todo');b.textContent=a?'Leer menos':'Leer más';b.setAttribute('aria-expanded',a)}});
+const filtra=e=>{const t=e.target,d=t.dataset;if(t.id==='ciu'){ciudad=t.value;guardar('ciudad',ciudad);return repinta('#ciu')}const o=d.f?F:d.q?Q:d.e?E:null;if(o){o[d.f||d.q||d.e]=t.value.trim();V.res()}};
+document.addEventListener('input',e=>{if(e.target.type==='search')filtra(e)});document.addEventListener('change',e=>{if(e.target.type!=='search')filtra(e)});
+addEventListener('resize',recorta);ancha.addEventListener('change',()=>{const d=document.querySelector('.plega');if(d)d.open=ancha.matches});
+// Con cursor: el afiche se inclina hacia él y su color ilumina la sala
+if(matchMedia('(hover:hover)').matches){let t;
+ const mira=e=>{const x=e.target.closest?.('[data-luz],[data-est]');if(!x)return;clearTimeout(t);t=setTimeout(()=>x.isConnected&&luz(x.dataset.luz?D.films[x.dataset.luz]:D.est[x.dataset.est]),140)};
+ document.addEventListener('pointerover',mira);document.addEventListener('focusin',mira);
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let u;
+ document.addEventListener('pointermove',e=>{const f=e.target.closest?.('.pared a,.lado,.est article')?.querySelector('.fig');if(u&&u!==f)['--rx','--ry','--mx','--my'].forEach(p=>u.style.removeProperty(p));u=f;if(!f)return;const r=f.parentNode.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));f.style.setProperty('--ry',(x-.5)*13+'deg');f.style.setProperty('--rx',(.5-y)*10+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')},{passive:true})}}
+// Si la pestaña queda abierta, al volver se quitan las funciones que ya empezaron
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reloj()[1]!==ya&&!document.activeElement?.matches('input'))repinta('#x')});
+pinta(true);
 }</script></body></html>
