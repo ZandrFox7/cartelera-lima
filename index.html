@@ -81,9 +81,11 @@ a:has(>.hueco){text-decoration:none}
 .pared a{display:flex;flex-direction:column;height:100%;border-radius:16px;overflow:hidden;text-decoration:none;transition:translate .35s var(--sale),box-shadow .35s}
 .pared .hueco{perspective:none}.pared .fig{border-radius:0;box-shadow:none;transform:none}.pared .fig:not(.vacia){background:none}
 .pared .fig::before{content:"";position:absolute;z-index:1;inset:62% 0 -1px;background:linear-gradient(transparent,var(--negro))}
-.pared .txt{position:relative;flex:1;padding:2px 16px 66px}.pared .fl{position:absolute;left:16px;bottom:16px}
+.pared .txt{position:relative;z-index:1;flex:1;margin-top:-3px;padding:5px 16px 66px;background:var(--negro)}.pared .fl{position:absolute;left:16px;bottom:16px}
 .pared h2{font:650 19px/1.22 Onest,system-ui;text-transform:none}
 .pared p{font-size:15px;line-height:1.42;color:var(--texto2);margin-top:5px}
+.pared .sigue{display:flex;flex-direction:column;justify-content:flex-end;gap:10px;width:100%;height:100%;min-height:300px;padding:20px 18px 70px;position:relative;border:0;border-radius:16px;background:var(--fuego);color:#fff;text-align:left;font-size:16px;line-height:1.35;cursor:pointer;transition:background-color .2s}
+.sigue b{font:800 clamp(15px,4.6vw,26px)/1.04 Archivo,system-ui;letter-spacing:-.03em;text-transform:uppercase}.sigue b em{display:block}.sigue .fl{background:#fff;color:var(--fuego)}
 .pared strong{color:var(--luz);font-weight:650}
 /* Portada: el afiche de la película principal, delante del disco naranja */
 .hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:center;min-height:540px}
@@ -262,7 +264,7 @@ footer{position:relative;isolation:isolate;overflow:clip;color:var(--texto2);pad
 footer p{max-width:68ch}footer p+p{margin-top:10px}footer a{color:var(--texto);text-underline-offset:3px;transition:color .2s}
 
 @media(hover:hover){
- .marca:hover::before{scale:1.12}.nav a:not([aria-current]):hover{color:var(--texto);box-shadow:inset 0 -3px var(--linea)}.nav a:hover svg{translate:0 -2px}
+ .sigue:hover{background:#b93100}.marca:hover::before{scale:1.12}.nav a:not([aria-current]):hover{color:var(--texto);box-shadow:inset 0 -3px var(--linea)}.nav a:hover svg{translate:0 -2px}
  .ciudad:hover{color:var(--fuego)}.ciudad:hover svg{translate:0 .08em}
  .dias button:enabled:not([aria-pressed=true]):hover,.lug:hover,.elige button:hover{background:var(--butaca2);translate:0 -2px}
  .zonas button:not([aria-pressed=true]):hover{background:var(--butaca2);border-color:var(--luz)}
@@ -486,7 +488,9 @@ peliculas(){
  // Atajos a un cine: por zona en Lima, por ciudad en todo el país; en una ciudad sola, sus cines
  const zs=NZ.filter(z=>cs.some(c=>c.zona===z)),ataj=ciudad===LIM?zs.map(z=>bot(`data-irz="${z}"`,z,cuenta('zona',z))):ciudad?[...cs].sort(orden).slice(0,6).map(c=>bot(`data-ir="#cine/${c.k}"`,c.cad+' '+c.nom,dire(c))):ciudades.map(c=>[c,D.cines.filter(x=>x.ciu===c).length]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([c])=>bot(`data-ciu="${h(c)}" data-ir="#cines"`,c,cuenta('ciu',c)));
  const pr=D.est.filter(e=>e.f>hoy).slice(0,10);
- $('main').innerHTML=(l.length?`<section id="hoy"><h2 class="t" tabindex="-1">Qué ver <em>${nomDia(dia)}</em></h2>`:'<section>')+tira(con)+avisoAtr()+parcial()+(l.length?`<ul class="pared">${l.map(([f,x],n)=>{const p=D.films[f],t=x.t.sort()[0];return`<li style="--n:${Math.min(n,9)}"><a href="#pelicula/${p.k}">${afiche(p)}<div class="txt"><h2>${h(p.t)}</h2><p>${datos(p)}</p><p><strong>${ncin(x.c.size)}</strong>, ${cuando(t,x.t.at(-1))}</p>${dere}</div></a></li>`}).join('')}</ul>`:(D.rows.some(r=>vivas(r).length)?nada(`No quedan funciones publicadas en ${h(lugar())}. Prueba con otra ciudad.`,'<button data-ciu="">Ver todo el Perú</button>'):nada('Todos los horarios guardados ya pasaron y aún no hay una lectura nueva. Consulta la web de tu cine.')))+'</section>'
+ // De noche quedan pocas: se dice por qué y se ofrece el día siguiente
+ const man=suma(hoy,1),nm=dia===hoy?new Set(todo.filter(r=>r.d===man).map(r=>r.f)).size:0,sigue=nm>l.length;
+ $('main').innerHTML=(l.length?`<section id="hoy"><h2 class="t" tabindex="-1">Qué ver <em>${nomDia(dia)}</em></h2>`:'<section>')+tira(con)+(sigue&&l.length?`<p class="nota">Aquí salen solo las películas que aún tienen funciones hoy. Mañana hay ${nm}.</p>`:'')+avisoAtr()+parcial()+(l.length?`<ul class="pared">${l.map(([f,x],n)=>{const p=D.films[f],t=x.t.sort()[0];return`<li style="--n:${Math.min(n,9)}"><a href="#pelicula/${p.k}">${afiche(p)}<div class="txt"><h2>${h(p.t)}</h2><p>${datos(p)}</p><p><strong>${ncin(x.c.size)}</strong>, ${cuando(t,x.t.at(-1))}</p>${dere}</div></a></li>`}).join('')}${sigue?`<li style="--n:9"><button class="sigue" data-d="${man}"><b>Mañana <em>hay ${nm} películas</em></b><span>Ver la cartelera del ${fm(man,{weekday:'long',day:'numeric'})}</span>${dere}</button></li>`:''}</ul>`:(D.rows.some(r=>vivas(r).length)?nada(`No quedan funciones publicadas en ${h(lugar())}. Prueba con otra ciudad.`,'<button data-ciu="">Ver todo el Perú</button>'):nada('Todos los horarios guardados ya pasaron y aún no hay una lectura nueva. Consulta la web de tu cine.')))+'</section>'
  +(l.length>2?`<div class="cinta" aria-hidden="true"><div><p>${[...l,...l,...l].slice(0,Math.max(8,l.length)).map(([f],n)=>n%2?`<em>${h(D.films[f].t)}</em>`:`<span>${h(D.films[f].t)}</span>`).join('')}</p></div></div>`:'')
  +(l.length?`<section class="sec cifras"><div class="marco"><div>${foto('interior')}</div></div><div><h2 class="t">${May(nomDia(dia))} en <em>${h(lugar())}</em></h2><dl>${[['película','películas',l.length],['función','funciones',nf],['cadena','cadenas',uq(todo.filter(r=>r.d===dia).map(r=>D.cines[r.c].cad)).length]].map(([a,b,n])=>`<div><dt>${n===1?a:b}</dt><dd>${mil(n)}</dd></div>`).join('')}</dl></div></section>`:'')
  +`<section class="sec negro plena${cf('sala')}">${foto('sala')}<div><h2 class="t">Un cine <em>cerca de ti</em></h2><p>${ciudad===LIM?'Elige tu zona y mira qué dan en cada sala.':ciudad?'Mira todo lo que da cada sala.':'Elige tu ciudad y mira qué dan en cada sala.'}</p></div><div><ul class="elige">${ataj.join('')}</ul><a class="enl" href="#cines">Ver ${cs.length===1?'el cine':`los ${ncin(cs.length)}`}</a></div></section>`
@@ -624,7 +628,7 @@ const repinta=sel=>{const y=scrollY;pinta();scrollTo(0,y);document.querySelector
 document.addEventListener('click',e=>{const z=e.target.closest('.gz>summary');if(z){const t=z.parentNode.dataset.gz,ab=!z.parentNode.open;abiertas[ab?'add':'delete'](t);requestAnimationFrame(vigila);return}
  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){boton=b.classList.contains('volver');return}
- if(d.d){dia=d.d;auto=false;sel='';repinta(`[data-d="${dia}"]`)}
+ if(d.d){dia=d.d;auto=false;sel='';const s=b.classList.contains('sigue');repinta(`[data-d="${dia}"]`);if(s)$('hoy').scrollIntoView({behavior:suave()})}
  else if('hoy'in d){const x=$('hoy');x.scrollIntoView({behavior:suave()});x.firstChild.focus({preventScroll:true})}
  else if(d.irz){Q.zona=d.irz;location.hash='#cines'}
  else if('z'in d){Q.zona=d.z;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
