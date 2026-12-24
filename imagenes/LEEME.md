@@ -1,0 +1,14 @@
+# Tus imágenes
+
+Sube aquí tus fotos con uno de estos nombres. La página las coloca sola unos minutos después. Si una no está, ese espacio no aparece.
+
+| Archivo | Dónde sale | Tamaño recomendado |
+|---|---|---|
+| `sala.jpg` | Portada, fondo de "Un cine cerca de ti" | 1920 x 1080, horizontal |
+| `cines.jpg` | Sección Cines, círculo detrás del letrero (solo en computadora) | 1000 x 1000, cuadrada |
+| `pie.jpg` | Pie de todas las páginas, detrás de "Cines del Perú" | 1920 x 1080, horizontal |
+| `cineplanet.jpg`, `cinemark.jpg`, `cinepolis.jpg`, `cinestar.jpg`, `movie-time.jpg`, `cinerama.jpg` | Página de cada cine de esa cadena | 1600 x 700, horizontal |
+
+- También valen `.png` y `.webp`. Mejor si cada una pesa menos de 500 KB.
+- `sala` y `pie` se oscurecen para que el texto se lea, así que lo importante puede ir en cualquier parte.
+- Con el movimiento al bajar se recorta un poco arriba y abajo: deja aire en esos bordes.

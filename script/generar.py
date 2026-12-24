@@ -1,5 +1,6 @@
 """Une los datos de extraer.py y genera index.html y cartelera-peru.xlsx."""
 import base64,datetime as D,json,pathlib,re,unicodedata
+from urllib.parse import quote
 from collections import Counter,defaultdict
 AQUI=pathlib.Path(__file__).parent
 LIMA=D.timezone(D.timedelta(hours=-5))
@@ -201,6 +202,8 @@ def main():
       FALTA='Sin datos: '+', '.join(falta)+'.')
     # cadenas con una lectura anterior a la más reciente; la página lo avisa arriba y en cada cine
     data['atr']={NOMBRES[n]:f"{_D[c.weekday()]} {c.day} de {_M[c.month-1]} a las {c:%H:%M}" for n,c in capt.items() if AHORA-c>D.timedelta(hours=3)}
+    # fotos que puso el dueño en imagenes/ (ver su LEEME.md); la página solo abre espacio para las que existen
+    data['img']={p.stem.lower():f'imagenes/{quote(p.name)}' for p in sorted((AQUI.parent/'imagenes').glob('*')) if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')}
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
     for f in ('archivo','archivo-cursiva','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)

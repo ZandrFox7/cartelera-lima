@@ -20,6 +20,10 @@ python script/generar.py
 
 Los afiches se cargan desde las webs de los cines; no se guardan copias aquí. Si una cadena los retira o bloquea, se prueba con otra y, si no hay, sale "Sin afiche".
 
+## Imágenes propias
+
+Las fotos de la página van en `imagenes/`; su `LEEME.md` dice qué nombre y tamaño usa cada espacio.
+
 ## Actualización automática
 
 `.github/workflows/actualizar.yml` lee los cines cada día hacia las 7:17 y las 13:17 (hora de Lima) y publica el resultado. También se puede lanzar a mano en la pestaña Actions, con "Run workflow".

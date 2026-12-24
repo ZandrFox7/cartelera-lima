@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/actualizar.yml", "script/*.py", "script/plantilla.html"]
+    paths: [".github/workflows/actualizar.yml", "script/*.py", "script/plantilla.html", "imagenes/**"]
 
 permissions:
   contents: write
