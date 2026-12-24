@@ -213,8 +213,8 @@ body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea)}
 /* Fotos opcionales de la carpeta imagenes/: si falta una, su espacio no existe */
 .foto{position:absolute;z-index:-3;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
 .falta{background:repeating-linear-gradient(135deg,#e6d8cd 0 22px,#efe4db 22px 44px)}:is(.negro,footer)>.falta{background:repeating-linear-gradient(135deg,#1b1411 0 22px,#261c17 22px 44px)}
-.pon{position:absolute;z-index:2;right:22px;top:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 13px;border:2px dashed var(--vivo);border-radius:12px;background:#fff;color:#14100e;font-size:14px;line-height:1.3;text-align:left}.pon b{display:block;font-size:16px;font-weight:650}.pon svg{color:var(--luz)}:is(.negro,footer) .pon svg{color:#c03600}footer .pon{top:auto;bottom:40px}
-.con-foto::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#120e0ceb 25%,#120e0c9e)}footer.con-foto::after{background:linear-gradient(90deg,#120e0ceb 40%,#120e0cad)}.con-foto .enl{color:#fff}
+.pon{position:absolute;z-index:2;right:22px;top:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 13px;border:2px dashed var(--vivo);border-radius:12px;background:#fff;color:#14100e;font-size:14px;line-height:1.3;text-align:left}.pon b{display:block;font-size:16px;font-weight:650}.pon svg{color:var(--luz)}:is(.negro,footer) .pon svg{color:#c03600}footer:has(.falta){padding-top:112px}
+.con-foto::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#120e0ceb 25%,#120e0c9e)}footer.con-foto::after{background:linear-gradient(#120e0ce6 45%,#120e0cb8)}.con-foto .enl{color:#fff}
 .foto-r{position:relative;isolation:isolate;overflow:clip;border-radius:50%;width:min(380px,96%);aspect-ratio:1;z-index:0}.foto-r .foto,.foto-c .foto{z-index:0}.hc .escena .marq{z-index:1}
 .foto-r .pon{inset:14px auto auto 50%;translate:-50% 0;padding:7px 12px}
 .foto-c{position:relative;isolation:isolate;overflow:clip;height:clamp(180px,26vw,340px);margin-top:26px;border-radius:20px}
@@ -259,9 +259,15 @@ body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea)}
 .est .cta{min-height:46px;margin-top:10px;padding:0 5px 0 16px;gap:12px;font-size:15px;border-radius:12px}.est .cta .fl{width:36px;height:36px}
 @keyframes senala{0%,60%{box-shadow:0 0 0 4px var(--vivo)}to{box-shadow:0 0 0 4px transparent}}.est .aqui .fig{animation:senala 2.4s}
 
-footer{position:relative;isolation:isolate;overflow:clip;color:var(--texto2);padding:36px var(--lado) 48px;font-size:15px}
-.gran{font-size:min(9.2vw,134px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;color:var(--texto);margin-bottom:34px!important;max-width:none!important}
-footer p{max-width:68ch}footer p+p{margin-top:10px}footer a{color:var(--texto);text-underline-offset:3px;transition:color .2s}
+footer{position:relative;isolation:isolate;overflow:clip;color:var(--texto2);padding:72px var(--lado) 0;font-size:15px}
+.gran{font-size:min(9.2vw,134px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;color:var(--texto);margin:44px 0 -.13em!important}
+.f-cols{display:grid;grid-template-columns:1.5fr .7fr 1.15fr 1.4fr;gap:40px 48px}
+.f-marca .marca{color:var(--texto);width:max-content}.f-marca>p{margin-top:20px;max-width:32ch;line-height:1.5}.f-act b{display:block;color:var(--texto);font-weight:600}
+footer h2{font:600 16px/1.3 Onest,system-ui;text-transform:none;color:var(--texto);margin-bottom:12px}
+footer ul{list-style:none;margin:0;padding:0}footer .dos{columns:2;column-gap:20px}footer li a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;transition:color .2s}footer a:hover{text-decoration:underline 1.5px;text-underline-offset:4px}
+.f-nota p{max-width:44ch}.f-nota summary{display:inline-flex;align-items:center;min-height:44px;color:var(--texto);font-weight:600;cursor:pointer;text-decoration:underline 1.5px;text-underline-offset:4px}
+.f-fin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--linea)}
+.f-fin button{display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0;border:0;background:none;color:var(--texto);font-weight:600;cursor:pointer}
 
 @media(hover:hover){
  .sigue:hover{background:#b93100}.marca:hover::before{scale:1.12}.nav a:not([aria-current]):hover{color:var(--texto);box-shadow:inset 0 -3px var(--linea)}.nav a:hover svg{translate:0 -2px}
@@ -307,7 +313,7 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .zc{margin:34px 0 14px;justify-content:space-between}.zc h2{font-size:23px}.salas{gap:10px}.salas li{padding:16px 14px 14px 16px}.salas h3{font-size:19px}.dan{margin-top:12px;padding-top:12px}
  .cinta{margin-top:48px}.con-foto::after,footer.con-foto::after{background:#120e0cc7}.hc .foto-r{display:none}
  .sec{margin-top:56px}#hoy{margin-top:22px}.cifras{grid-template-columns:1fr;gap:52px}.cifras dl{margin-top:20px}.cifras dl div{padding:10px 0}
- .marco>div{height:88vw}.cifras .t{font-size:clamp(26px,8.3vw,40px)}.plena{min-height:0;padding-block:96px 44px!important}.plena.pausa{min-height:62vh;margin-top:44px}.pon{right:14px;top:14px;padding:7px 12px 7px 10px;font-size:12.5px}.pon b{font-size:14px}footer .pon{bottom:16px}footer:has(.falta){padding-bottom:92px}.prox li:nth-child(n+6){display:block}
+ .marco>div{height:88vw}.cifras .t{font-size:clamp(26px,8.3vw,40px)}.plena{min-height:0;padding-block:96px 44px!important}.plena.pausa{min-height:62vh;margin-top:44px}.pon{right:14px;top:14px;padding:7px 12px 7px 10px;font-size:12.5px}.pon b{font-size:14px}footer{padding-top:48px}footer:has(.falta){padding-top:92px}.f-cols{grid-template-columns:1fr 1.5fr;gap:34px 24px}.f-marca,.f-nota{grid-column:1/-1}.f-marca>p{max-width:none}footer li a{min-height:44px}.f-fin{margin-top:28px}.gran{margin-top:30px!important}.prox li:nth-child(n+6){display:block}
  .negro{grid-template-columns:1fr;gap:22px;margin-inline:calc(var(--lado)*-1);border-radius:0;padding:40px var(--lado)}.he{padding-top:0}.he .escena{height:auto;align-self:start}.he .escena::before{width:142%}.he .escena .hueco{width:92%}.he .escena .atras{display:none}.he h1{font-size:clamp(26px,9.2vw,46px)}.he .sin,.he .h-acc .enl{display:none}
  .hoja{width:70px;margin:0 0 8px -14px;border-radius:11px}.hoja span{font-size:12px;padding:5px 3px}.hoja b{font-size:36px;padding-top:7px}.hoja small{font-size:11px;padding:2px 2px 7px}
  .negro::before{width:200px;left:auto;right:-84px;top:-112px;bottom:auto}.negro p{max-width:30ch}
@@ -342,6 +348,7 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .fila.conafiche{grid-template-columns:76px minmax(0,1fr);gap:8px 16px}.conafiche>.enafi{grid-row:1/3}
  .mes{padding-top:30px}.est{grid-template-columns:1fr;gap:24px;margin-top:16px}.est article{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:start}.est .af{margin:0}.est .cuando{left:7px;top:7px;padding:6px 8px 5px}.est .cuando b{font-size:22px}
 }
+@media(min-width:821px) and (max-width:1080px){.f-cols{grid-template-columns:1.4fr 1fr 1.4fr}.f-nota{grid-column:1/-1}}
 @media(min-width:821px){body[data-v=peli] .dias{gap:6px}body[data-v=peli] .dias button{padding-inline:11px}.ficha>.sin,.hor{grid-column:2}.ficha{grid-template-rows:auto auto 1fr}.lado{grid-row:1/4}body[data-sel] .lado .hueco{width:44%}}
 /* En pantallas anchas la cabecera se queda quieta y el contenido sube por encima, como una hoja */
 @media(min-width:821px){body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]){background:#f5ece5}
@@ -397,9 +404,12 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 <a href="#estrenos" data-n="estrenos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 2.800V7M16 2.800V7"/></svg>Estrenos</a></nav></div>
 <div id="cuerpo"></div></header>
 <main id="main"></main>
-<footer><p class="gran" aria-hidden="true"><span>Cines</span> <em>del Perú</em></p><p>Horarios publicados por las cadenas y leídos el {{CAP}}. Los cines pueden cambiarlos: confirma antes de salir. {{FALTA}}</p>
-<p>Las cadenas publican los días siguientes por partes, así que los más lejanos salen incompletos. Cinerama solo publica el día en curso. Cineplanet indica que su hora corresponde al inicio de la publicidad.</p>
-<p>Fuentes: <a href="https://www.cineplanet.com.pe/peliculas">Cineplanet</a>, <a href="https://www.cinemark-peru.com/">Cinemark</a>, <a href="https://cinepolis.com.pe/cartelera/lima-peru">Cinépolis</a>, <a href="https://www.cinestar.com.pe/peliculas">Cinestar</a>, <a href="https://www.movietime.com.pe/peliculas">Movie Time</a> y <a href="https://www.cinerama.com.pe/cartelera">Cinerama</a>.</p></footer>
+<footer><div class="f-cols"><div class="f-marca"><a class="marca" href="#peliculas">Cartelera <small>Cines del Perú</small></a><p>Películas, horarios y próximos estrenos de los cines del Perú en una sola página.</p><p class="f-act"><b>Última lectura de horarios</b>{{CAP}}</p></div>
+<nav aria-label="Secciones, al pie"><h2>Explorar</h2><ul><li><a href="#peliculas">Películas</a></li><li><a href="#cines">Cines</a></li><li><a href="#estrenos">Estrenos</a></li></ul></nav>
+<nav aria-label="Webs de los cines"><h2>Webs de los cines</h2><ul class="dos"><li><a href="https://www.cineplanet.com.pe/peliculas">Cineplanet</a></li><li><a href="https://www.cinemark-peru.com/">Cinemark</a></li><li><a href="https://cinepolis.com.pe/cartelera/lima-peru">Cinépolis</a></li><li><a href="https://www.cinestar.com.pe/peliculas">Cinestar</a></li><li><a href="https://www.movietime.com.pe/peliculas">Movie Time</a></li><li><a href="https://www.cinerama.com.pe/cartelera">Cinerama</a></li></ul></nav>
+<div class="f-nota"><h2>Sobre los horarios</h2><p>Los publica cada cadena y pueden cambiar: confirma antes de salir. {{FALTA}}</p><details><summary>Más detalles</summary><p>Las cadenas publican los días siguientes por partes, así que los más lejanos salen incompletos. Cinerama solo publica el día en curso. Cineplanet indica que su hora corresponde al inicio de la publicidad.</p></details></div></div>
+<div class="f-fin"><p>Aquí no se venden entradas.</p><button data-arriba>Volver arriba<span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span></button></div>
+<p class="gran" aria-hidden="true"><span>Cines</span> <em>del Perú</em></p></footer>
 <script>{
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),uq=a=>[...new Set(a)];
@@ -629,6 +639,7 @@ document.addEventListener('click',e=>{const z=e.target.closest('.gz>summary');if
  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){boton=b.classList.contains('volver');return}
  if(d.d){dia=d.d;auto=false;sel='';const s=b.classList.contains('sigue');repinta(`[data-d="${dia}"]`);if(s)$('hoy').scrollIntoView({behavior:suave()})}
+ else if('arriba'in d){scrollTo({top:0,behavior:suave()});document.querySelector('h1')?.focus({preventScroll:true})}
  else if('hoy'in d){const x=$('hoy');x.scrollIntoView({behavior:suave()});x.firstChild.focus({preventScroll:true})}
  else if(d.irz){Q.zona=d.irz;location.hash='#cines'}
  else if('z'in d){Q.zona=d.z;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
