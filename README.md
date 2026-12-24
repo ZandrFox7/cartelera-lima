@@ -26,7 +26,7 @@ Los afiches se cargan desde las webs de los cines; no se guardan copias aquí. S
 
 ## Límites conocidos
 
-- Cineplanet rechaza (403) la lectura desde GitHub. Sus horarios se leyeron desde un navegador y no se actualizan con la tarea diaria; la página muestra de qué fecha son.
+- Cineplanet rechaza (403) la lectura desde GitHub. Se lee aparte desde un navegador con `script/cineplanet_navegador.js` y se guarda con `script/importar_cineplanet.py`. Si ese día no se lee, la página avisa de qué fecha son sus horarios.
 - UVK no está incluido: su web no cargó.
 - Cinerama solo publica los horarios del día en curso.
 - Los horarios son de cada cadena y pueden cambiar.
