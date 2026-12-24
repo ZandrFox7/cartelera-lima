@@ -136,7 +136,9 @@ first={}
 for r in rows: first.setdefault(r[2],r[3])
 E=[]
 for t,d in est.items():
-    f=date_of(d); i=info.get(t,{}); fx=first.get(t)
+    f=date_of(d)
+    if f<HOY: continue
+    i=info.get(t,{}); fx=first.get(t)
     note='Conciertos en vivo, función única' if t.startswith('BTS') else ''
     if fx and fx<f: note=f'Preestrenos con funciones desde el {int(fx[8:])} de {_M[int(fx[5:7])-1]}'
     elif fx and t.startswith('Ópera'): note='Función en '+next(r[0]+' '+r[1] for r in rows if r[2]==t)
@@ -196,7 +198,7 @@ def main():
     dias=_D='lunes martes miércoles jueves viernes sábado domingo'.split()
     txt=dict(RES=f"{len(now)} películas en salas, {len(C)} cines de {len({ciudad[c] for c in C})} ciudades y {len(E)} estrenos y eventos por venir",
       CAP=f"{_D[AHORA.weekday()]} {AHORA.day} de {_M[AHORA.month-1]} de {AHORA.year} a las {AHORA:%H:%M}",
-      FALTA='Sin datos en esta lectura: '+', '.join(falta)+'.')
+      FALTA='Sin datos: '+', '.join(falta)+'.'+''.join(f" {NOMBRES[n]} no respondió en la última lectura: sus horarios son del {c.day} de {_M[c.month-1]} y pueden haber cambiado." for n,c in capt.items() if AHORA-c>D.timedelta(hours=3)))
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))

@@ -14,15 +14,18 @@ python script/extraer.py
 python script/generar.py
 ```
 
-`extraer.py` avisa qué cadenas respondieron. Si una web rechaza la conexión, esa cadena queda fuera y la página lo indica. No sigas si falla una cadena que te importa: `generar.py` reemplaza la página anterior.
+`extraer.py` avisa qué cadenas respondieron. Si una cadena falla, se conservan sus horarios anteriores que sigan vigentes y la página avisa de su fecha.
 
 ## Afiches
 
 Los afiches se cargan desde las webs de los cines; no se guardan copias aquí. Si una cadena los retira o bloquea, se prueba con otra y, si no hay, sale "Sin afiche".
 
+## Actualización automática
+
+`.github/workflows/actualizar.yml` lee los cines cada día hacia las 7:17 y las 13:17 (hora de Lima) y publica el resultado. También se puede lanzar a mano en la pestaña Actions, con "Run workflow".
+
 ## Límites conocidos
 
-- La página no se actualiza sola.
 - Cineplanet rechazó (403) la descarga de películas desde un servidor en la nube. Los datos incluidos se leyeron desde un navegador.
 - UVK no está incluido: su web no cargó.
 - Cinerama solo publica los horarios del día en curso.

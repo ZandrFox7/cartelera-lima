@@ -1,5 +1,5 @@
 """Descarga la cartelera de los cines del Perú. Uso: python extraer.py && python generar.py
-Una cadena que falla se omite y se informa; las demás siguen."""
+Si una cadena falla, se conserva su lectura anterior y se informa; las demás siguen."""
 import datetime as dt, html, json, pathlib, re, time
 import requests
 
@@ -136,16 +136,29 @@ def cinerama():
     return dict(pelis=out)
 
 
+def funciones(d):
+    """Indica si la lectura trae al menos un horario."""
+    return (any(p.get("funciones") or p.get("f") or p.get("cines") for p in d.get("peliculas", []) + d.get("pelis", []))
+            or any(m["f"] for c in d.get("cines", []) for z in c.get("dias", []) for m in z["movies"])
+            or any(c["Dates"] for c in d.get("cartelera", {}).get("Cinemas", [])))
+
+
 if __name__ == "__main__":
     F = dict(cineplanet=cineplanet, cinemark=cinemark, cinepolis=cinepolis, cinerama=cinerama,
              cinestar=lambda: grupostar("https://www.cinestar.com.pe"), movietime=lambda: grupostar("https://www.movietime.com.pe"))
+    ok = 0
     for n, f in F.items():
         p = OUT / f"{n}.json"
-        p.unlink(missing_ok=True)  # nunca mezclar datos viejos
         try:
             d = f()
+            if not funciones(d):
+                raise RuntimeError("respondió sin funciones")
             d["capturado"] = dt.datetime.now(LIMA).isoformat(timespec="minutes")
             p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
+            ok += 1
             print("OK   ", n)
         except Exception as e:
+            # se conserva la lectura anterior: generar.py descarta lo pasado y avisa de su fecha
             print("FALLA", n, type(e).__name__, str(e)[:150])
+    if not ok:
+        raise SystemExit("Ninguna cadena respondió")
