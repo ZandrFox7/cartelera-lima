@@ -51,7 +51,7 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:15px;c
 @media(max-width:640px){.c{grid-template-columns:1fr}.v i{flex-basis:100%}.e{grid-template-columns:1fr}}
 </style></head><body>
 <header><div class="sign"><h1>Cartelera de cines del Perú</h1><p>{{RES}}</p></div>
-<p>Horarios publicados por las cadenas, leídos el {{CAP}}. Los cines pueden cambiarlos: confirma antes de salir.</p>
+<p>Horarios publicados por las cadenas, leídos el {{CAP}}. Los cines pueden cambiarlos: confirma antes de salir.<span id="atr"></span></p>
 <nav><button id="ta" aria-pressed="true">En cartelera</button><button id="tb" aria-pressed="false">Próximos estrenos</button></nav></header>
 <main><section id="A"><div class="f"><label>Ciudad<select id="ciu"></select></label></div><div class="d" id="dias"></div>
 <div class="f"><label>Película<select id="peli"></select></label><label>Cadena<select id="cad"></select></label><label>Cine<select id="cine"></select></label><label>Idioma<select id="idi"></select></label><label>Desde las<select id="hora"></select></label></div>
@@ -64,7 +64,9 @@ footer{border-top:1px solid var(--line);padding-block:20px 40px;font-size:15px;c
 const D=/*DATA*/;
 const $=i=>document.getElementById(i),h=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const dt=s=>new Date(s+'T12:00'),fm=(s,o)=>dt(s).toLocaleDateString('es-PE',o);
-const p2=n=>String(n).padStart(2,'0'),now=new Date(),hoy=now.getFullYear()+'-'+p2(now.getMonth()+1)+'-'+p2(now.getDate()),ya=p2(now.getHours())+':'+p2(now.getMinutes());
+const [hoy,ya]=new Date(Date.now()-5*36e5).toISOString().slice(0,16).split('T'); // hora de Lima (UTC-5)
+D.rows=D.rows.filter(r=>r[1]>=hoy);D.est=D.est.filter(e=>e.f>=hoy);
+$('atr').textContent=Object.entries(D.atr).map(([c,t])=>` ${c} se leyó antes: sus horarios son del ${t} y pueden haber cambiado.`).join('');
 const dias=[...new Set(D.rows.map(r=>r[1]))].sort();
 let dia=dias.find(d=>d>hoy||d===hoy&&ya<'22:00')||dias.at(-1);
 const uq=a=>[...new Set(a)],op=(id,all,a)=>$(id).innerHTML=`<option value="">${all}</option>`+a.map(x=>Array.isArray(x)?`<option value="${x[0]}">${h(x[1])}</option>`:`<option>${h(x)}</option>`).join('');
@@ -78,8 +80,10 @@ const cin=()=>op('cine','Todos',D.cines.map((c,i)=>[i,c[0]+' '+c[1],c[0],c[3]]).
 op('ecad','Todas',uq(D.est.flatMap(e=>e.ch)));op('egen','Todos',uq(D.est.map(e=>e.g)).filter(Boolean).sort());
 const af=(x)=>`<span class="a">${x.i.length?`<img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(" "))}" alt="Afiche de ${h(x.t)}" loading="lazy" referrerpolicy="no-referrer">`:"Sin afiche"}</span>`;
 addEventListener("error",e=>{const g=e.target;if(g.tagName!=="IMG")return;const r=(g.dataset.r||"").split(" ").filter(Boolean);if(r.length){g.dataset.r=r.slice(1).join(" ");g.src=r[0]}else g.replaceWith("Sin afiche")},true);
-const vacio=()=>{const ds=uq(D.rows.filter(r=>enCiu(D.cines[r[2]])).map(r=>r[1])).sort();
- return ds.includes(dia)?'No hay funciones con estos filtros. Prueba otro día, otra hora u otra ciudad.':`No hay funciones publicadas en ${$('ciu').value} para este día. Sí hay datos para: ${ds.map(d=>fm(d,{weekday:'long',day:'numeric',month:'short'})).join('; ')}`};
+const vacio=()=>{if(!dias.length)return'Estos horarios ya vencieron: la página no se ha actualizado desde el {{CAP}}. Consulta la web de tu cine; los enlaces están al final.';
+ const ds=uq(D.rows.filter(r=>enCiu(D.cines[r[2]])).map(r=>r[1])).sort();
+ const en=$('ciu').value||'todo el Perú';if(!ds.length)return`No quedan funciones publicadas en ${en}. Prueba otra ciudad.`;
+ return ds.includes(dia)?'No hay funciones con estos filtros. Prueba otro día, otra hora u otra ciudad.':`No hay funciones publicadas en ${en} para este día. Sí hay datos para: ${ds.map(d=>fm(d,{weekday:'long',day:'numeric',month:'short'})).join('; ')}`};
 function draw(){
  $('dias').innerHTML=dias.map(d=>`<button data-d="${d}" aria-pressed="${d===dia}">${fm(d,{weekday:'short',day:'numeric',month:'short'})}</button>`).join('');
  const v=i=>$(i).value,t0=[v('hora'),dia===hoy?ya:''].sort().pop(),m=new Map();let n=0;const cs=new Set();
@@ -89,7 +93,7 @@ function draw(){
  $('n').textContent=n?`${n} funciones en ${cs.size} ${cs.size===1?'cine':'cines'}${dia===hoy?', desde ahora':''}`:vacio();
  const all=v('peli');$('todas').hidden=!all;const ord=[...m].sort((a,b)=>b[1].size-a[1].size);
  $('P').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<button data-f="${f}" aria-pressed="${v('peli')==f&&v('peli')!==''}">${af(F)}<b>${h(F.t)}</b><small>${[F.g,dur(F.m)].filter(Boolean).map(h).join(', ')}</small></button>`}).join('');
- $('L').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<details ${all?'open':''}><summary><h2>${h(F.t)}</h2><span>${[F.g,dur(F.m),F.c,g.size+(g.size===1?' cine':' cines')].filter(Boolean).map(h).join(', ')}</span></summary>${[...g].sort((a,b)=>a[0]-b[0]).map(([c,vs])=>`<div class="c"><div><b>${h(D.cines[c][0]+' '+D.cines[c][1])}</b><small>${h([D.cines[c][2],$('ciu').value?'':D.cines[c][3]].filter(Boolean).join(', '))}</small></div><div>${vs.map(([i,x,ts])=>`<div class="v"><i>${h([i,x].filter(Boolean).join(', '))}</i><div>${ts.map(z=>`<span>${z}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</details>`}).join('')}
+ $('L').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<details ${all?'open':''}><summary><h2>${h(F.t)}</h2><span>${[F.g,dur(F.m),F.c,g.size+(g.size===1?' cine':' cines')].filter(Boolean).map(h).join(', ')}</span></summary>${[...g].sort((a,b)=>a[0]-b[0]).map(([c,vs])=>`<div class="c"><div><b>${h(D.cines[c][0]+' '+D.cines[c][1])}</b><small>${h([D.cines[c][2],$('ciu').value?'':D.cines[c][3]].filter(Boolean).join(', '))}</small>${D.atr[D.cines[c][0]]?`<small> Leído el ${h(D.atr[D.cines[c][0]])}.</small>`:''}</div><div>${vs.map(([i,x,ts])=>`<div class="v"><i>${h([i,x].filter(Boolean).join(', '))}</i><div>${ts.map(z=>`<span>${z}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</details>`}).join('')}
 function est(){const a=$('ecad').value,g=$('egen').value,m=new Map();
  D.est.filter(e=>(!a||e.ch.includes(a))&&(!g||e.g===g)).forEach(e=>m.set(e.f,[...(m.get(e.f)||[]),e]));
  $('EL').innerHTML=[...m].map(([f,es])=>`<div class="e"><time datetime="${f}">${fm(f,{day:'numeric',month:'short'})}</time><div>${es.map(e=>`<article>${af(e)}<div><h3>${h(e.t)}</h3><small>${[e.g,dur(e.m),e.c].filter(Boolean).map(h).join(', ')}. ${h(e.ch.join(', '))}</small>${e.n?`<p><strong>${h(e.n)}</strong></p>`:''}${e.s?`<p>${h(e.s)}</p>`:''}</div></article>`).join('')}</div></div>`).join('')||'<p>No hay estrenos con estos filtros.</p>'}
