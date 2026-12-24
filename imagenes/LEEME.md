@@ -8,7 +8,7 @@ Sube aquí tus fotos con uno de estos nombres. La página las coloca sola unos m
 | `interior.jpg` | Portada, foto grande junto a las cifras del día | 1200 x 1200, cuadrada |
 | `estrenos.jpg` | Estrenos, pantalla completa después del primer mes | 1920 x 1080, horizontal |
 | `cines.jpg` | Sección Cines, círculo detrás del letrero (solo en computadora) | 1000 x 1000, cuadrada |
-| `pie.jpg` | Pie de todas las páginas, detrás de "Cines del Perú" | 1920 x 1080, horizontal |
+| `pie.jpg` | Opcional: fondo del pie de página. Si no está, el pie queda en negro | 1920 x 1080, horizontal |
 | `cineplanet.jpg`, `cinemark.jpg`, `cinepolis.jpg`, `cinestar.jpg`, `movie-time.jpg`, `cinerama.jpg` | Página de cada cine de esa cadena | 1600 x 700, horizontal |
 
 - También valen `.png` y `.webp`. Mejor si cada una pesa menos de 500 KB.

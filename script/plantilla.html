@@ -263,6 +263,8 @@ footer{position:relative;isolation:isolate;overflow:clip;color:var(--texto2);pad
 .gran{font-size:min(9.2vw,134px);line-height:.86;letter-spacing:-.045em;white-space:nowrap;color:var(--texto);margin:44px 0 -.13em!important}
 .f-cols{display:grid;grid-template-columns:1.5fr .7fr 1.15fr 1.4fr;gap:40px 48px}
 .f-marca .marca{color:var(--texto);width:max-content}.f-marca>p{margin-top:20px;max-width:32ch;line-height:1.5}.f-act b{display:block;color:var(--texto);font-weight:600}
+.f-toca{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;padding-bottom:44px;margin-bottom:48px;border-bottom:1px solid var(--linea)}.f-toca .t{font-size:clamp(20px,2.2vw,30px);line-height:1.1;font-weight:700;color:var(--texto);margin-bottom:8px}
+.f-toca a{display:flex;align-items:center;gap:22px;flex:none}.f-toca img{display:block;width:clamp(170px,17vw,230px);height:auto}
 footer h2{font:600 16px/1.3 Onest,system-ui;text-transform:none;color:var(--texto);margin-bottom:12px}
 footer ul{list-style:none;margin:0;padding:0}footer .dos{columns:2;column-gap:20px}footer li a{display:inline-flex;align-items:center;min-height:36px;text-decoration:none;transition:color .2s}footer a:hover{text-decoration:underline 1.5px;text-underline-offset:4px}
 .f-nota p{max-width:44ch}.f-nota summary{display:inline-flex;align-items:center;min-height:44px;color:var(--texto);font-weight:600;cursor:pointer;text-decoration:underline 1.5px;text-underline-offset:4px}
@@ -313,7 +315,7 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .zc{margin:34px 0 14px;justify-content:space-between}.zc h2{font-size:23px}.salas{gap:10px}.salas li{padding:16px 14px 14px 16px}.salas h3{font-size:19px}.dan{margin-top:12px;padding-top:12px}
  .cinta{margin-top:48px}.con-foto::after,footer.con-foto::after{background:#120e0cc7}.hc .foto-r{display:none}
  .sec{margin-top:56px}#hoy{margin-top:22px}.cifras{grid-template-columns:1fr;gap:52px}.cifras dl{margin-top:20px}.cifras dl div{padding:10px 0}
- .marco>div{height:88vw}.cifras .t{font-size:clamp(26px,8.3vw,40px)}.plena{min-height:0;padding-block:96px 44px!important}.plena.pausa{min-height:62vh;margin-top:44px}.pon{right:14px;top:14px;padding:7px 12px 7px 10px;font-size:12.5px}.pon b{font-size:14px}footer{padding-top:48px}footer:has(.falta){padding-top:92px}.f-cols{grid-template-columns:1fr 1.5fr;gap:34px 24px}.f-marca,.f-nota{grid-column:1/-1}.f-marca>p{max-width:none}footer li a{min-height:44px}.f-fin{margin-top:28px}.gran{margin-top:30px!important}.prox li:nth-child(n+6){display:block}
+ .marco>div{height:88vw}.cifras .t{font-size:clamp(26px,8.3vw,40px)}.plena{min-height:0;padding-block:96px 44px!important}.plena.pausa{min-height:62vh;margin-top:44px}.pon{right:14px;top:14px;padding:7px 12px 7px 10px;font-size:12.5px}.pon b{font-size:14px}footer{padding-top:48px}footer:has(.falta){padding-top:92px}.f-toca{flex-direction:column;align-items:flex-start;padding-bottom:32px;margin-bottom:34px}.f-cols{grid-template-columns:1fr 1.5fr;gap:34px 24px}.f-marca,.f-nota{grid-column:1/-1}.f-marca>p{max-width:none}footer li a{min-height:44px}.f-fin{margin-top:28px}.gran{margin-top:30px!important}.prox li:nth-child(n+6){display:block}
  .negro{grid-template-columns:1fr;gap:22px;margin-inline:calc(var(--lado)*-1);border-radius:0;padding:40px var(--lado)}.he{padding-top:0}.he .escena{height:auto;align-self:start}.he .escena::before{width:142%}.he .escena .hueco{width:92%}.he .escena .atras{display:none}.he h1{font-size:clamp(26px,9.2vw,46px)}.he .sin,.he .h-acc .enl{display:none}
  .hoja{width:70px;margin:0 0 8px -14px;border-radius:11px}.hoja span{font-size:12px;padding:5px 3px}.hoja b{font-size:36px;padding-top:7px}.hoja small{font-size:11px;padding:2px 2px 7px}
  .negro::before{width:200px;left:auto;right:-84px;top:-112px;bottom:auto}.negro p{max-width:30ch}
@@ -404,11 +406,12 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 <a href="#estrenos" data-n="estrenos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 2.800V7M16 2.800V7"/></svg>Estrenos</a></nav></div>
 <div id="cuerpo"></div></header>
 <main id="main"></main>
-<footer><div class="f-cols"><div class="f-marca"><a class="marca" href="#peliculas">Cartelera <small>Cines del Perú</small></a><p>Películas, horarios y próximos estrenos de los cines del Perú en una sola página.</p><p class="f-act"><b>Última lectura de horarios</b>{{CAP}}</p></div>
+<footer><div class="f-toca"><div><p class="t">Un proyecto de toca.pe</p><p>Agencia de diseño de páginas web en Perú.</p></div><a href="https://toca.pe/" aria-label="Ir a toca.pe"><img src="marca/toca-pe.webp" alt="toca.pe" width="464" height="114" loading="lazy"><span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></a></div>
+<div class="f-cols"><div class="f-marca"><a class="marca" href="#peliculas">Cartelera <small>Cines del Perú</small></a><p>Películas, horarios y próximos estrenos de los cines del Perú en una sola página.</p><p class="f-act"><b>Última lectura de horarios</b>{{CAP}}</p></div>
 <nav aria-label="Secciones, al pie"><h2>Explorar</h2><ul><li><a href="#peliculas">Películas</a></li><li><a href="#cines">Cines</a></li><li><a href="#estrenos">Estrenos</a></li></ul></nav>
 <nav aria-label="Webs de los cines"><h2>Webs de los cines</h2><ul class="dos"><li><a href="https://www.cineplanet.com.pe/peliculas">Cineplanet</a></li><li><a href="https://www.cinemark-peru.com/">Cinemark</a></li><li><a href="https://cinepolis.com.pe/cartelera/lima-peru">Cinépolis</a></li><li><a href="https://www.cinestar.com.pe/peliculas">Cinestar</a></li><li><a href="https://www.movietime.com.pe/peliculas">Movie Time</a></li><li><a href="https://www.cinerama.com.pe/cartelera">Cinerama</a></li></ul></nav>
 <div class="f-nota"><h2>Sobre los horarios</h2><p>Los publica cada cadena y pueden cambiar: confirma antes de salir. {{FALTA}}</p><details><summary>Más detalles</summary><p>Las cadenas publican los días siguientes por partes, así que los más lejanos salen incompletos. Cinerama solo publica el día en curso. Cineplanet indica que su hora corresponde al inicio de la publicidad.</p></details></div></div>
-<div class="f-fin"><p>Aquí no se venden entradas.</p><button data-arriba>Volver arriba<span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span></button></div>
+<div class="f-fin"><p>© 2026 <a href="https://toca.pe/">toca.pe</a>. Aquí no se venden entradas.</p><button data-arriba>Volver arriba<span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></svg></span></button></div>
 <p class="gran" aria-hidden="true"><span>Cines</span> <em>del Perú</em></p></footer>
 <script>{
 const D=/*DATA*/;
@@ -620,7 +623,7 @@ function navega(){
  const t=document.startViewTransition(()=>{cambia();if(kp(a)){const g=$('grande');if(g)g.style.viewTransitionName='afiche'}else marca(k)});
  t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.querySelectorAll('.fig').forEach(f=>f.style.viewTransitionName=''));
 }
-{const f=document.querySelector('footer');if(D.img?.pie)f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}
+{const f=document.querySelector('footer');if(D.img?.pie){f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}}
 // Rueda del mouse con inercia. El panel táctil, el teclado y el dedo usan el desplazamiento del sistema
 {const quieto=matchMedia('(prefers-reduced-motion:reduce)');let y=0,meta=0,id=0,antes=0;const para=()=>{cancelAnimationFrame(id);id=0};
 const paso=t=>{const dt=Math.min(50,t-antes);antes=t;if(Math.abs(scrollY-y)>3)return para();y+=(meta-y)*(1-Math.exp(-dt/125));if(Math.abs(meta-y)<.6){scrollTo(0,meta);return para()}scrollTo(0,y);y=Math.abs(scrollY-y)>1?scrollY:y;id=requestAnimationFrame(paso)};

@@ -19,3 +19,4 @@
 - **Sin resultados:** se dice qué filtro estorba y se ofrece quitarlo.
 - **Sin afiche:** se muestra un afiche con el título, nunca una caja gris ni una frase que diga que no existe.
 - **Zonas de Lima:** se deducen del nombre y la dirección (`ZONAS` en la plantilla). Un cine sin coincidencia cae en "Otras zonas".
+- **toca.pe:** la página es un proyecto de toca.pe. El pie abre con su logo en versión clara (`marca/toca-pe.webp`, transparente) y enlace a https://toca.pe/. No deformarlo ni cambiarle los colores.
