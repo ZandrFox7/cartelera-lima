@@ -20,3 +20,4 @@
 - **Sin afiche:** se muestra un afiche con el título, nunca una caja gris ni una frase que diga que no existe.
 - **Zonas de Lima:** se deducen del nombre y la dirección (`ZONAS` en la plantilla). Un cine sin coincidencia cae en "Otras zonas".
 - **toca.pe:** la página es un proyecto de toca.pe. El pie abre con su logo en versión clara (`marca/toca-pe.webp`, transparente) y enlace a https://toca.pe/. No deformarlo ni cambiarle los colores.
+- **Preloader:** uno por sección (claqueta en negro, butacas que se encienden en naranja, calendario en papel). Sale al abrir y al cambiar de sección, dura cerca de 1 s, espera los afiches a la vista hasta 2,2 s y se salta con un toque o una tecla. No sale al volver atrás ni con movimiento reducido.

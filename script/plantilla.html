@@ -395,8 +395,45 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 @keyframes p-cruza{from{transform:translateX(4vw)}to{transform:translateX(-46vw)}}
 @keyframes p-sol{from{transform:translateY(130px) scale(.8)}to{transform:translateY(-70px) scale(1.15)}}
 @keyframes p-fondo{from{transform:translateY(-10%)}to{transform:translateY(10%)}}
+/* Preloader: uno por sección. Sale al abrir la página y al pasar de una sección a otra; no al volver atrás */
+.carga{--f:var(--negro);--a:var(--vivo);position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:30px;background:var(--f);color:#fbf7f4;touch-action:none;animation:c-sale .55s cubic-bezier(.76,0,.24,1) both paused}
+.carga.entra{animation:c-entra .26s var(--sale) both}.carga.fuera{animation:c-sale .55s cubic-bezier(.76,0,.24,1) both;pointer-events:none}
+.c-cines{--f:var(--fuego);--a:#fff}.c-estrenos{--f:#f4ebe4;color:var(--texto)}
+.cargando :is(main,#cuerpo) *{animation-play-state:paused}
+.carga b{font:italic 800 clamp(40px,8.5vw,112px)/1 Archivo,system-ui;letter-spacing:-.04em;text-transform:uppercase}
+.carga i{display:block;width:clamp(180px,22vw,300px);height:4px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,currentColor 22%,transparent)}.carga i::before{content:"";display:block;height:100%;border-radius:4px;background:var(--a);transform:scaleX(var(--va,.08));transform-origin:0 50%;transition:transform .35s ease-out}
+.arte{height:132px;display:grid;place-content:center}@media(min-width:821px){.arte{zoom:1.4}}
+.claq{width:158px;overflow:visible}.claq .brazo{transform-box:fill-box;transform-origin:3% 92%;animation:c-claq .72s cubic-bezier(.5,0,.3,1) infinite both}
+.but{display:grid;grid-template-columns:repeat(7,24px);gap:9px 7px;justify-content:center}.but::before{content:"";grid-column:1/-1;height:5px;margin:0 6px 12px;border-radius:50%/100% 100% 0 0;background:#fff;box-shadow:0 8px 26px 4px #ffffff73}
+.but span{height:22px;border-radius:8px 8px 4px 4px;background:#fff;opacity:.28;animation:c-but .4s ease-out both;animation-delay:calc(var(--n)*26ms)}
+.cal{position:relative;width:116px;height:124px;perspective:520px}.cal span{position:absolute;inset:0;display:grid;place-items:center;padding-top:28px;border-radius:14px;background:linear-gradient(var(--vivo) 28px,var(--negro) 0);color:#fff;font:800 38px/1 Archivo,system-ui;letter-spacing:-.03em;text-transform:uppercase;transform-origin:50% 0;backface-visibility:hidden}
+.cal span:nth-child(3){animation:c-hoja .36s .16s ease-in both}.cal span:nth-child(2){animation:c-hoja .36s .46s ease-in both}
+@keyframes c-entra{from{transform:translateY(100%);border-radius:50% 50% 0 0/14% 14% 0 0}}
+@keyframes c-sale{to{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 14% 14%}}
+@keyframes c-claq{0%,100%{transform:rotate(-24deg)}38%,62%{transform:rotate(0)}}
+@keyframes c-but{to{opacity:1}}
+@keyframes c-hoja{to{transform:rotateX(100deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,::before,::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style></head><body data-p="peliculas">
+<script>{
+// Preloader de cada sección. Espera a que carguen los afiches a la vista, con un mínimo para que se lea y un máximo para no hacer esperar
+const quieto=matchMedia('(prefers-reduced-motion:reduce)'),R=document.documentElement;let el=null,desde=0,t=0;
+const NOM={peliculas:'Películas',cines:'Cines',estrenos:'Estrenos'},ARTE={
+ peliculas:()=>'<svg class="claq" viewBox="0 0 158 128"><rect x="4" y="50" width="150" height="76" rx="10" fill="#fbf7f4"/><path d="M20 78h118M20 96h74" stroke="#120e0c" stroke-width="5" stroke-linecap="round" opacity=".22"/><circle cx="126" cy="102" r="12" fill="#ff4d14"/><path d="M4 34h150v12H4z" fill="#ff4d14"/><g class="brazo"><rect x="4" y="12" width="150" height="20" rx="5" fill="#fbf7f4"/><path d="M22 12h20L30 32H10zM62 12h20L70 32H50zM102 12h20l-12 20H90zM142 12h12v13l-4 7h-20z" fill="#ff4d14"/></g></svg>',
+ cines:()=>`<div class="but">${Array.from({length:21},(_,i)=>`<span style="--n:${(i/7|0)*5+Math.abs(i%7-3)*2}"></span>`).join('')}</div>`,
+ estrenos:()=>{const d=new Date,m=n=>new Date(d.getFullYear(),d.getMonth()+n,1).toLocaleDateString('es-PE',{month:'short'}).slice(0,3);return`<div class="cal">${[2,1,0].map(n=>`<span>${m(n)}</span>`).join('')}</div>`}};
+const quita=()=>{clearTimeout(t);el?.remove();el=null;R.classList.remove('cargando')};
+const sale=()=>{const e=el;if(!e||e.classList.contains('fuera'))return;clearTimeout(t);e.classList.remove('entra');e.classList.add('fuera');R.classList.remove('cargando');setTimeout(()=>{e.remove();if(el===e)el=null},600)};
+window.carga={quita,
+ // Tapa la pantalla; devuelve false si la persona pidió menos movimiento
+ pon(s,inicio){quita();if(quieto.matches)return false;el=document.createElement('div');el.className=`carga c-${s}${inicio?'':' entra'}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="arte">${ARTE[s]()}</div><b>${NOM[s]}</b><i></i>`;
+  el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});document.body.prepend(el);R.classList.add('cargando');desde=performance.now();t=setTimeout(sale,4000);return true},
+ // La sección ya está pintada debajo: destapa cuando se vea completa
+ lista(){if(!el||el.classList.contains('fuera'))return;clearTimeout(t);const im=[...document.querySelectorAll(':is(main,#cuerpo) img')].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0});
+  const mira=()=>{if(!el)return;const van=performance.now()-desde,n=im.filter(i=>i.complete).length,q=im.length?n/im.length:1;el.style.setProperty('--va',Math.max(.08,Math.min(q,van/800)));if(van>=950&&q===1||van>=2200)return sale();t=setTimeout(mira,60)};mira()}};
+addEventListener('keydown',()=>{if(el&&performance.now()-desde>300)sale()});addEventListener('pointerdown',e=>{if(e.target.closest?.('.carga')&&performance.now()-desde>300)sale()});
+const s=location.hash.slice(1).split('/')[0]||'peliculas';if(NOM[s])carga.pon(s,true);
+}</script>
 <button class="salto" data-salta>Saltar al contenido</button>
 <header class="cab" id="cab">
 <div class="sup"><a class="marca" href="#peliculas">Cartelera <small>Cines del Perú</small></a>
@@ -599,7 +636,7 @@ const sin=s=>`<div class="sin"><p>${h(s)}</p><button class="mas" aria-expanded="
 const recorta=()=>document.querySelectorAll('.sin:not(.todo)').forEach(s=>{const p=s.firstChild;s.lastChild.hidden=p.scrollHeight<=p.clientHeight+2});
 
 const ruta=()=>{const[v,k,d,c,f]=decodeURIComponent(location.hash.slice(1)).split('/');return['pelicula','cine','cines','estrenos'].includes(v)?[v,k,d,c,f]:['peliculas']};
-const alto={},clave=()=>location.hash||'#peliculas';let antes='',boton=false,moviendo=false;
+const alto={},clave=()=>location.hash||'#peliculas';let antes='',boton=false,moviendo=false,turno=0;
 const vigila=()=>{const b=document.querySelector('.barra');if(!b)return;const r=b.getBoundingClientRect(),f=scrollY>10&&r.top<=parseFloat(getComputedStyle(b).top)+.5;b.classList.toggle('fija-arriba',f);const ms=b.querySelectorAll('[data-mes]');if(ms.length){const v=[...document.querySelectorAll('.mes')].filter(e=>e.getBoundingClientRect().top<=r.bottom+60).pop()?.dataset.f0||ms[0].dataset.mes;ms.forEach(e=>{const y=e.dataset.mes===v;if(y===e.hasAttribute('aria-current'))return;e.toggleAttribute('aria-current',y);if(y){e.setAttribute('aria-current','true');const q=e.parentNode;q.scrollLeft=e.offsetLeft-q.offsetLeft-18}})}const x=$('ctxz');if(!f||!x)return;const z=[...document.querySelectorAll('.gz,.zona:not(.otras,.franja)')].filter(e=>e.getBoundingClientRect().top<=r.bottom+8).pop();x.textContent=z?z.dataset.gz||z.textContent:x.dataset.z};
 function pinta(lee){
  [hoy,ya]=reloj();const[v,k,d0,c0,f0]=ruta();if(lee){sel=f0||'';tope=60}document.body.removeAttribute('data-sel');if(lee&&d0){dia=d0;auto=false}if(lee&&c0){const c=c0==='peru'?'':ciudades.find(c=>slug(c)===c0);if(c!=null)ciudad=c}
@@ -614,10 +651,12 @@ function pinta(lee){
 const marca=k=>{const a=k&&document.querySelector(`:is(.hero,.pared,.est,.lista) a:is([href="#pelicula/${k}"],[href^="#pelicula/${k}/"]) .fig`)||$('grande')||null;if(a)a.style.viewTransitionName='afiche';return a};
 const kp=x=>x.startsWith('#pelicula/')?x.split('/')[1]:'';
 function navega(){
- const de=antes,a=clave(),base=x=>x.split('/').slice(0,4).join('/');
- if(kp(a)&&base(a)===base(de)&&$('resumen')){sel=ruta()[4]||'';if(sel&&!hallada())sel='';history.replaceState(history.state||{},'');antes=a;return enciende()}
+ const de=antes,a=clave(),yo=++turno;carga.quita();const base=x=>x.split('/').slice(0,4).join('/');
+ if(kp(a)&&base(a)===base(de)&&$('resumen')){sel=ruta()[4]||'';if(sel&&!hallada())sel='';history.replaceState(history.state||{},'');antes=a;moviendo=false;return enciende()}
  const vuelve=history.state!==null||boton;boton=false;moviendo=true;const k=kp(a)||kp(de);
  const cambia=()=>{pinta(true);scrollTo(0,vuelve&&alto[a]||0);const e=!vuelve&&a.startsWith('#estrenos/')&&$('e-'+a.slice(10));if(e){e.scrollIntoView({block:'center'});e.classList.add('aqui')}moviendo=false;(vuelve&&!kp(a)&&kp(de)&&document.querySelector(`.pared a[href="#pelicula/${kp(de)}"]`)||document.querySelector('h1'))?.focus({preventScroll:true})};
+ const[v]=ruta(),s=['peliculas','cines','estrenos'].includes(v)?v:'';
+ if(s&&s!==document.body.dataset.p&&!vuelve&&carga.pon(s))return void setTimeout(()=>{if(yo!==turno)return;cambia();carga.lista()},270);
  if(!document.startViewTransition||matchMedia('(prefers-reduced-motion:reduce)').matches||!k)return cambia();
  if(kp(a))marca(kp(a));else marca('');
  const t=document.startViewTransition(()=>{cambia();if(kp(a)){const g=$('grande');if(g)g.style.viewTransitionName='afiche'}else marca(k)});
@@ -671,5 +710,5 @@ if(matchMedia('(hover:hover)').matches){
  document.addEventListener('pointermove',e=>{const f=e.target.closest?.('.lado .hueco,.est a,.prox a')?.querySelector('.fig');if(u&&u!==f)['--rx','--ry','--mx','--my'].forEach(p=>u.style.removeProperty(p));u=f;if(!f)return;const r=f.parentNode.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));f.style.setProperty('--ry',(x-.5)*13+'deg');f.style.setProperty('--rx',(.5-y)*10+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')},{passive:true})}}
 // Si la pestaña queda abierta, al volver se quitan las funciones que ya empezaron
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reloj()[1]!==ya&&!document.activeElement?.matches('input'))repinta('#x')});
-pinta(true);
+pinta(true);carga.lista();
 }</script></body></html>
