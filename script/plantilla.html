@@ -33,7 +33,7 @@ summary h2::before{content:"+";display:inline-block;width:24px;color:var(--acc)}
 details[open] summary h2::before{content:"–"}
 summary span{color:var(--mut);font-size:15px}
 .c{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
-.c b{display:block;font-weight:600}.c small{color:var(--mut);font-size:14px}
+.c b{display:block;font-weight:600}.c small{color:var(--mut);font-size:14px}.c small+small{display:block}
 .v{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;margin-bottom:6px}
 .v i{font-style:normal;font-size:14px;color:var(--mut);flex:0 0 170px}
 .v div{flex:1 1 220px;display:flex;flex-wrap:wrap;gap:2px 12px;font-weight:600;font-variant-numeric:tabular-nums}
@@ -93,7 +93,7 @@ function draw(){
  $('n').textContent=n?`${n} funciones en ${cs.size} ${cs.size===1?'cine':'cines'}${dia===hoy?', desde ahora':''}`:vacio();
  const all=v('peli');$('todas').hidden=!all;const ord=[...m].sort((a,b)=>b[1].size-a[1].size);
  $('P').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<button data-f="${f}" aria-pressed="${v('peli')==f&&v('peli')!==''}">${af(F)}<b>${h(F.t)}</b><small>${[F.g,dur(F.m)].filter(Boolean).map(h).join(', ')}</small></button>`}).join('');
- $('L').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<details ${all?'open':''}><summary><h2>${h(F.t)}</h2><span>${[F.g,dur(F.m),F.c,g.size+(g.size===1?' cine':' cines')].filter(Boolean).map(h).join(', ')}</span></summary>${[...g].sort((a,b)=>a[0]-b[0]).map(([c,vs])=>`<div class="c"><div><b>${h(D.cines[c][0]+' '+D.cines[c][1])}</b><small>${h([D.cines[c][2],$('ciu').value?'':D.cines[c][3]].filter(Boolean).join(', '))}</small>${D.atr[D.cines[c][0]]?`<small> Leído el ${h(D.atr[D.cines[c][0]])}.</small>`:''}</div><div>${vs.map(([i,x,ts])=>`<div class="v"><i>${h([i,x].filter(Boolean).join(', '))}</i><div>${ts.map(z=>`<span>${z}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</details>`}).join('')}
+ $('L').innerHTML=ord.map(([f,g])=>{const F=D.films[f];return`<details ${all?'open':''}><summary><h2>${h(F.t)}</h2><span>${[F.g,dur(F.m),F.c,g.size+(g.size===1?' cine':' cines')].filter(Boolean).map(h).join(', ')}</span></summary>${[...g].sort((a,b)=>a[0]-b[0]).map(([c,vs])=>`<div class="c"><div><b>${h(D.cines[c][0]+' '+D.cines[c][1])}</b><small>${h([D.cines[c][2],$('ciu').value?'':D.cines[c][3]].filter(Boolean).join(', '))}</small>${D.atr[D.cines[c][0]]?`<small>Leído el ${h(D.atr[D.cines[c][0]])}.</small>`:''}</div><div>${vs.map(([i,x,ts])=>`<div class="v"><i>${h([i,x].filter(Boolean).join(', '))}</i><div>${ts.map(z=>`<span>${z}</span>`).join('')}</div></div>`).join('')}</div></div>`).join('')}</details>`}).join('')}
 function est(){const a=$('ecad').value,g=$('egen').value,m=new Map();
  D.est.filter(e=>(!a||e.ch.includes(a))&&(!g||e.g===g)).forEach(e=>m.set(e.f,[...(m.get(e.f)||[]),e]));
  $('EL').innerHTML=[...m].map(([f,es])=>`<div class="e"><time datetime="${f}">${fm(f,{day:'numeric',month:'short'})}</time><div>${es.map(e=>`<article>${af(e)}<div><h3>${h(e.t)}</h3><small>${[e.g,dur(e.m),e.c].filter(Boolean).map(h).join(', ')}. ${h(e.ch.join(', '))}</small>${e.n?`<p><strong>${h(e.n)}</strong></p>`:''}${e.s?`<p>${h(e.s)}</p>`:''}</div></article>`).join('')}</div></div>`).join('')||'<p>No hay estrenos con estos filtros.</p>'}
