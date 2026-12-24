@@ -26,7 +26,7 @@ Los afiches se cargan desde las webs de los cines; no se guardan copias aquí. S
 
 ## Límites conocidos
 
-- Cineplanet rechazó (403) la descarga de películas desde un servidor en la nube. Los datos incluidos se leyeron desde un navegador.
+- Cineplanet rechaza (403) la lectura desde GitHub. Sus horarios se leyeron desde un navegador y no se actualizan con la tarea diaria; la página muestra de qué fecha son.
 - UVK no está incluido: su web no cargó.
 - Cinerama solo publica los horarios del día en curso.
 - Los horarios son de cada cadena y pueden cambiar.
