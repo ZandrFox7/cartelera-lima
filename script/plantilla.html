@@ -52,13 +52,15 @@ main{flex:1;padding:0 var(--lado) 80px}
 .barra{position:sticky;top:0;z-index:4;margin:18px calc(var(--lado)*-1) 0;padding:8px var(--lado);transition:background-color .25s}
 .barra.fija-arriba{background:var(--sala);box-shadow:0 1px 0 var(--linea)}
 .dias{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 -4px}
-.dias button,.dias .lug{flex:none;min-height:54px;padding:6px 16px;border:1px solid transparent;border-radius:12px;background:var(--butaca);text-align:left;line-height:1.22;font-weight:650;cursor:pointer;transition:background-color .2s,color .2s,translate .3s var(--sale),scale .15s}
-.dias small{display:block;font-size:13px;font-weight:450;color:var(--texto2);transition:color .2s}
+.dias button,.lug{flex:none;min-height:54px;padding:6px 16px;border:1px solid transparent;border-radius:12px;background:var(--butaca);text-align:left;line-height:1.22;font-weight:650;cursor:pointer;transition:background-color .2s,color .2s,translate .3s var(--sale),scale .15s}
+.dias small,.lug small{display:block;font-size:13px;font-weight:450;color:var(--texto2);transition:color .2s}
 .dias button[aria-pressed=true]{background:var(--luz);color:var(--tinta)}.dias button[aria-pressed=true] small{color:#4a3d28}
 .dias button:disabled{background:none;border-color:var(--linea);color:#86a0a6;cursor:default}.dias button:disabled small{color:#86a0a6}
-.dias .lug{position:relative;padding-right:40px;border-color:var(--borde-c)}
-.dias .lug svg{position:absolute;right:13px;top:17px;width:17px}.dias .lug select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
-.dias .lug:has(select:focus-visible){outline:3px solid var(--ambar);outline-offset:2px}
+.ctx,.ver-res{display:none}
+.barra:has(.lug){display:flex;gap:8px;align-items:center}.barra .dias{flex:1;min-width:0}
+.lug{position:relative;padding-right:40px;border-color:var(--borde-c)}
+.lug svg{position:absolute;right:13px;top:17px;width:17px}.lug select{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+.lug:has(select:focus-visible){outline:3px solid var(--ambar);outline-offset:2px}
 
 /* Afiches */
 .hueco{display:block;position:relative;container-type:inline-size;perspective:900px}
@@ -102,7 +104,7 @@ body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea),-30px 0 0 #07161a
 .zonas{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .zonas button{min-height:44px;padding:0 15px;border:1px solid var(--borde-c);border-radius:99px;background:none;font-weight:550;font-size:15px;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,scale .15s}
 .zonas button[aria-pressed=true]{background:var(--luz);color:var(--tinta);border-color:var(--luz)}
-.cuenta{color:var(--texto2);padding-block:14px 0}
+.cuenta{color:var(--texto2);padding-block:14px 0}.cuenta:focus{outline:0}
 .zona{font-size:22px;line-height:1.15;margin:34px 0 12px}
 .lista{list-style:none;margin:12px 0 0;padding:0}
 .fila{display:grid;grid-template-columns:minmax(220px,5fr) 7fr;gap:10px 28px;padding:18px 16px;margin-inline:-16px;border-radius:14px;position:relative;transition:background-color .25s}
@@ -149,7 +151,7 @@ footer p{max-width:76ch}footer p+p{margin-top:10px}footer a{color:var(--texto);t
 @media(hover:hover){
  .nav a:not([aria-current]):hover{color:var(--texto);background:var(--butaca2)}.nav a:hover svg{translate:0 -2px}
  .ciudad:hover{background-size:calc(100% - 1.05em) 3px}.ciudad:hover svg{translate:0 4px}
- .dias button:enabled:not([aria-pressed=true]):hover,.dias .lug:hover{background:var(--butaca2);translate:0 -2px}
+ .dias button:enabled:not([aria-pressed=true]):hover,.lug:hover{background:var(--butaca2);translate:0 -2px}
  .zonas button:not([aria-pressed=true]):hover{background:var(--butaca2);border-color:var(--luz)}
  .pared:has(a:hover) li:not(:hover){opacity:.42}
  .pared a:hover .fig,.est article:hover .fig{translate:0 -6px;box-shadow:0 34px 50px -20px #000}
@@ -192,6 +194,25 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  .zonas{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--lado)*-1);padding:4px var(--lado)}.zonas button{flex:none}
  .plega summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-top:12px;padding:0 14px;border:1px solid var(--borde-c);border-radius:10px;background:var(--butaca);font-weight:550;cursor:pointer;list-style:none}.plega summary::-webkit-details-marker{display:none}.plega summary svg{transition:rotate .3s var(--sale)}.plega[open] summary svg{rotate:180deg}
  .fila{grid-template-columns:1fr}
+ /* Película: la ciudad en su fila; al bajar quedan título, zona y días */
+ html{scroll-padding:112px 0 84px}
+ .barra:has(.lug){display:block;top:-32px}
+ .lug{display:block;height:54px;margin-bottom:4px}
+ .ctx{display:flex;visibility:hidden;position:absolute;inset:32px 0 auto;height:34px;padding:6px var(--lado) 0;gap:14px;justify-content:space-between;align-items:center;background:var(--sala);font-size:15px;line-height:1.3;white-space:nowrap}
+ .ctx b{overflow:hidden;text-overflow:ellipsis;font-weight:650}.ctx span{flex:none;color:var(--luz);font-weight:550}
+ .fija-arriba .ctx{visibility:visible}.fija-arriba .lug:has(select:focus-visible){outline:0}
+ .ficha .zonas{display:none}
+ .ficha .sin p{-webkit-line-clamp:2}.ficha .sin.todo p{-webkit-line-clamp:none}
+ .ficha h1{font-size:clamp(19px,6.15vw,24px)}
+ .plega summary span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.plega summary svg{flex:none;margin-left:10px}
+ .plega.con-filtro summary{border-color:var(--luz);color:var(--luz)}
+ .ver-res{display:block;grid-column:1/-1;position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:2;min-height:50px;border:0;border-radius:11px;background:var(--luz);color:var(--tinta);font-weight:650;font-size:16px;cursor:pointer;box-shadow:0 10px 24px -8px #000}
+ .ver-res:disabled{background:var(--butaca2);color:var(--texto2);cursor:default}
+ .gz{border-top:1px solid var(--linea)}.cuenta+.gz,.quita+.gz{margin-top:14px}
+ .gz summary{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:center;min-height:68px;padding:12px 0;cursor:pointer;list-style:none}.gz summary::-webkit-details-marker{display:none}
+ .gz h2{font-size:19px;line-height:1.15}.gz summary small{font-size:14.5px;color:var(--texto2);grid-row:2}.gz summary svg{grid-area:1/2/3/3;color:var(--luz);transition:rotate .3s var(--sale)}
+ .gz[open] summary svg{rotate:180deg}.gz .lista{margin:0 0 14px}
+ .fila h3 a{display:inline-block;padding-block:11px;margin-block:-11px}.quien .enl{min-height:44px}
  .fila.conafiche{grid-template-columns:76px minmax(0,1fr);gap:8px 16px}.conafiche>.hueco{grid-row:1/3}
  .fecha{grid-template-columns:1fr;padding-block:28px}.fecha h2{position:static;display:flex;align-items:end;gap:12px}.dia-n{font-size:54px;margin:0}
  .est{grid-template-columns:1fr}.est article{grid-template-columns:112px minmax(0,1fr);gap:16px}
@@ -257,13 +278,15 @@ addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG'||g.closest('.
 const flecha='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',atras='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const selCiudad=()=>`<label class="ciudad"><span class="vh">Ciudad: </span>${h(May(lugar()))}${flecha}<select id="ciu" aria-label="Ciudad">${elige()}</select></label>`;
 const elige=()=>`<option value="">Todo el Perú</option>${ciudades.map(c=>`<option${c===ciudad?' selected':''}>${h(c)}</option>`).join('')}`;
-const tira=(con,lug)=>`<div class="barra"><div class="dias" role="group" aria-label="Ciudad y día">${lug?`<label class="lug">${h(May(lugar()))}<small>Cambiar ciudad</small>${flecha}<select id="ciu" aria-label="Ciudad">${elige()}</select></label>`:''}${dias().map(d=>`<button data-d="${d}" aria-pressed="${d===dia}"${con.has(d)?'':' disabled'}>${d===hoy?'Hoy':d===suma(hoy,1)?'Mañana':May(fm(d,{weekday:'long'}))}<small>${fm(d,{day:'numeric',month:'long'})}</small></button>`).join('')}</div></div>`;
+const tira=(con,lug)=>`<div class="barra">${lug?`<label class="lug">${h(May(lugar()))}<small>Cambiar ciudad</small>${flecha}<select id="ciu" aria-label="Ciudad">${elige()}</select></label><p class="ctx" aria-hidden="true"><b>${h(lug)}</b><span id="ctxz">${h(May(lugar()))}</span></p>`:''}<div class="dias" role="group" aria-label="Día">${dias().map(d=>`<button data-d="${d}" aria-pressed="${d===dia}"${con.has(d)?'':' disabled'}>${d===hoy?'Hoy':d===suma(hoy,1)?'Mañana':May(fm(d,{weekday:'long'}))}<small>${fm(d,{day:'numeric',month:'long'})}</small></button>`).join('')}</div></div>`;
 const ajusta=con=>{if(con.has(dia))return;const l=[...con].sort();auto=l[0]===hoy&&ya>='22:00'&&l.length>1;dia=(auto?l[1]:l[0])||dias()[0]||hoy};
 const parcial=()=>{if(auto&&dia!==hoy)return`<p class="nota">Hoy ya quedan pocas funciones, así que ves ${nomDia(dia)}. Puedes volver a hoy arriba.</p>`;if(dia===hoy)return'';const t=D.cines.filter(enC).length,n=new Set(D.rows.filter(r=>r.d===dia&&enC(D.cines[r.c])).map(r=>r.c)).size;return n&&n<t*.7?`<p class="nota">Para ${nomDia(dia)} solo ${n} de ${ncin(t)} ${n===1?'ha':'han'} publicado horarios. Puede haber más funciones.</p>`:''};
 const dire=c=>h([c.dir,c.dis&&!plano(c.dir+' '+c.nom).includes(plano(c.dis).split(' de ')[0])?c.dis:'',ciudad?'':c.ciu].filter(Boolean).join(', '));
 const web=c=>`<a class="enl" href="${WEB[c.cad]}" target="_blank" rel="noopener">Confirmar en ${h(c.cad)}</a>`;
 // Los cines que marcaste van primero; en Lima, el resto va por zona
-const zonas=(l,cl,pinta)=>{const g=new Map();[...l].sort((a,b)=>orden(cl(a),cl(b))).forEach(x=>{const c=cl(x),z=fijos.has(c.k)?'Tus cines':c.zona||'';g.set(z,[...(g.get(z)||[]),x])});const o=['Tus cines',...NZ,''];const k=[...g].sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]));return k.map(([z,xs])=>(z||k.length>1?`<h2 class="zona">${z||'Más cines'}</h2>`:'')+pinta(xs)).join('')};
+const zonas=(l,cl,pinta,plega)=>{const g=new Map();[...l].sort((a,b)=>orden(cl(a),cl(b))).forEach(x=>{const c=cl(x),z=fijos.has(c.k)?'Tus cines':c.zona||(ciudad?'':c.ciu);g.set(z,[...(g.get(z)||[]),x])});const o=['Tus cines',...NZ,...ciudades,''];const k=[...g].sort((a,b)=>o.indexOf(a[0])-o.indexOf(b[0]));return k.map(([z,xs])=>{const t=z||'Más cines';return k.length<2&&!z?pinta(xs):plega?`<details class="gz" data-gz="${h(t)}"${plega.todo||abiertas.has(t)?' open':''}><summary><h2>${h(t)}</h2><small>${plega.dato(xs)}</small>${flecha}</summary>${pinta(xs)}</details>`:`<h2 class="zona">${h(t)}</h2>${pinta(xs)}`}).join('')};
+// En celular se recuerda la última zona abierta
+const abiertas=new Set(['Tus cines',leer('zona','')]);
 const botZ=(cs,o)=>{const z=NZ.filter(z=>cs.some(c=>c.zona===z));if(!z.includes(o.zona))o.zona='';return z.length>1?`<div class="zonas" role="group" aria-label="Zona">${['',...z].map(x=>`<button data-z="${x}" aria-pressed="${x===o.zona}">${x||'Todas las zonas'}</button>`).join('')}</div>`:''};
 const atr=D.atr||{},viejo=c=>atr[c.cad]?`<small class="viejo">Horarios leídos el ${h(atr[c.cad])}. Pueden haber cambiado.</small>`:'';
 const avisoAtr=()=>{const k=Object.keys(atr).filter(x=>D.cines.some(c=>c.cad===x&&enC(c)));return k.length?`<p class="nota">${k.map(x=>`Los horarios de ${h(x)} se leyeron antes, el ${h(atr[x])}`).join('. ')}. Pueden haber cambiado.</p>`:''};
@@ -288,9 +311,11 @@ pelicula(k){
  $('cuerpo').innerHTML=`<a class="volver" href="#peliculas">${atras}<span>Todas las películas</span></a>`;
  const hs=todo.filter(r=>r.d===dia),ids=uq(hs.map(r=>r.i)).filter(Boolean),fs=uq(hs.map(r=>r.x)).filter(Boolean).sort(),cs=uq(hs.map(r=>D.cines[r.c].cad));
  if(!ids.includes(F.idi))F.idi='';if(!fs.includes(F.form))F.form='';if(!cs.includes(F.cad))F.cad='';
- $('main').innerHTML=`<div class="ficha"><div class="lado" data-incl>${afiche(p,'id="grande"')}</div><div class="cabt"><h1 tabindex="-1">${h(p.t)}</h1><p class="dat">${datos(p)}</p></div>${p.s?sin(p.s):''}<div class="hor">${tira(con,true)}${con.size?parcial()+botZ(uq(hs.map(r=>D.cines[r.c])),F)+`<details class="plega"${ancha.matches||F.hora||F.idi||F.form||F.cad||F.q?' open':''}><summary>Filtrar por hora, idioma o cine${flecha}</summary><div class="filtros">`+opc('hora','Desde las','Cualquier hora',['12:00','14:00','16:00','18:00','19:00','20:00','21:00','22:00'].map(t=>[t,hora(t)]),F.hora)+(ids.length>1?opc('idi','Idioma','Todos',ids,F.idi):'')+(fs.length>1?opc('form','Formato','Todos',fs,F.form):'')+(cs.length>1?opc('cad','Cadena','Todas',cs,F.cad):'')+`<label class="busca">Cine o distrito<input type="search" data-f="q" value="${h(F.q)}" placeholder="Por ejemplo, Miraflores" autocomplete="off"></label></div></details>`:''}<div id="res"></div></div></div>`;
- V.res=()=>{const g=new Map();hs.forEach(r=>{const c=D.cines[r.c];if(F.idi&&r.i!==F.idi||F.form&&r.x!==F.form||F.cad&&c.cad!==F.cad||F.zona&&c.zona!==F.zona||F.q&&!plano(F.q).split(/\s+/).every(w=>c.q.includes(w)))return;const t=r.t.filter(z=>z>=F.hora);if(t.length)g.set(c,[...(g.get(c)||[]),{...r,t}])});
-  $('res').innerHTML=!con.size?nada(`${h(p.t)} no tiene funciones publicadas en ${h(lugar())}. ${ciudad?'Elige otra ciudad o mira todo el país.':''}`,ciudad?'<button data-ciu="">Ver en todo el Perú</button>':''):g.size?`<p class="cuenta" role="status">${ncin(g.size)} en ${h(lugar())}, ${nomDia(dia)}</p>${zonas([...g],x=>x[0],xs=>`<ul class="lista">${xs.map(([c,rs])=>`<li class="fila"><div class="quien"><div><h3><a href="#cine/${c.k}">${h(c.cad+' '+c.nom)}</a></h3><small>${dire(c)}</small>${viejo(c)}${web(c)}</div>${estrella(c)}</div>${versiones(rs)}</li>`).join('')}</ul>`)}`:nada('Ningún cine coincide con esos filtros.','<button data-limpia>Quitar filtros</button>')};
+ $('main').innerHTML=`<div class="ficha"><div class="lado" data-incl>${afiche(p,'id="grande"')}</div><div class="cabt"><h1 tabindex="-1">${h(p.t)}</h1><p class="dat">${datos(p)}</p></div>${p.s?sin(p.s):''}<div class="hor">${tira(con,p.t)}${con.size?parcial()+botZ(uq(hs.map(r=>D.cines[r.c])),F)+`<details class="plega"${ancha.matches||document.querySelector('.plega')?.open?' open':''}><summary><span id="activos"></span>${flecha}</summary><div class="filtros">`+opc('hora','Desde las','Cualquier hora',['12:00','14:00','16:00','18:00','19:00','20:00','21:00','22:00'].map(t=>[t,hora(t)]),F.hora)+(ids.length>1?opc('idi','Idioma','Todos',ids,F.idi):'')+(fs.length>1?opc('form','Formato','Todos',fs,F.form):'')+(cs.length>1?opc('cad','Cadena','Todas',cs,F.cad):'')+`<label class="busca">Cine o distrito<input type="search" data-f="q" value="${h(F.q)}" placeholder="Por ejemplo, Miraflores" autocomplete="off"></label><button class="ver-res" data-ver></button></div></details>`:''}<div id="res"></div></div></div>`;
+ V.res=()=>{const g=new Map(),zf=ancha.matches?F.zona:'',act=[F.hora&&'desde las '+hora(F.hora),F.idi,F.form,F.cad,F.q&&`“${F.q}”`].filter(Boolean);hs.forEach(r=>{const c=D.cines[r.c];if(F.idi&&r.i!==F.idi||F.form&&r.x!==F.form||F.cad&&c.cad!==F.cad||zf&&c.zona!==zf||F.q&&!plano(F.q).split(/\s+/).every(w=>c.q.includes(w)))return;const t=r.t.filter(z=>z>=F.hora);if(t.length)g.set(c,[...(g.get(c)||[]),{...r,t}])});
+  if($('activos')){$('activos').textContent=act.length?'Filtros: '+act.join(', '):'Filtrar por hora, idioma o cine';document.querySelector('.plega').classList.toggle('con-filtro',!!act.length);const b=document.querySelector('.ver-res');b.textContent=g.size?'Ver '+ncin(g.size):'Ningún cine coincide';b.disabled=!g.size}
+  const todo=g.size<7||!!F.q,plega=ancha.matches?null:{todo,dato:xs=>{const t=xs.flatMap(x=>x[1].flatMap(r=>r.t)).sort()[0];return`${ncin(xs.length)}, ${dia===hoy?'próxima función':'desde las'} ${hora(t)}`}};
+  $('res').innerHTML=!con.size?nada(`${h(p.t)} no tiene funciones publicadas en ${h(lugar())}. ${ciudad?'Elige otra ciudad o mira todo el país.':''}`,ciudad?'<button data-ciu="">Ver en todo el Perú</button>':''):g.size?`<p class="cuenta" role="status">${ncin(g.size)} en ${h(lugar())}, ${nomDia(dia)}${plega&&!todo&&[...g.keys()].some(c=>c.zona||!ciudad)&&![...g.keys()].some(c=>abiertas.has(c.zona||c.ciu))?(ciudad?'. Elige tu zona.':'. Elige tu ciudad o zona.'):''}</p>${act.length||zf?'<button class="enl quita" data-limpia>Quitar filtros</button>':''}${zonas([...g],x=>x[0],xs=>`<ul class="lista">${xs.map(([c,rs])=>`<li class="fila"><div class="quien"><div><h3><a href="#cine/${c.k}">${h(c.cad+' '+c.nom)}</a></h3><small>${dire(c)}</small>${viejo(c)}${web(c)}</div>${estrella(c)}</div>${versiones(rs)}</li>`).join('')}</ul>`,plega)}`:nada('Ningún cine coincide con esos filtros.','<button data-limpia>Quitar filtros</button>')};
  V.res();
 },
 cines(){
@@ -328,7 +353,7 @@ const recorta=()=>document.querySelectorAll('.sin:not(.todo)').forEach(s=>{const
 
 const ruta=()=>{const[v,k,d,c]=decodeURIComponent(location.hash.slice(1)).split('/');return['pelicula','cine','cines','estrenos'].includes(v)?[v,k,d,c]:['peliculas']};
 const alto={},clave=()=>location.hash||'#peliculas';let antes='',boton=false,moviendo=false;
-const vigila=()=>{const b=document.querySelector('.barra');if(b)b.classList.toggle('fija-arriba',scrollY>10&&b.getBoundingClientRect().top<=0)};
+const vigila=()=>{const b=document.querySelector('.barra');if(!b)return;const r=b.getBoundingClientRect(),f=scrollY>10&&r.top<=parseFloat(getComputedStyle(b).top)+.5;b.classList.toggle('fija-arriba',f);const x=$('ctxz');if(!f||!x)return;const z=[...document.querySelectorAll('.gz,.zona')].filter(e=>e.getBoundingClientRect().top<=r.bottom+8).pop();x.textContent=z?z.dataset.gz||z.textContent:May(lugar())};
 function pinta(lee){
  [hoy,ya]=reloj();const[v,k,d0,c0]=ruta();if(lee&&d0){dia=d0;auto=false}if(lee&&c0){const c=c0==='peru'?'':ciudades.find(c=>slug(c)===c0);if(c!=null)ciudad=c}
  const b=document.body,s=v[0]==='p'?'peliculas':v==='estrenos'?v:'cines';
@@ -336,7 +361,7 @@ function pinta(lee){
  V[v](k);if(v==='pelicula'||v==='cine'){history.replaceState({},'',`#${v}/${k}/${dia}`+(v==='pelicula'?'/'+(ciudad?slug(ciudad):'peru'):''))}else history.replaceState({},'');antes=clave();
  document.querySelectorAll('.nav a').forEach(a=>a.dataset.n===s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const t=document.querySelector('h1');document.title=(v==='pelicula'||v==='cine'?t.textContent+' | ':v==='estrenos'?'Próximos estrenos | ':'')+'Cartelera de cines del Perú';
- recorta();const d=document.querySelector('.dias [aria-pressed=true]');if(d&&d.offsetLeft+d.offsetWidth>d.parentNode.clientWidth)d.parentNode.scrollLeft=d.offsetLeft+d.offsetWidth-d.parentNode.clientWidth+18;vigila()
+ recorta();const d=document.querySelector('.dias [aria-pressed=true]');if(d){const q=d.parentNode,x=d.offsetLeft-q.offsetLeft+d.offsetWidth;if(x>q.clientWidth)q.scrollLeft=x-q.clientWidth+18}vigila()
 }
 // El afiche viaja de la lista a su página y de vuelta
 const marca=k=>{const a=k&&document.querySelector(`.pared a[href="#pelicula/${k}"] .fig, .conafiche:has(a[href="#pelicula/${k}"]) .fig, article:has(a[href="#pelicula/${k}"]) .fig`)||$('grande')||null;if(a)a.style.viewTransitionName='afiche';return a};
@@ -352,18 +377,20 @@ function navega(){
 history.scrollRestoration='manual';
 addEventListener('scroll',()=>{vigila();if(!moviendo)alto[antes]=scrollY},{passive:true});addEventListener('hashchange',navega);
 const repinta=sel=>{const y=scrollY;pinta();scrollTo(0,y);document.querySelector(sel)?.focus({preventScroll:true})};
-document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const z=e.target.closest('.gz>summary');if(z){const t=z.parentNode.dataset.gz,ab=!z.parentNode.open;abiertas[ab?'add':'delete'](t);if(t!=='Tus cines')guardar('zona',ab?t:'');requestAnimationFrame(vigila);return}
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
  if(b.tagName==='A'){boton=b.classList.contains('volver');return}
  if(d.d){dia=d.d;auto=false;repinta(`[data-d="${dia}"]`)}
  else if('z'in d){(b.closest('.ficha')?F:Q).zona=d.z;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));V.res()}
+ else if('ver'in d){b.closest('.plega').open=false;const c=document.querySelector('.cuenta');c.tabIndex=-1;c.scrollIntoView({block:'start'});c.focus({preventScroll:true})}
  else if(d.fija){fijos.has(d.fija)?fijos.delete(d.fija):fijos.add(d.fija);guardar('cines',[...fijos].join(' '));V.res?.();document.querySelector(`[data-fija="${d.fija}"]`)?.focus({preventScroll:true})}
- else if('limpia'in d){vacios();repinta('.filtros select,.filtros input')}
+ else if('limpia'in d){vacios();repinta(!ancha.matches&&document.querySelector('.plega')?'.plega summary':'.filtros select,.filtros input')}
  else if('ciu'in d){ciudad=d.ciu;guardar('ciudad',ciudad);repinta('#ciu')}
  else if(d.ir)location.hash=d.ir;
  else if(b.classList.contains('mas')){const s=b.parentNode,a=s.classList.toggle('todo');b.textContent=a?'Leer menos':'Leer más';b.setAttribute('aria-expanded',a)}});
 const filtra=e=>{const t=e.target,d=t.dataset;if(t.id==='ciu'){ciudad=t.value;guardar('ciudad',ciudad);return repinta('#ciu')}const o=d.f?F:d.q?Q:d.e?E:null;if(o){o[d.f||d.q||d.e]=t.value.trim();V.res()}};
 document.addEventListener('input',e=>{if(e.target.type==='search')filtra(e)});document.addEventListener('change',e=>{if(e.target.type!=='search')filtra(e)});
-addEventListener('resize',recorta);ancha.addEventListener('change',()=>{const d=document.querySelector('.plega');if(d)d.open=ancha.matches});
+addEventListener('resize',recorta);ancha.addEventListener('change',()=>{const d=document.querySelector('.plega');if(d)d.open=ancha.matches;if($('res'))V.res()});
 // Con cursor: el afiche se inclina hacia él y su color ilumina la sala
 if(matchMedia('(hover:hover)').matches){let t;
  const mira=e=>{const x=e.target.closest?.('[data-luz],[data-est]');if(!x)return;clearTimeout(t);t=setTimeout(()=>x.isConnected&&luz(x.dataset.luz?D.films[x.dataset.luz]:D.est[x.dataset.est]),140)};
