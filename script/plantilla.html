@@ -214,9 +214,10 @@ body[data-v=peli] .fija-arriba{box-shadow:0 1px 0 var(--linea)}
 .foto{position:absolute;z-index:-3;left:0;top:-14%;width:100%;height:128%;object-fit:cover}
 .falta{background:repeating-linear-gradient(135deg,#e6d8cd 0 22px,#efe4db 22px 44px)}:is(.negro,footer)>.falta{background:repeating-linear-gradient(135deg,#1b1411 0 22px,#261c17 22px 44px)}
 .pon{position:absolute;z-index:2;right:22px;top:22px;display:flex;align-items:center;gap:12px;padding:10px 16px 10px 13px;border:2px dashed var(--vivo);border-radius:12px;background:#fff;color:#14100e;font-size:14px;line-height:1.3;text-align:left}.pon b{display:block;font-size:16px;font-weight:650}.pon svg{color:var(--luz)}:is(.negro,footer) .pon svg{color:#c03600}footer:has(.falta){padding-top:112px}
-.con-foto::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#120e0ceb 25%,#120e0c9e)}footer.con-foto::after{background:linear-gradient(#120e0ce6 45%,#120e0cb8)}.con-foto .enl{color:#fff}
+.con-foto::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#120e0cd9 20%,#120e0c66)}footer.con-foto::after{background:linear-gradient(#120e0ce6 45%,#120e0cb8)}.con-foto .enl{color:#fff}
 .foto-r{position:relative;isolation:isolate;overflow:clip;border-radius:50%;width:min(380px,96%);aspect-ratio:1;z-index:0}.foto-r .foto,.foto-c .foto{z-index:0}.hc .escena .marq{z-index:1}
 .foto-r .pon{inset:14px auto auto 50%;translate:-50% 0;padding:7px 12px}
+.cred{margin-top:8px;font-size:13.5px;color:var(--texto2)}footer .cred{margin-top:12px}
 .foto-c{position:relative;isolation:isolate;overflow:clip;height:clamp(180px,26vw,340px);margin-top:26px;border-radius:20px}
 
 /* Cines: la marquesina da las cifras del día; cada tarjeta, lo que se puede ver ahí */
@@ -497,7 +498,10 @@ const lugar=()=>ciudad||'todo el Perú',ncin=n=>n+(n===1?' cine':' cines');
 const afiche=(x,extra='')=>`<span class="hueco">${x.i.length?`<span class="fig" ${extra}><img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(' '))}" data-t="${h(x.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:vacia(x.t,extra)}</span>`;
 // Fotos de imagenes/ que generar.py encontró, por nombre
 // Si falta una, su espacio queda marcado con el nombre y el tamaño que lleva
-const MED={sala:'1920 x 1080',interior:'1200 x 1200',estrenos:'1920 x 1080',cines:'1000 x 1000',pie:'1920 x 1080'},foto=k=>D.img?.[k]?`<img class="foto" src="${h(D.img[k])}" alt="" loading="lazy">`:`<span class="foto falta" aria-hidden="true"></span><span class="pon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="10" r="1.500"/><path d="M21 16l-5-5-8 8"/></svg><span><b>Tu foto: ${k}.jpg</b>${MED[k]||'1600 x 700'}</span></span>`,cf=k=>D.img?.[k]?' con-foto':'';
+// Las de Unsplash se piden a la mitad de tamaño en pantallas chicas
+const mitad=u=>{const w=u.match(/w=(\d+)/)[1]>>1;return u.replace(/([wh])=(\d+)/g,(_,a,n)=>`${a}=${n>>1}`)+` ${w}w`},TAM={interior:'(min-width:821px) 620px, 100vw',cines:'380px'};
+const cred=k=>D.aut?.[k]?`<p class="cred">Foto referencial de <a href="${h(D.aut[k][1])}">${h(D.aut[k][0])}</a>, Unsplash</p>`:'';
+const MED={sala:'1920 x 1080',interior:'1200 x 1200',estrenos:'1920 x 1080',cines:'1000 x 1000',pie:'1920 x 1080'},foto=k=>D.img?.[k]?`<img class="foto" src="${h(D.img[k])}"${D.aut?.[k]?` srcset="${h(mitad(D.img[k]))}, ${h(D.img[k])} ${D.img[k].match(/w=(\d+)/)[1]}w" sizes="${TAM[k]||'100vw'}" referrerpolicy="no-referrer"`:''} alt="" loading="lazy">`:`<span class="foto falta" aria-hidden="true"></span><span class="pon" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="10" r="1.500"/><path d="M21 16l-5-5-8 8"/></svg><span><b>Tu foto: ${k}.jpg</b>${MED[k]||'1600 x 700'}</span></span>`,cf=k=>D.img?.[k]?' con-foto':'';
 const vacia=(t,e='')=>`<span class="fig vacia" ${e} aria-hidden="true"><b>${h(t)}</b></span>`;
 addEventListener('error',e=>{const g=e.target;if(g.tagName!=='IMG')return;if(g.classList.contains('foto')){g.closest('.con-foto')?.classList.remove('con-foto');return g.closest('.foto-r,.foto-c')?.remove()??g.remove()}const r=(g.dataset.r||'').split(' ').filter(Boolean);if(r.length){g.dataset.r=r.slice(1).join(' ');g.src=r[0]}else g.parentNode.outerHTML=vacia(g.dataset.t)},true);
 const flecha='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',dere='<span class="fl" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>',atras='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -603,7 +607,7 @@ cines(){
 cine(k){
  const c=D.cines.find(c=>c.k===k);if(!c)return V.nohay();
  const todo=fun({c:c.n}),con=new Set(todo.map(r=>r.d));ajusta(con);
- $('cuerpo').innerHTML=`<a class="volver" href="#cines">${atras}<span>Todos los cines</span></a><div class="quien"><h1 tabindex="-1">${h(c.cad+' '+c.nom)}</h1>${estrella(c)}</div><p class="dat">${h(uq([c.dir,c.ciu]).filter(Boolean).join(', '))}</p>${viejo(c)}${web(c)}<div class="foto-c">${foto(slug(c.cad))}</div>${enC(c)?'':`<p class="nota">Este cine está en ${h(c.ciu)}. Tu ciudad sigue siendo ${h(ciudad)}.</p>`}`;const va=r=>`#pelicula/${D.films[r.f].k}/${dia}/${slug(c.ciu)}`;V.res=null;
+ $('cuerpo').innerHTML=`<a class="volver" href="#cines">${atras}<span>Todos los cines</span></a><div class="quien"><h1 tabindex="-1">${h(c.cad+' '+c.nom)}</h1>${estrella(c)}</div><p class="dat">${h(uq([c.dir,c.ciu]).filter(Boolean).join(', '))}</p>${viejo(c)}${web(c)}<div class="foto-c">${foto(slug(c.cad))}</div>${cred(slug(c.cad))}${enC(c)?'':`<p class="nota">Este cine está en ${h(c.ciu)}. Tu ciudad sigue siendo ${h(ciudad)}.</p>`}`;const va=r=>`#pelicula/${D.films[r.f].k}/${dia}/${slug(c.ciu)}`;V.res=null;
  const g=new Map();todo.filter(r=>r.d===dia).forEach(r=>g.set(r.f,[...(g.get(r.f)||[]),r]));
  $('main').innerHTML=(con.size?tira(con):'')+(g.size?`<p class="cuenta">${g.size} ${g.size===1?'película':'películas'} ${nomDia(dia)}</p><ul class="lista">${[...g].sort((a,b)=>D.films[a[0]].t.localeCompare(D.films[b[0]].t,'es')).map(([f,rs],n)=>{const p=D.films[f];return`<li class="fila conafiche"><a class="enafi" href="${va(rs[0])}" tabindex="-1" aria-hidden="true">${afiche(p)}</a><div><h2><a href="${va(rs[0])}">${h(p.t)}</a></h2><small>${datos(p)}</small></div>${versiones(rs,va)}</li>`}).join('')}</ul>`:nada(c.cad==='Cinerama'?'Cinerama solo publica el día en curso y ya no quedan funciones en este cine. Vuelve a mirar mañana.':'Este cine no tiene más funciones publicadas por ahora.',`<button data-ciu="${h(c.ciu)}" data-ir="#cines">Ver otros cines en ${h(c.ciu)}</button>`));
 },
@@ -662,7 +666,8 @@ function navega(){
  const t=document.startViewTransition(()=>{cambia();if(kp(a)){const g=$('grande');if(g)g.style.viewTransitionName='afiche'}else marca(k)});
  t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>document.querySelectorAll('.fig').forEach(f=>f.style.viewTransitionName=''));
 }
-{const f=document.querySelector('footer');if(D.img?.pie){f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}}
+{const f=document.querySelector('footer');if(D.img?.pie){f.classList.add('con-foto');f.insertAdjacentHTML('afterbegin',foto('pie'))}
+ const u=new Map(Object.values(D.aut||{}));if(u.size)f.querySelector('details').insertAdjacentHTML('beforeend',`<p class="cred">Fotos referenciales de Unsplash: ${[...u].map(([n,p])=>`<a href="${h(p)}">${h(n)}</a>`).join(', ')}.</p>`)}
 // Rueda del mouse con inercia. El panel táctil, el teclado y el dedo usan el desplazamiento del sistema
 {const quieto=matchMedia('(prefers-reduced-motion:reduce)');let y=0,meta=0,id=0,antes=0;const para=()=>{cancelAnimationFrame(id);id=0};
 const paso=t=>{const dt=Math.min(50,t-antes);antes=t;if(Math.abs(scrollY-y)>3)return para();y+=(meta-y)*(1-Math.exp(-dt/125));if(Math.abs(meta-y)<.6){scrollTo(0,meta);return para()}scrollTo(0,y);y=Math.abs(scrollY-y)>1?scrollY:y;id=requestAnimationFrame(paso)};

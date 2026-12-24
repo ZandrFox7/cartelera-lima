@@ -1,0 +1,57 @@
+{
+ "sala": {
+  "img": "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&q=75&w=1920&h=1240",
+  "autor": "Felix Mooneeram",
+  "pagina": "https://unsplash.com/es/fotos/red-cinema-chair-evlkOfkQ5rE"
+ },
+ "interior": {
+  "img": "https://images.unsplash.com/photo-1535016120720-40c646be5580?auto=format&fit=crop&q=75&w=1300&h=1300",
+  "autor": "Alex Litvin",
+  "pagina": "https://unsplash.com/es/fotos/encendio-el-proyector-led-en-la-mesa-MAYsdoYpGuk"
+ },
+ "estrenos": {
+  "img": "https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&q=75&w=1920&h=1240",
+  "autor": "Jeremy Yap",
+  "pagina": "https://unsplash.com/es/fotos/turned-on-projector-J39X2xX_8CQ"
+ },
+ "cines": {
+  "img": "https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&q=75&w=900&h=1100",
+  "autor": "Denise Jans",
+  "pagina": "https://unsplash.com/es/fotos/sillas-de-teatro-acolchadas-rojas-OaVJQZ-nFD0"
+ },
+ "pie": {
+  "img": "https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&q=75&w=1920&h=1240",
+  "autor": "Geoffrey Moffett",
+  "pagina": "https://unsplash.com/es/fotos/sillas-de-teatro-rojas-y-negras-TFRezw7pQwI"
+ },
+ "cineplanet": {
+  "img": "https://images.unsplash.com/photo-1485095329183-d0797cdc5676?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Jake Hills",
+  "pagina": "https://unsplash.com/es/fotos/publico-de-cine-en-el-teatro-oscuro-23LET4Hxj_U"
+ },
+ "cinemark": {
+  "img": "https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Krists Luhaers",
+  "pagina": "https://unsplash.com/es/fotos/persona-viendo-la-pelicula-AtPWnYNDJnM"
+ },
+ "cinepolis": {
+  "img": "https://images.unsplash.com/photo-1574267432553-4b4628081c31?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Denise Jans",
+  "pagina": "https://unsplash.com/es/fotos/sillas-de-teatro-acolchadas-rojas-OaVJQZ-nFD0"
+ },
+ "cinestar": {
+  "img": "https://images.unsplash.com/photo-1760024101626-d6d5709aad3d?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Ryan Spaulding",
+  "pagina": "https://unsplash.com/es/fotos/luces-de-escenario-borrosas-con-siluetas-de-audiencia-HgD2kVqgHic"
+ },
+ "movie-time": {
+  "img": "https://images.unsplash.com/photo-1770597105062-648a2fbfa052?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Andrii Solok",
+  "pagina": "https://unsplash.com/es/fotos/cubo-de-palomitas-derramado-en-el-suelo-oscuro-de-un-cine-0JKnQPebXSw"
+ },
+ "cinerama": {
+  "img": "https://images.unsplash.com/photo-1766844649143-af98d71e346b?auto=format&fit=crop&q=75&w=1600&h=760",
+  "autor": "Rapha Wilde",
+  "pagina": "https://unsplash.com/es/fotos/cine-vacio-con-una-pantalla-iluminada-dXpJeKIWfGs"
+ }
+}
