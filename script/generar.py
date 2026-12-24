@@ -202,7 +202,7 @@ def main():
     # cadenas con una lectura anterior a la más reciente; la página lo avisa arriba y en cada cine
     data['atr']={NOMBRES[n]:f"{_D[c.weekday()]} {c.day} de {_M[c.month-1]} a las {c:%H:%M}" for n,c in capt.items() if AHORA-c>D.timedelta(hours=3)}
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
-    for f in ('anybody','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
+    for f in ('archivo','archivo-cursiva','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     (AQUI.parent/'index.html').write_text(h,encoding='utf-8')
