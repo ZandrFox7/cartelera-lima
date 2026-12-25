@@ -34,3 +34,7 @@ Las fotos de la página van en `imagenes/`; su `LEEME.md` dice qué nombre y tam
 - UVK no está incluido: su web no cargó.
 - Cinerama solo publica los horarios del día en curso.
 - Los horarios son de cada cadena y pueden cambiar.
+
+## En toca.pe
+
+La página también se publica en https://toca.pe/cartelera/. El repositorio `tocape-pe/toca-pe` copia desde aquí `index.html`, `marca/` y las fotos de `imagenes/` cada 15 minutos (su acción "Sincronizar cartelera"). Los cambios se hacen aquí, nunca en `web/cartelera`.
