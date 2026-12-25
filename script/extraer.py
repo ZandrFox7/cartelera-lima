@@ -143,6 +143,19 @@ def funciones(d):
             or any(c["Dates"] for c in d.get("cartelera", {}).get("Cinemas", [])))
 
 
+def con_reintento(f):
+    """Un segundo intento ante respuestas vacías o cortes; un rechazo de la web (4xx) se respeta."""
+    try:
+        return f()
+    except requests.HTTPError as e:
+        if e.response.status_code < 500:
+            raise
+    except (ValueError, requests.ConnectionError, requests.Timeout):
+        pass
+    time.sleep(15)
+    return f()
+
+
 if __name__ == "__main__":
     F = dict(cineplanet=cineplanet, cinemark=cinemark, cinepolis=cinepolis, cinerama=cinerama,
              cinestar=lambda: grupostar("https://www.cinestar.com.pe"), movietime=lambda: grupostar("https://www.movietime.com.pe"))
@@ -150,7 +163,7 @@ if __name__ == "__main__":
     for n, f in F.items():
         p = OUT / f"{n}.json"
         try:
-            d = f()
+            d = con_reintento(f)
             if not funciones(d):
                 raise RuntimeError("respondió sin funciones")
             d["capturado"] = dt.datetime.now(LIMA).isoformat(timespec="minutes")
