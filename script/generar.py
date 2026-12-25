@@ -2,6 +2,7 @@
 import base64,datetime as D,json,pathlib,re,unicodedata
 from urllib.parse import quote
 from collections import Counter,defaultdict
+from paginas import Sitio
 AQUI=pathlib.Path(__file__).parent
 LIMA=D.timezone(D.timedelta(hours=-5))
 def L(n):
@@ -27,7 +28,7 @@ ALIAS=[(r'^avengers doomsday','Avengers: Doomsday'),(r'^dun[ae] parte (3|tres)',
 (r'^coquito','Coquito: La película'),(r'^la nueva focker','La nueva Focker'),(r'^la bola negra','La bola negra'),(r'^cobarde','Cobarde'),(r'^puedes verlo','Puedes verlo todo'),
 (r'^ebenezer','Ebenezer: Los fantasmas de la Navidad'),(r'^panico','Pánico controlado'),(r'^nunca olvides','Nunca olvides que te quiero'),(r'^daniel y el','Daniel y el horno de fuego'),
 (r'^k pop','K-Pop: El sueño comienza'),(r'^maestros del','Maestros del crimen'),(r'^hijos de sangre','Hijos de sangre y hueso'),(r'^el nacimiento','El nacimiento de Cristo'),
-(r'^los senores','Los señores de la guerra'),(r'^tigre de','Tigre de papel'),(r'^twice','TWICE: This Is For. You'),(r'^el caso de thomas','El caso de Thomas Crown'),(r'^el gran debut','El gran debut'),(r'^werwulf','Werwulf')]
+(r'^los senores','Los señores de la guerra'),(r'^tigre de','Tigre de papel'),(r'^twice','TWICE: This Is For. You'),(r'^el caso de thomas','El caso de Thomas Crown'),(r'^el gran debut','El gran debut'),(r'^were?wulf','Werwulf')]
 def canon(t):
     k=key(t)
     for p,n in ALIAS:
@@ -206,11 +207,15 @@ def main():
     uns=json.loads((AQUI.parent/'imagenes'/'unsplash.json').read_text(encoding='utf-8'))
     data['img']={k:v['img'] for k,v in uns.items()}|{p.stem.lower():f'imagenes/{quote(p.name)}' for p in sorted((AQUI.parent/'imagenes').glob('*')) if p.suffix.lower() in ('.jpg','.jpeg','.png','.webp')}
     data['aut']={k:[v['autor'],v['pagina']] for k,v in uns.items() if data['img'][k]==v['img']}
+    # todos los cines conocidos, también los que hoy no publican horarios, para que su página no aparezca y desaparezca
+    nom=lambda b:b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín')
+    sitio=Sitio(AQUI.parent,data,[[a,nom(b),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in sorted(set(cines)|set(C))],AHORA,txt['FALTA'])
+    npag=sitio.todo(); txt|=sitio.portada()
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
     for f in ('archivo','archivo-cursiva','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     (AQUI.parent/'index.html').write_text(h,encoding='utf-8')
-    print(txt['RES'],'|',len(keep),'funciones |',Counter(r[0] for r in keep),'|',txt['FALTA'])
+    print(txt['RES'],'|',npag,'direcciones en el sitemap |',len(keep),'funciones |',Counter(r[0] for r in keep),'|',txt['FALTA'])
 
 if __name__=='__main__': main()

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [".github/workflows/actualizar.yml", "script/*.py", "script/plantilla.html", "imagenes/**"]
+    paths: [".github/workflows/actualizar.yml", "script/*.py", "script/plantilla.html", "imagenes/**", "paginas/**"]
 
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html cartelera-peru.xlsx script/datos
+          git add -A index.html sitemap.xml cartelera-peru.xlsx script/datos pelicula cine ciudad cines estrenos
           git commit -m "Actualizar cartelera"
           git pull --rebase
           git push
