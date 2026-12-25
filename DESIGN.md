@@ -21,3 +21,4 @@
 - **Zonas de Lima:** se deducen del nombre y la dirección (`ZONAS` en la plantilla). Un cine sin coincidencia cae en "Otras zonas".
 - **toca.pe:** la página es un proyecto de toca.pe. El pie abre con su logo en versión clara (`marca/toca-pe.webp`, transparente) y enlace a https://toca.pe/. No deformarlo ni cambiarle los colores.
 - **Preloader:** uno por sección (claqueta en negro, butacas que se encienden en naranja, calendario en papel). Sale al abrir y al cambiar de sección, dura cerca de 1 s, espera los afiches a la vista hasta 2,2 s y se salta con un toque o una tecla. No sale al volver atrás ni con movimiento reducido.
+- **Días en la portada:** cada día es una entrada de cine con número grande y, tras el corte, cuántas películas hay. El elegido va en `--fuego`. Al bajar queda fijo y se encoge sin mover el contenido. En escritorio hay flechas solo si no caben. Los avisos (lecturas atrasadas, días incompletos) van debajo, en una línea con icono y enlace.
