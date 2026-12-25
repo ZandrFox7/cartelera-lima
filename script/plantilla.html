@@ -51,16 +51,26 @@ h1:focus{outline:0}
 /* Ciudad: el nombre del titular y el botón de debajo abren la misma ventana con todas las ciudades */
 button.ciudad{margin:0;padding-block:0;padding-left:0;border:0;background:none;text-align:left;font:inherit;font-style:italic;letter-spacing:inherit;text-transform:inherit}
 .camb{display:inline-flex;align-items:center;gap:9px;min-height:48px;margin-top:18px;padding:0 18px 0 14px;border:1.5px solid var(--texto);border-radius:12px;background:var(--butaca);font-size:15.5px;font-weight:650;cursor:pointer;transition:background-color .2s}.camb svg{width:20px;color:var(--luz)}.camb span{font-weight:450;color:var(--texto2)}
-.ciud{width:min(860px,calc(100vw - 32px));max-height:min(760px,calc(100dvh - 48px));padding:0;border:0;border-radius:24px;background:#fff;color:var(--texto);overflow:hidden;box-shadow:0 40px 90px -20px #000a}
-.ciud[open]{display:flex;flex-direction:column}.ciud::backdrop{background:#120e0cb8}
-.ciud header{padding:26px 28px 16px;border-bottom:1px solid var(--linea)}.ciud header h2{font-size:clamp(25px,3.4vw,36px);line-height:1;letter-spacing:-.03em;padding-right:52px}
-.ciud .x{position:absolute;right:18px;top:16px;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:12px;background:var(--butaca2);cursor:pointer}
-.ciud label{position:relative;display:block;margin-top:18px;font-size:15px;font-weight:600}.ciud label svg{position:absolute;left:14px;bottom:14px;width:20px;color:var(--texto2)}
-.ciud input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px 0 44px;border:1.5px solid var(--borde-c);border-radius:12px;background:#fff;font-size:16.5px;font-weight:450}
-.ciud>div{overflow-y:auto;overscroll-behavior:contain;padding:18px 28px 28px}.ciud h3{margin:20px 0 10px;font-size:15px;font-weight:650;color:var(--texto2)}
-.ciud ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.ciud ul.dos{grid-template-columns:1fr 1fr;columns:auto}
-.ciud li button{width:100%;min-height:58px;padding:8px 14px;border:1px solid var(--linea);border-radius:12px;background:#fff;text-align:left;font-weight:650;line-height:1.25;cursor:pointer;transition:background-color .2s,border-color .2s}.ciud li small{display:block;font-size:13.5px;font-weight:450;color:var(--texto2)}
-.ciud li button[aria-pressed=true]{background:var(--fuego);border-color:var(--fuego);color:#fff}.ciud li button[aria-pressed=true] small{color:#fff}
+.ciud{width:min(1080px,calc(100vw - 48px));max-width:none;height:min(676px,calc(100dvh - 48px));max-height:none;padding:0;border:0;border-radius:28px;background:#fff;color:var(--texto);overflow:hidden;box-shadow:0 40px 90px -20px #000a}
+.ciud[open]{display:grid;grid-template-columns:340px minmax(0,1fr);grid-template-rows:minmax(0,1fr);animation:v-abre .4s var(--sale)}.ciud::backdrop{background:#120e0cc7;animation:v-velo .25s}
+@keyframes v-abre{from{opacity:0;transform:translateY(28px)}}@keyframes v-velo{from{opacity:0}}
+.ciud .x{position:absolute;z-index:3;right:20px;top:20px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:12px;background:var(--butaca2);cursor:pointer;transition:background-color .2s}
+/* Panel negro: título y las dos opciones grandes */
+.v-n{position:relative;isolation:isolate;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:34px 28px 28px;background:var(--negro);color:#fbf7f4}.v-n::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#120e0cd9 30%,#120e0c80)}.v-n .foto{top:0;height:100%}
+.v-n h2{font-size:42px;line-height:.98;letter-spacing:-.035em}.v-n h2 em{display:block}.v-n p{margin-top:14px;font-size:16px;line-height:1.45;color:#e2d8d1}
+.v-n ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.v-n li{display:grid}
+.v-n button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:70px;padding:10px 16px;border:1px solid #8f7567;border-radius:14px;background:#1d1613;color:#fff;font-size:17px;font-weight:650;line-height:1.25;text-align:left;cursor:pointer;transition:background-color .2s,border-color .2s}.v-n small{display:block;font-size:14px;font-weight:450;color:#d8ccc4}
+.ciud [aria-pressed=true]{background:var(--fuego);border-color:var(--fuego);color:#fff}.ciud [aria-pressed=true] small{color:#fff}.ciud .ok{display:none;width:20px;height:20px;stroke-width:3}.ciud [aria-pressed=true] .ok{display:block}
+/* Directorio de provincias, por orden alfabético */
+.v-b{display:flex;flex-direction:column;min-height:0}.v-q{padding:20px 84px 16px 28px}
+.v-q label{position:relative;display:block}.v-q label svg{position:absolute;left:15px;top:14px;width:20px;color:var(--texto2)}
+.v-q input{display:block;width:100%;height:48px;padding:0 14px 0 46px;border:1.5px solid var(--borde-c);border-radius:12px;background:#fff;font-size:16.5px}.v-q input:focus-visible{outline:2.5px solid var(--luz);outline-offset:-1.5px;border-radius:12px}.v-q input::-webkit-search-cancel-button{filter:grayscale(1) brightness(.4);cursor:pointer}.v-q input::placeholder{color:#75645a;opacity:1}
+.v-l{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--borde-c) transparent;padding:6px 28px 26px}
+.v-l h3{display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 10px 12px 0;font-size:17px;font-weight:650}.v-l h3 span{display:none;font-size:14px;font-weight:450;color:var(--texto2)}
+.v-l ul{list-style:none;margin:0;padding:0;columns:3 184px;column-gap:22px}.v-l li{position:relative;break-inside:avoid;padding-left:24px}
+.v-l li::before{content:attr(data-l);position:absolute;left:0;top:0;height:46px;display:grid;place-items:center;font:800 16px/1 Archivo,system-ui;color:var(--luz)}.v-l.busca li{padding-left:0}.v-l.busca li::before{content:none}
+.v-l li button{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:5px 10px;border:0;border-bottom:1px solid var(--linea);border-radius:0;background:none;font-size:16px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer;transition:background-color .15s,border-radius .15s}.v-l li button>span{flex:1}.v-l small{flex:none;font-size:14px;font-weight:450;color:var(--texto2);white-space:nowrap}.v-l li [aria-pressed=true]{border-radius:10px;background:var(--fuego)}
+.v-l .cero{padding:26px 0;font-size:16px;color:var(--texto2)}.v-l .cero b{display:block;margin-bottom:4px;font-size:19px;color:var(--texto)}
 .prov{grid-column:1/-1;margin-top:10px;padding-top:26px;border-top:1px solid var(--linea)}.prov h3{font-size:17px;font-weight:650}.prov ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0}.prov button{min-height:46px;padding:0 16px;border:1px solid var(--borde-c);border-radius:12px;background:var(--butaca);font-weight:600;cursor:pointer;transition:background-color .2s}.prov button span{font-weight:450;color:var(--texto2)}.prov .td{border-color:#fff;background:#fff;color:#14100e}
 .ciudad:has(select:focus-visible){outline:3px solid var(--ambar);outline-offset:5px;border-radius:4px}
 select option{background:var(--butaca);color:var(--texto);font:400 16px system-ui}
@@ -304,7 +314,7 @@ footer ul{list-style:none;margin:0;padding:0}footer .dos{columns:2;column-gap:20
 
 @media(hover:hover){
  .sigue:hover{background:#b93100}.marca:hover svg{rotate:8deg}.nav a:not([aria-current]):hover{color:var(--texto);box-shadow:inset 0 -3px var(--linea)}.nav a:hover svg{translate:0 -2px}
- .camb:hover,.ciud .x:hover{background:#ead9cd}.ciud li button:not([aria-pressed=true]):hover{background:var(--butaca2);border-color:var(--luz)}.prov button:not(.td):hover{background:var(--butaca2)}
+ .camb:hover,.ciud .x:hover{background:#ead9cd}.v-n button:not([aria-pressed=true]):hover{background:#2c201b;border-color:#fff}.v-l li button:not([aria-pressed=true]):hover{background:var(--butaca2);border-radius:10px}.prov button:not(.td):hover{background:var(--butaca2)}
  .ciudad:hover{color:var(--fuego)}.ciudad:hover svg{translate:0 .08em}
  .dias button:enabled:not([aria-pressed=true]):hover,.lug:hover,.elige button:hover{background:var(--butaca2);translate:0 -2px}
  .zonas button:not([aria-pressed=true]):hover{background:var(--butaca2);border-color:var(--luz)}
@@ -335,7 +345,9 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  #cuerpo{padding-block:22px 0}h1{font-size:clamp(25px,8.3vw,40px)}
  .barra{margin-top:12px}
  .hero .camb{grid-column:1/-1;justify-self:start;margin-top:14px;min-height:46px;padding:0 14px 0 11px}
- .ciud{width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0}.ciud header{padding:22px 18px 14px}.ciud>div{padding:14px 18px calc(24px + env(safe-area-inset-bottom))}.ciud ul{grid-template-columns:1fr 1fr}.ciud .x{right:12px;top:12px}
+ .ciud{width:min(680px,calc(100vw - 32px));height:min(860px,calc(100dvh - 32px));border-radius:24px}.ciud[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ .v-n{gap:16px;padding:22px 20px 18px}.v-n::after{background:#120e0cbf}.v-n h2{font-size:30px;padding-right:56px}.v-n h2 em{display:inline}.v-n p{margin-top:6px;font-size:15px}.v-n ul{grid-template-columns:1fr 1fr}.v-n button{min-height:58px;padding:7px 14px;font-size:16px}
+ .ciud .x{right:14px;top:14px;background:#fff}.v-q{padding:14px 20px 8px}.v-l{padding:4px 20px 22px}.v-l ul{columns:2;column-gap:18px}
  .enc p{font-size:15.5px;margin-top:8px}.pasa{display:none}.barra .fechas{gap:8px;scroll-padding-inline:var(--lado)}.fechas button{flex:none;width:80px;font-size:14px;padding-top:10px}.fechas b{font-size:30px;margin:4px 0 9px}.fechas small{height:32px;font-size:13px}.fechas button::before{--y:calc(100% - 32px)}.barra:has(.fechas).fija-arriba{margin-bottom:32px}
  .dias{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado);scroll-padding-inline:var(--lado)}
  body[data-v=peli] .barra{margin-inline:calc(var(--lado)*-1);padding-inline:var(--lado)}
@@ -387,6 +399,10 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 }
 @media(min-width:821px) and (max-width:1080px){.f-cols{grid-template-columns:1.4fr 1fr 1.4fr}.f-nota{grid-column:1/-1}}
 @media(min-width:821px){body[data-v=peli] .dias{gap:6px}body[data-v=peli] .dias button{padding-inline:11px}.ficha>.sin,.hor{grid-column:2}.ficha{grid-template-rows:auto auto 1fr}.lado{grid-row:1/4}body[data-sel] .lado .hueco{width:44%}}
+/* Ciudades en celular: hoja desde abajo, a todo el ancho */
+@media(max-width:560px){.ciud{width:100%;height:calc(100dvh - 44px);max-height:none;margin:44px 0 0;border-radius:24px 24px 0 0}.v-n h2{font-size:27px}.v-n{padding-inline:18px}.v-n button{padding-inline:12px}.v-n .ok{width:18px;flex:none}.v-q{padding-inline:18px}.v-l{padding:4px 18px calc(24px + env(safe-area-inset-bottom))}.v-l h3 span{display:block}.v-l ul{column-gap:14px}.v-l li{padding-left:18px}.v-l li button{min-height:48px;padding-inline:6px;font-size:15.5px}.v-l li::before{height:48px;font-size:15px}.v-l small i{position:absolute;clip-path:inset(50%);width:1px;overflow:hidden}}
+/* Celular echado: los dos paneles, uno al lado del otro */
+@media(max-width:820px) and (max-height:480px){.ciud{width:calc(100vw - 20px);height:calc(100dvh - 20px);margin:auto;border-radius:20px}.ciud[open]{grid-template-columns:210px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}.v-n{padding:18px 16px;overflow-y:auto}.v-n h2{font-size:24px;padding:0}.v-n h2 em{display:block}.v-n ul{grid-template-columns:1fr}.ciud .x{right:10px;top:8px;background:var(--butaca2)}.v-q{padding:8px 68px 4px 16px}.v-l{padding:4px 16px 16px}}
 /* En pantallas anchas la cabecera se queda quieta y el contenido sube por encima, como una hoja */
 @media(min-width:821px){body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]){background:#f5ece5}
  body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) main{--sala:#fff;position:relative;z-index:1;margin-top:26px;padding-top:52px;border-radius:44px 44px 0 0;background:#fff;box-shadow:0 -22px 50px -30px #3a1c0c66}
@@ -546,10 +562,13 @@ const ncid=c=>D.cines.filter(x=>x.ciu===c).length,pin='<svg class="i" viewBox="0
 const selCiudad=()=>`<button class="ciudad" id="ciu" data-abre aria-haspopup="dialog"><span class="vh">Cambiar ciudad: </span>${h(lugar())}${flecha}</button>`;
 const botCiu=()=>`<button class="camb" data-abre aria-haspopup="dialog">${pin}Cambiar ciudad <span>${ciudades.length} en todo el Perú</span></button>`;
 // Ventana con todas las ciudades y su buscador
-const abre=()=>{const v=$('ciudades'),b=(c,n)=>`<li data-b="${plano(c||'todo el peru')}${c==='Cusco'?' cuzco':''}"><button data-ciu="${h(c)}" aria-pressed="${c===ciudad}">${h(c||'Todo el Perú')}<small>${ncin(n)}</small></button></li>`;
- v.innerHTML=`<header><h2 id="ciut">Elige tu <em>ciudad</em></h2><button class="x" data-cierraciu aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><label>Busca tu ciudad<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" id="busciu" placeholder="Por ejemplo, Arequipa" autocomplete="off"></label></header><div><ul class="dos">${b(LIM,ncid(LIM))}${b('',D.cines.length)}</ul><h3>Provincias</h3><ul>${ciudades.filter(c=>c!==LIM).map(c=>b(c,ncid(c))).join('')}</ul><p class="nota" role="status" hidden>No tenemos cines en esa ciudad. Prueba con la más cercana.</p></div>`;
+const abre=()=>{const v=$('ciudades'),ok='<svg class="i ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>',gr=(c,n)=>`<li><button data-ciu="${h(c)}" aria-pressed="${c===ciudad}"><span>${h(c||'Todo el Perú')}<small>${ncin(n)}</small></span>${ok}</button></li>`;let l='';
+ v.innerHTML=`<div class="v-n">${D.img?.sala?foto('sala'):''}<div><h2 id="ciut">Elige tu <em>ciudad</em></h2><p>${D.cines.length} cines en ${ciudades.length} ciudades del Perú</p></div><ul>${gr(LIM,ncid(LIM))}${gr('',D.cines.length)}</ul></div>
+<div class="v-b"><div class="v-q"><label><span class="vh">Busca tu ciudad</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/></svg><input type="search" id="busciu" placeholder="Busca tu ciudad" autocomplete="off" enterkeyhint="go"></label></div>
+<div class="v-l"><h3>Provincias<span aria-hidden="true">Cines</span></h3><ul>${ciudades.filter(c=>c!==LIM).map(c=>{const i=plano(c)[0].toUpperCase(),n=ncid(c),x=i===l?'':i;l=i;return`<li data-l="${x}" data-b="${plano(c)}${c==='Cusco'?' cuzco':''}"><button data-ciu="${h(c)}" aria-pressed="${c===ciudad}"><span>${h(c)}</span><small>${n}<i style="font-style:normal"> ${n===1?'cine':'cines'}</i></small></button></li>`}).join('')}</ul><div class="cero" role="status"></div></div></div>
+<button class="x" data-cierraciu aria-label="Cerrar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`;
  v.showModal();(ancha.matches?$('busciu'):v.querySelector('.x')).focus()};
-const busca=t=>{const v=$('ciudades'),q=plano(t.trim());let n=0;v.querySelectorAll('li').forEach(l=>{l.hidden=!l.dataset.b.includes(q);n+=!l.hidden});v.querySelector('h3').hidden=!v.querySelectorAll('ul:last-of-type li:not([hidden])').length;v.querySelector('.nota').hidden=n>0};
+const busca=t=>{const v=$('ciudades'),q=plano(t.trim()),lim=q&&plano(LIM).includes(q);let n=0;v.querySelectorAll('.v-l li').forEach(l=>{l.hidden=!l.dataset.b.includes(q);n+=!l.hidden});v.querySelector('.v-l').classList.toggle('busca',!!q);v.querySelector('.v-l h3').hidden=!n;v.querySelector('.cero').innerHTML=n?'':lim?`<b>${LIM}</b>Está entre las opciones grandes de esta ventana.`:'<b>No tenemos cines en esa ciudad</b>Prueba con la más cercana o elige todo el Perú.'};
 const tira=(con,lug)=>`<div class="barra">${lug?`<button class="lug" id="ciu" data-abre aria-haspopup="dialog">${h(May(lugar()))}<small>Cambiar ciudad</small>${flecha}</button><p class="ctx" aria-hidden="true"><b>${h(lug)}</b><span id="ctxz">${h(May(lugar()))}</span></p>`:''}<div class="dias" role="group" aria-label="Día">${dias().map(d=>`<button data-d="${d}" aria-pressed="${d===dia}"${con.has(d)?'':' disabled'}>${d===hoy?'Hoy':d===suma(hoy,1)?'Mañana':May(fm(d,{weekday:'long'}))}<small>${lug?fm(d,{day:'numeric',month:'short'}).replace('.',''):fm(d,{day:'numeric',month:'long'})}</small></button>`).join('')}</div></div>`;
 // Entradas: día, número y cuántas películas hay (n: Map de día a películas)
 const fechas=(con,n)=>{let mes=hoy.slice(0,7);return`<div class="barra"><div class="dias fechas" role="group" aria-label="Día">${dias().map(d=>{const k=n.get(d)?.size||0,q=k===1?'película':'películas',sep=d.slice(0,7)!==mes?`<span class="nm" aria-hidden="true">${fm(d,{month:'long'})}</span>`:'';mes=d.slice(0,7);return sep+`<button data-d="${d}" aria-pressed="${d===dia}" aria-label="${May(nomDia(d).replace(/^el /,''))}, ${fm(d,{day:'numeric',month:'long'})}: ${k||'sin'} ${q}"${con.has(d)?'':' disabled'}><span>${d===hoy?'Hoy':d===suma(hoy,1)?'Mañana':May(fm(d,{weekday:'long'}))}</span><b>${+d.slice(8)}</b><small>${k?k+(k===1?' peli':' pelis'):'Sin datos'}</small></button>`}).join('')}</div></div>`};
@@ -721,6 +740,8 @@ const paso=t=>{const dt=Math.min(50,t-antes);antes=t;if(Math.abs(scrollY-y)>3)re
 const propio=e=>{for(let n=e.target;n&&n!==document.body&&n.nodeType===1;n=n.parentElement)if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY))return true};
 addEventListener('wheel',e=>{const rueda=e.deltaMode===1||Math.abs(e.wheelDeltaY)>=120&&e.wheelDeltaY%120===0;if(!rueda)return para();if(quieto.matches||e.ctrlKey||e.shiftKey||e.deltaX||propio(e))return;e.preventDefault();
  const max=document.documentElement.scrollHeight-innerHeight;if(!id)y=meta=scrollY;meta=Math.max(0,Math.min(max,meta+(e.deltaMode===1?e.deltaY*36:e.deltaY)*1.15));if(!id){antes=performance.now();id=requestAnimationFrame(paso)}},{passive:false});
+// Enter en el buscador elige la primera ciudad de la lista
+$('ciudades').addEventListener('keydown',e=>{if(e.key!=='Enter'||e.target.id!=='busciu')return;e.preventDefault();const q=plano(e.target.value.trim());if(q)(e.currentTarget.querySelector('.v-l li:not([hidden]) button')||(plano(LIM).includes(q)?e.currentTarget.querySelector('.v-n button'):null))?.click()});
 $('ciudades').addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()});
 ['keydown','pointerdown','touchstart','hashchange'].forEach(v=>addEventListener(v,para,{passive:true}))}
 // Con Tab, lo que recibe el foco se trae a la vista aunque esté bajo la hoja o al final del riel
