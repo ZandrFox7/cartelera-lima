@@ -11,10 +11,12 @@
 {{LD}}
 <meta name="theme-color" content="#fbf8f5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cg transform=%22rotate%28-8 32 32%29%22%3E%3Cpath fill=%22%23ff4d14%22 d=%22M11 7h42a6 6 0 0 1 6 6v13a6.2 6.2 0 0 0 0 12v13a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V38a6.2 6.2 0 0 0 0-12V13a6 6 0 0 1 6-6z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%228%22 d=%22M41.8 21.700A14.2 14.2 0 1 0 41.8 42.3%22/%3E%3Cpath fill=%22%23fff%22 d=%22M31 25.500L46 32l-15 6.500z%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" href="paginas/onest.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="paginas/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="paginas/archivo-cursiva.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://cdn.cinemark-peru.com"><link rel="preconnect" href="https://cdn.apis.cineplanet.com.pe">
 <style>
-@font-face{font-family:Archivo;src:url(data:font/woff2;base64,{{F_archivo}}) format("woff2");font-weight:800;font-display:block}
-@font-face{font-family:Archivo;src:url(data:font/woff2;base64,{{F_archivo-cursiva}}) format("woff2");font-weight:800;font-style:italic;font-display:block}
-@font-face{font-family:Onest;src:url(data:font/woff2;base64,{{F_onest}}) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Archivo;src:url(paginas/archivo.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Archivo;src:url(paginas/archivo-cursiva.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:Onest;src:url(paginas/onest.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Papel claro, negro y naranja. --vivo es para discos, iconos y titulares; --luz, para texto pequeño naranja; --fuego, para rellenos con texto blanco */
 :root{color-scheme:light;
  --sala:#fbf8f5;--butaca:#fff;--butaca2:#f4ebe4;--linea:#e7dcd4;--borde-c:#94806f;
@@ -453,7 +455,8 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 @keyframes p-cruza{from{transform:translateX(4vw)}to{transform:translateX(-46vw)}}
 @keyframes p-sol{from{transform:translateY(130px) scale(.8)}to{transform:translateY(-70px) scale(1.15)}}
 @keyframes p-fondo{from{transform:translateY(-10%)}to{transform:translateY(10%)}}
-/* Preloader: uno por sección. Sale al abrir la página y al pasar de una sección a otra; no al volver atrás */
+/* Preloader: uno por sección. Sale al pasar de una sección a otra, no al volver atrás; al abrir la página, solo si la conexión es lenta */
+.abriendo :is(main,#cuerpo,footer){visibility:hidden}
 .carga{--f:var(--negro);--a:var(--vivo);position:fixed;inset:0;z-index:60;display:grid;place-content:center;justify-items:center;gap:30px;background:var(--f);color:#fbf7f4;touch-action:none;animation:c-sale .55s cubic-bezier(.76,0,.24,1) both paused}
 .carga.entra{animation:c-entra .26s var(--sale) both}.carga.fuera{animation:c-sale .55s cubic-bezier(.76,0,.24,1) both;pointer-events:none}
 .c-cines{--f:var(--fuego);--a:#fff}.c-estrenos{--f:#f4ebe4;color:var(--texto)}
@@ -481,16 +484,19 @@ const NOM={peliculas:'Películas',cines:'Cines',estrenos:'Estrenos'},ARTE={
  cines:()=>`<div class="but">${Array.from({length:21},(_,i)=>`<span style="--n:${(i/7|0)*5+Math.abs(i%7-3)*2}"></span>`).join('')}</div>`,
  estrenos:()=>{const d=new Date,m=n=>new Date(d.getFullYear(),d.getMonth()+n,1).toLocaleDateString('es-PE',{month:'short'}).slice(0,3);return`<div class="cal">${[2,1,0].map(n=>`<span>${m(n)}</span>`).join('')}</div>`}};
 const quita=()=>{clearTimeout(t);el?.remove();el=null;R.classList.remove('cargando')};
-const sale=()=>{const e=el;if(!e||e.classList.contains('fuera'))return;clearTimeout(t);e.classList.remove('entra');e.classList.add('fuera');R.classList.remove('cargando');setTimeout(()=>{e.remove();if(el===e)el=null},600)};
+const sale=()=>{const e=el;if(!e||e.classList.contains('fuera'))return;clearTimeout(t);e.classList.remove('entra');e.classList.add('fuera');R.classList.remove('cargando','abriendo');setTimeout(()=>{e.remove();if(el===e)el=null},600)};
 window.carga={quita,
  // Tapa la pantalla; devuelve false si la persona pidió menos movimiento
  pon(s,inicio){quita();if(quieto.matches)return false;el=document.createElement('div');el.className=`carga c-${s}${inicio?'':' entra'}`;el.setAttribute('aria-hidden','true');el.innerHTML=`<div class="arte">${ARTE[s]()}</div><b>${NOM[s]}</b><i></i>`;
-  el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});document.body.prepend(el);R.classList.add('cargando');desde=performance.now();t=setTimeout(sale,4000);return true},
+  el.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation()},{passive:false});document.body.prepend(el);R.classList.add('cargando');desde=performance.now();if(!inicio)t=setTimeout(sale,4000);return true},
  // La sección ya está pintada debajo: destapa cuando se vea completa
  lista(){if(!el||el.classList.contains('fuera'))return;clearTimeout(t);const im=[...document.querySelectorAll(':is(main,#cuerpo) img')].filter(i=>{const r=i.getBoundingClientRect();return r.width&&r.top<innerHeight&&r.bottom>0&&r.left<innerWidth&&r.right>0});
   const mira=()=>{if(!el)return;const van=performance.now()-desde,n=im.filter(i=>i.complete).length,q=im.length?n/im.length:1;el.style.setProperty('--va',Math.max(.08,Math.min(q,van/800)));if(van>=950&&q===1||van>=2200)return sale();t=setTimeout(mira,60)};mira()}};
 addEventListener('keydown',()=>{if(el&&performance.now()-desde>300)sale()});addEventListener('pointerdown',e=>{if(e.target.closest?.('.carga')&&performance.now()-desde>300)sale()});
-const s=location.hash.slice(1).split('/')[0]||'peliculas';if(NOM[s])carga.pon(s,true);
+// Al abrir no se espera a los afiches ni hay un mínimo: lo elegido se ve apenas está pintado. El preloader sale solo si a los 500 ms aún no hay nada
+const s=location.hash.slice(1).split('/')[0]||'peliculas';R.classList.add('abriendo');
+const lento=setTimeout(()=>{if(!NOM[s]||!carga.pon(s,true))R.classList.remove('abriendo')},500),fin=setTimeout(()=>carga.abierta(),8000);
+carga.abierta=()=>{clearTimeout(lento);clearTimeout(fin);R.classList.remove('abriendo');sale()};
 }</script>
 <button class="salto" data-salta>Saltar al contenido</button>
 <header class="cab" id="cab">
@@ -554,7 +560,7 @@ const dias=()=>uq(D.rows.map(r=>r.d)).filter(d=>d>=hoy).sort();
 const cuando=(t,u)=>t===u?'a las '+hora(t):dia===hoy?`próxima función ${hora(t)}, última ${hora(u)}`:`de ${hora(t)} a ${hora(u)}`;
 const lugar=()=>ciudad||'todo el Perú',ncin=n=>n+(n===1?' cine':' cines');
 
-const afiche=(x,extra='')=>`<span class="hueco">${x.i.length?`<span class="fig" ${extra}><img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(' '))}" data-t="${h(x.t)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:vacia(x.t,extra)}</span>`;
+const afiche=(x,extra='',ya)=>`<span class="hueco">${x.i.length?`<span class="fig" ${extra}><img src="${h(x.i[0])}" data-r="${h(x.i.slice(1).join(' '))}" data-t="${h(x.t)}" alt="" ${ya?'fetchpriority="high"':'loading="lazy"'} referrerpolicy="no-referrer"></span>`:vacia(x.t,extra)}</span>`;
 // Fotos de imagenes/ que generar.py encontró, por nombre
 // Si falta una, su espacio queda marcado con el nombre y el tamaño que lleva
 // Las de Unsplash se piden a la mitad de tamaño en pantallas chicas
@@ -608,7 +614,7 @@ peliculas(){
  const m=new Map();todo.filter(r=>r.d===dia).forEach(r=>{const x=m.get(r.f)||{c:new Set,t:[]};x.c.add(r.c);x.t.push(...r.t);m.set(r.f,x)});
  const l=[...m].sort((a,b)=>b[1].c.size-a[1].c.size||b[1].t.length-a[1].t.length);
  const ini=!l.length?'':(([f,x],p=D.films[f],t=x.t.sort()[0],u=x.t.at(-1))=>`<div class="h-i"><p class="h-l">La película en más cines ${nomDia(dia)}</p><h2>${h(p.t)}</h2><p class="h-d">${datos(p)}</p><p class="h-d"><b>${ncin(x.c.size)}</b>, ${cuando(t,u)}</p><div class="h-acc"><a class="cta" href="#pelicula/${p.k}">Ver horarios${dere}</a><button class="enl" data-hoy>Ver toda la cartelera</button></div></div>`)(l[0]);
- $('cuerpo').innerHTML=`<div class="hero"><div class="h-t"><h1 tabindex="-1">En los cines de<br>${selCiudad()}</h1>${botCiu()}${ini}</div>${ini?`<a class="escena" href="#pelicula/${D.films[l[0][0]].k}" tabindex="-1" aria-hidden="true">${l.slice(1,3).map(([f])=>afiche(D.films[f]).replace('hueco','hueco atras')).join('')}${afiche(D.films[l[0][0]])}</a>`:''}</div>`;
+ $('cuerpo').innerHTML=`<div class="hero"><div class="h-t"><h1 tabindex="-1">En los cines de<br>${selCiudad()}</h1>${botCiu()}${ini}</div>${ini?`<a class="escena" href="#pelicula/${D.films[l[0][0]].k}" tabindex="-1" aria-hidden="true">${l.slice(1,3).map(([f])=>afiche(D.films[f]).replace('hueco','hueco atras')).join('')}${afiche(D.films[l[0][0]],'',true)}</a>`:''}</div>`;
  const cs=D.cines.filter(enC),nf=todo.filter(r=>r.d===dia).reduce((n,r)=>n+r.t.length,0),mil=n=>n.toLocaleString('es-PE'),bot=(at,a,b)=>`<li><button ${at}><span><b>${h(a)}</b><small>${b}</small></span>${dere}</button></li>`,cuenta=(k,v)=>ncin(D.cines.filter(c=>c[k]===v).length);
  // Atajos a un cine: por zona en Lima, por ciudad en todo el país; en una ciudad sola, sus cines
  const zs=NZ.filter(z=>cs.some(c=>c.zona===z)),ataj=ciudad===LIM?zs.map(z=>bot(`data-irz="${z}"`,z,cuenta('zona',z))):ciudad?[...cs].sort(orden).slice(0,6).map(c=>bot(`data-ir="#cine/${c.k}"`,c.cad+' '+c.nom,dire(c))):ciudades.map(c=>[c,D.cines.filter(x=>x.ciu===c).length]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([c])=>bot(`data-ciu="${h(c)}" data-ir="#cines"`,c,cuenta('ciu',c)));
@@ -795,5 +801,5 @@ if(matchMedia('(hover:hover)').matches){
  document.addEventListener('pointermove',e=>{const f=e.target.closest?.('.lado .hueco,.est a,.prox a')?.querySelector('.fig');if(u&&u!==f)['--rx','--ry','--mx','--my'].forEach(p=>u.style.removeProperty(p));u=f;if(!f)return;const r=f.parentNode.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)),y=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));f.style.setProperty('--ry',(x-.5)*13+'deg');f.style.setProperty('--rx',(.5-y)*10+'deg');f.style.setProperty('--mx',x*100+'%');f.style.setProperty('--my',y*100+'%')},{passive:true})}}
 // Si la pestaña queda abierta, al volver se quitan las funciones que ya empezaron
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&reloj()[1]!==ya&&!document.activeElement?.matches('input'))repinta('#x')});
-pinta(true);carga.lista();
+try{pinta(true)}finally{carga.abierta()}
 }</script></body></html>

@@ -1,5 +1,5 @@
 """Une los datos de extraer.py y genera index.html y cartelera-peru.xlsx."""
-import base64,datetime as D,json,pathlib,re,unicodedata
+import datetime as D,json,pathlib,re,unicodedata
 from urllib.parse import quote
 from collections import Counter,defaultdict
 from paginas import Sitio
@@ -212,7 +212,6 @@ def main():
     sitio=Sitio(AQUI.parent,data,[[a,nom(b),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in sorted(set(cines)|set(C))],AHORA,txt['FALTA'])
     npag=sitio.todo(); txt|=sitio.portada()
     h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
-    for f in ('archivo','archivo-cursiva','onest'): txt['F_'+f]=base64.b64encode((AQUI/'fuentes'/(f+'.woff2')).read_bytes()).decode()
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     (AQUI.parent/'index.html').write_text(h,encoding='utf-8')
