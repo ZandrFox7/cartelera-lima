@@ -137,7 +137,7 @@ class Sitio:
                     g=defaultdict(list)
                     for x in rs:
                         if x['d']==d and x['c']['ciu']==c: g[x['c']['k']].append(x)
-                    if g: b+=f'<h3><a href="{r}ciudad/{sciu(c)}/">{h(c)}</a></h3><ul class="filas">'+''.join(f'<li><a href="{r}cine/{k}/">{h(s.porK[k]["t"])}</a>{s.horas(xs)}</li>' for k,xs in sorted(g.items()))+'</ul>'
+                    if g: b+=f'<details class="ciu"{" open" if len(cius)==1 else ""}><summary><h3>{h(c)}</h3><span>{plural(len(g),"cine","cines")}</span></summary><p><a href="{r}ciudad/{sciu(c)}/">Toda la cartelera en {h(c)}</a></p><ul class="filas">'+''.join(f'<li><a href="{r}cine/{k}/">{h(s.porK[k]["t"])}</a>{s.horas(xs)}</li>' for k,xs in sorted(g.items()))+'</ul></details>'
                 b+='</section>'
             if len(ds)>2: b+=f'<p class="nota">Hay funciones publicadas hasta el {fecha(ds[-1])}. <a href="{app}">Ver los demás días</a>.</p>'
             ps=[(f'¿En qué cines dan {t}?',f"En {plural(len(cs),'cine','cines')} de {plural(len(cius),'ciudad','ciudades')}: {y(cius)}.")]
