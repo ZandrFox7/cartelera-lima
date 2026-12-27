@@ -2,7 +2,7 @@
 import datetime as D,json,pathlib,re,unicodedata
 from urllib.parse import quote
 from collections import Counter,defaultdict
-from paginas import Sitio
+from paginas import Sitio,ZOOM
 AQUI=pathlib.Path(__file__).parent
 LIMA=D.timezone(D.timedelta(hours=-5))
 def L(n):
@@ -171,6 +171,13 @@ C=sorted({(r[0],r[1]) for r in keep},key=lambda x:(['Cineplanet','Cinemark','Cin
 G=defaultdict(list)
 for r in keep: G[films.index(r[2]),r[3],C.index((r[0],r[1])),r[5],r[6]].append(r[4])
 data=dict(films=[dict(i=IMG[t][:4],t=t,g=GEN.get(info[t].get('genero'),info[t].get('genero')) or '',m=info[t].get('min') or 0,c=rat(t),e=info[t].get('estreno') or '',s=' '.join((info[t].get('sin') or '').split())) for t in films],cines=[[a,b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín'),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in C],rows=[[*k,' '.join(sorted(v))] for k,v in sorted(G.items())],est=E)
+def escala(h):
+    """Pasa los px del <style> a calc(N*var(--u)), para que la escala de Windows los ajuste (ver --u en la plantilla).
+    Quedan igual 0px, 1px (líneas finas), las condiciones de @media y la propia --u."""
+    a=h.index('<style>'); b=h.index('</style>',a)
+    px=lambda m:m[0] if m[1] is None or float(m[1]) in (0,1) else f'calc({m[1]}*var(--u))'
+    return h[:a]+re.sub(r'/\*.*?\*/|@media[^{]*|url\([^)]*\)|--u:[^;}]*|(?<![\w.#-])(-?(?:\d+\.?\d*|\.\d+))px\b',px,h[a:b],flags=re.S)+h[b:]
+
 def main():
     from openpyxl import Workbook
     from openpyxl.styles import Font,PatternFill,Alignment
@@ -210,8 +217,8 @@ def main():
     # todos los cines conocidos, también los que hoy no publican horarios, para que su página no aparezca y desaparezca
     nom=lambda b:b.replace('MallPlaza','Mallplaza').replace('Civico','Cívico').replace('Lurin','Lurín')
     sitio=Sitio(AQUI.parent,data,[[a,nom(b),cines.get((a,b),''),ciudad.get((a,b),'Otras ciudades')] for a,b in sorted(set(cines)|set(C))],AHORA,txt['FALTA'])
-    npag=sitio.todo(); txt|=sitio.portada()
-    h=(AQUI/'plantilla.html').read_text(encoding='utf-8')
+    npag=sitio.todo(); txt|=sitio.portada()|{'ZOOM':ZOOM}
+    h=escala((AQUI/'plantilla.html').read_text(encoding='utf-8'))
     for k,v in txt.items(): h=h.replace('{{'+k+'}}',v)
     h=h.replace('/*DATA*/',json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c'))
     (AQUI.parent/'index.html').write_text(h,encoding='utf-8')

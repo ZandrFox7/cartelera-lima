@@ -42,6 +42,8 @@ def corta(s,n):
     return s[:n-1].rsplit(' ',1)[0].rstrip(' ,.;:')+'…'
 def ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>'
 def migas(ps): return {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':i,'name':n,'item':BASE+u} for i,(n,u) in enumerate(ps,1)]}
+ZOOM='''<script>/* Zoom del navegador (Ctrl y +): la ventana mide por fuera tantas veces más que por dentro como dice devicePixelRatio. Con la escala de Windows miden casi igual */
+{const z=()=>document.documentElement.classList.toggle('ampliado',devicePixelRatio>1.1&&Math.abs(outerWidth/innerWidth-devicePixelRatio)<.06);z();addEventListener('resize',z)}</script>'''
 LOGO='<svg viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-8 32 32)"><path fill="#ff4d14" d="M11 7h42a6 6 0 0 1 6 6v13a6.2 6.2 0 0 0 0 12v13a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V38a6.2 6.2 0 0 0 0-12V13a6 6 0 0 1 6-6z"/><path fill="none" stroke="#fff" stroke-width="8" d="M41.8 21.7A14.2 14.2 0 1 0 41.8 42.3"/><path fill="#fff" d="M31 25.5L46 32l-15 6.5z"/></g></svg>'
 FLECHA='<span class="fl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>'
 # Al abrir: quita los días pasados y apaga las horas que ya empezaron, con la hora del Perú
@@ -75,7 +77,7 @@ class Sitio:
 <meta name="twitter:card" content="{'summary_large_image' if propia else 'summary'}">
 <meta name="theme-color" content="#fbf8f5"><link rel="icon" href="{r}marca/cartelera.svg" type="image/svg+xml">
 <link rel="preload" href="{r}paginas/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="{r}paginas/estilo.css">
+{ZOOM}<link rel="stylesheet" href="{r}paginas/estilo.css">
 {ld({'@context':'https://schema.org','@graph':grafo}) if grafo else ''}</head><body>
 <header><a class="marca" href="{r}">{LOGO}<span>Cartelera <small>Cines del Perú</small></span></a>
 <nav aria-label="Secciones"><a href="{r}">Películas</a><a href="{r}cines/">Cines</a><a href="{r}estrenos/">Estrenos</a></nav></header>

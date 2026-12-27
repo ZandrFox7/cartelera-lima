@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cg transform=%22rotate%28-8 32 32%29%22%3E%3Cpath fill=%22%23ff4d14%22 d=%22M11 7h42a6 6 0 0 1 6 6v13a6.2 6.2 0 0 0 0 12v13a6 6 0 0 1-6 6H11a6 6 0 0 1-6-6V38a6.2 6.2 0 0 0 0-12V13a6 6 0 0 1 6-6z%22/%3E%3Cpath fill=%22none%22 stroke=%22%23fff%22 stroke-width=%228%22 d=%22M41.8 21.700A14.2 14.2 0 1 0 41.8 42.3%22/%3E%3Cpath fill=%22%23fff%22 d=%22M31 25.500L46 32l-15 6.500z%22/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preload" href="paginas/onest.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="paginas/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="paginas/archivo-cursiva.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://cdn.cinemark-peru.com"><link rel="preconnect" href="https://cdn.apis.cineplanet.com.pe">
+{{ZOOM}}
 <style>
 @font-face{font-family:Archivo;src:url(paginas/archivo.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Archivo;src:url(paginas/archivo-cursiva.woff2) format("woff2");font-weight:800;font-style:italic;font-display:swap}
@@ -24,6 +25,12 @@
  --sale:cubic-bezier(.16,1,.3,1);--ancho:1240px;--lado:max(18px,calc((100vw - var(--ancho))/2))}
 /* Piezas negras sobre el papel: tarjetas de película, función elegida, cines y pie */
 :is(.pared a,.resumen,.negro,footer){--butaca:#1d1613;--butaca2:#2c201b;--linea:#3b2d27;--borde-c:#8f7567;--texto:#fbf7f4;--texto2:#c8bab1;--luz:#ff7a4a;--ambar:#ffb08a;color:var(--texto);background-color:var(--negro)}
+/* Windows con escala al 125% o 150%: cada medida vuelve a su tamaño del 100%. --u es el "px" de la página: generar.py cambia los px
+   de este <style> por calc(N*var(--u)), así que aquí se sigue escribiendo en px. Las letras van en rem y siguen a html.
+   .ampliado: la persona amplió con Ctrl y +, y eso se respeta. No aplica en celulares ni tablets */
+:root{--u:1px}
+@media(min-width:1200px) and (min-resolution:1.2dppx) and (max-resolution:1.3dppx) and (hover:hover) and (pointer:fine){html:not(.ampliado){--u:.8px;font-size:80%}}
+@media(min-width:1121px) and (min-resolution:1.45dppx) and (max-resolution:1.55dppx) and (hover:hover) and (pointer:fine){html:not(.ampliado){--u:.66667px;font-size:66.667%}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;background:var(--sala);scrollbar-color:var(--borde-c) var(--sala)}
 body{margin:0;overflow-wrap:break-word;color:var(--texto);font:400 1rem/1.5 Onest,system-ui,sans-serif;overflow-x:clip;min-height:100dvh;display:flex;flex-direction:column;caret-color:var(--ambar)}
@@ -495,6 +502,12 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
 @media(min-width:821px){body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]){background:#f5ece5}
  body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) main{--sala:#fff;position:relative;z-index:1;margin-top:26px;padding-top:52px;border-radius:44px 44px 0 0;background:#fff;box-shadow:0 -22px 50px -30px #3a1c0c66}
  #hoy{margin-top:0}footer{z-index:1}.elec{background:#f5ece5}}
+/* Pantallas anchas pero bajas, sin escala (1366x768, 1280x720): se acorta la cabecera para que asome lo que sigue */
+@media(min-width:992px) and (max-height:820px) and (max-resolution:1.15dppx){#cuerpo{padding-top:10px}
+ body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) main{margin-top:22px;padding-top:34px}
+ .hero.hp{min-height:clamp(400px,calc(100vh - 230px),580px)}.hp h2{font-size:min(var(--tm),13vh,calc(var(--col)/(var(--w)*.8)));margin-top:min(26px,3vh)}.hp .escena .hueco{width:min(372px,74%,40vh)}.hp .escena .atras{width:min(262px,52%,28vh)}
+ .hero.hc{min-height:0}.hc .escena{height:clamp(330px,calc(100vh - 280px),400px)}.hc .escena::before{width:min(380px,54vh)}
+ .he{min-height:0}.he .escena{height:clamp(400px,calc(100vh - 230px),480px)}.he .escena .hueco{width:min(270px,52%,40vh)}.he .escena .atras{width:min(206px,40%,30vh)}.he .h-l{margin-top:16px}.he .sin p{-webkit-line-clamp:2}.he .h-acc{margin-top:14px}}
 /* Profundidad al bajar: solo adorno, atado al scroll y sin JavaScript. Sin soporte o con "reducir movimiento", todo queda quieto */
 @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
  .escena::before{animation:amanece .9s var(--sale),p-disco linear both;animation-timeline:auto,scroll(root);animation-range:normal,0 680px}
@@ -529,6 +542,13 @@ button:active:enabled,.nav a:active,.pared a:active .hueco{scale:.97}.hueco{tran
  @supports(animation-timeline:view()){
  .hero{animation:p-hero linear both;animation-timeline:scroll(root);animation-range:120px 760px}
 }}
+/* Lo mismo con escala de Windows: los 640px de alto equivalen a 512 y 427 */
+@media(min-height:512px) and (min-width:1200px) and (min-resolution:1.2dppx) and (max-resolution:1.3dppx) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.ampliado) body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) .cab{position:sticky;top:var(--menu);z-index:0}
+ @supports(animation-timeline:view()){html:not(.ampliado) .hero{animation:p-hero linear both;animation-timeline:scroll(root);animation-range:120px 760px}}}
+@media(min-height:427px) and (min-width:1121px) and (min-resolution:1.45dppx) and (max-resolution:1.55dppx) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ html:not(.ampliado) body:is([data-v=peliculas],[data-v=cines],[data-v=estrenos]) .cab{position:sticky;top:var(--menu);z-index:0}
+ @supports(animation-timeline:view()){html:not(.ampliado) .hero{animation:p-hero linear both;animation-timeline:scroll(root);animation-range:120px 760px}}}
 @keyframes p-cruza{from{transform:translateX(4vw)}to{transform:translateX(-46vw)}}
 @keyframes p-sol{from{transform:translateY(130px) scale(.8)}to{transform:translateY(-70px) scale(1.15)}}
 @keyframes p-fondo{from{transform:translateY(-10%)}to{transform:translateY(10%)}}
